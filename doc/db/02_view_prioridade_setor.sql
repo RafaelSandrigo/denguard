@@ -1,6 +1,6 @@
 CREATE OR REPLACE VIEW prioridade_setor AS
 WITH ref AS (
-    SELECT COALESCE(MAX(visitado_em), now()) AS data_referencia
+    SELECT COALESCE(MAX(visitado_em) FILTER (WHERE origem = 'simulado'), now()) AS data_referencia
     FROM visitas
 ),
 vis AS (
@@ -67,7 +67,7 @@ componentes AS (
                 ELSE LEAST(b.indice_foco_30d / 0.04, 1)
            END AS c_foco,
            LEAST(b.pe_vencidos::NUMERIC / 3, 1) AS c_pe,
-           (1 - b.cobertura_30d) AS c_sem_cobertura
+           (1 - LEAST(b.cobertura_30d / 0.5, 1)) AS c_sem_cobertura
     FROM base b
 ),
 pontuado AS (

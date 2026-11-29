@@ -120,7 +120,7 @@ GeoJSON `FeatureCollection` de pontos.
 | `focos[i][foto]` | arquivo | não |
 | `denuncia_id` | inteiro | não, marca a denúncia como `vistoriada` |
 
-`cd_setor` é calculado no backend com `ST_Contains`. Fora de Birigui: `422`.
+`cd_setor` é calculado no backend com `ST_Contains`. Fora dos setores carregados: `422`. `visitado_em` é sempre `now()` do servidor, nunca enviado pelo cliente, e `origem` é sempre `campo`.
 
 Resposta `201`:
 
