@@ -6,6 +6,7 @@ Comece pelo [README da raiz](../README.md) para subir o ambiente. Depois:
 |---|---|
 | [arquitetura.md](arquitetura.md) | Para entender a stack, as camadas e onde cada coisa fica. |
 | [convencoes.md](convencoes.md) | Antes de escrever código: estilo, testes, comentários, logs, commits. |
+| [db/](db/) | Schema SQL, view `prioridade_setor`, verificações e contrato da API. |
 | [adr/](adr/) | Para saber por que uma decisão foi tomada (e antes de revertê-la). |
 | [melhorias.md](melhorias.md) | Para registrar ou escolher uma melhoria pendente. |
 

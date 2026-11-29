@@ -44,7 +44,7 @@ Interfaces são registradas no container em `app/Providers/AppServiceProvider.ph
 
 ### Modelo de dados e contrato da API
 
-[doc/db/](../doc/db/) é a referência do domínio:
+[docs/db/](db/) é a referência do domínio:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -53,8 +53,9 @@ Interfaces são registradas no container em `app/Providers/AppServiceProvider.ph
 | `03_testes.sql` | Consultas de sanidade da view (cada linha retornada é uma falha). |
 | `CONTRATO_API.md` | Endpoints `/api/v1` (`/alerta`, `/setores`, `/ranking`, `/visitas`, `/denuncias`, `/plano-semana`...), enums e erros. |
 
-A estrutura do banco é aplicada por migrations do Laravel, que reproduzem esses SQLs; a view entra por
-`DB::statement` numa migration. Mudou o schema ou o contrato? Atualize `doc/db/` no mesmo commit.
+As migrations do Laravel reproduzem esses SQLs literalmente (`DB::statement`), e
+`tests/Feature/DatabaseSchemaTest.php` roda as verificações de `03_testes.sql`. Mudou o schema, a view ou o
+contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../backend/README.md).
 
 ### Dados geoespaciais
 
@@ -105,4 +106,4 @@ A configuração chega aos containers por variáveis de ambiente (`env_file`); o
 | GET | `/api/v1/health` | Estado da API, banco conectado e versão do PostGIS. |
 | GET | `/api/v1/user` | Usuário autenticado (Sanctum). |
 
-Os endpoints de domínio a implementar estão em [doc/db/CONTRATO_API.md](../doc/db/CONTRATO_API.md).
+Os endpoints de domínio a implementar estão em [docs/db/CONTRATO_API.md](db/CONTRATO_API.md).

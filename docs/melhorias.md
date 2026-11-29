@@ -24,10 +24,12 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M7 | Não há testes de componentes React. | Adicionar jsdom + Testing Library ao Vitest. | Base do projeto |
 | M8 | O healthcheck do Postgres usa `pg_isready` pelo socket e pode ficar "healthy" durante os scripts de init. | Checar por TCP (`-h 127.0.0.1`) para só liberar a aplicação depois do init. | `docker-compose*.yml` |
 | M9 | Não há análise estática no backend. | Adicionar Larastan ao `make lint`. | Base do projeto |
-| M10 | O schema de `doc/db/` ainda não tem migrations; o banco local não tem as tabelas do domínio. | Converter `01_schema.sql` e `02_view_prioridade_setor.sql` em migrations e `03_testes.sql` em testes PHPUnit. | `doc/db/` |
-| M11 | A documentação está em duas pastas, `doc/` e `docs/`. | Mover `doc/db/` para `docs/db/` e ajustar os links. | `doc/db/` |
+| M12 | `denuncias` usa `criado_em`, enquanto as demais tabelas usam `created_at`; os timestamps do Eloquent vão precisar de configuração própria nesse model. | Padronizar para `created_at` em `docs/db/01_schema.sql` e numa migration nova, ou declarar `CREATED_AT = 'criado_em'` no model. | `docs/db/01_schema.sql` |
+| M13 | As migrations repetem o SQL de `docs/db/`; os dois podem divergir sem que nada avise. | Teste que compara o schema migrado (`pg_dump --schema-only`) com o resultado de aplicar `docs/db/`. | `database/migrations` |
 
 ## Concluídas
 
 | ID | Melhoria | Commit/PR |
 |---|---|---|
+| M10 | Migrations do schema e da view a partir de `docs/db/`, com teste das verificações de `03_testes.sql`. | este commit |
+| M11 | `doc/db/` movido para `docs/db/`. | este commit |

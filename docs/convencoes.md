@@ -5,7 +5,7 @@ Princípios: **Clean Code, SOLID, KISS**. Na dúvida, a solução mais simples q
 
 ## Idioma
 
-- **Vocabulário do domínio em pt-BR**, exatamente como em [doc/db/](../doc/db/): tabelas, colunas, valores de
+- **Vocabulário do domínio em pt-BR**, exatamente como em [db/](db/): tabelas, colunas, valores de
   enum, rotas e campos JSON (`setores`, `cd_setor`, `pontos_estrategicos`, `/plano-semana`). São termos do
   programa de controle da dengue e o contrato público da API.
 - Models e classes de domínio seguem o termo, no singular: `Setor`, `PontoEstrategico`, `Visita`, com

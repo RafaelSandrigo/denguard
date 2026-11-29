@@ -5,7 +5,7 @@ Projeto open source (hackathon). Leia [docs/README.md](docs/README.md) antes de 
 | Assunto | Arquivo |
 |---|---|
 | Stack, camadas, fluxo de uma requisição | [docs/arquitetura.md](docs/arquitetura.md) |
-| Modelo de dados (SQL) e contrato da API | [doc/db/](doc/db/) |
+| Modelo de dados (SQL) e contrato da API | [docs/db/](docs/db/) |
 | Regras de código, testes, comentários, logs | [docs/convencoes.md](docs/convencoes.md) |
 | Decisões de arquitetura (ADRs) | [docs/adr/](docs/adr/) |
 | Melhorias identificadas (backlog) | [docs/melhorias.md](docs/melhorias.md) |
@@ -45,7 +45,7 @@ Use só os alvos locais. Os alvos `prod-*` são do mantenedor; não os execute.
 - Comentários dizem o porquê. Não apague comentários existentes ao refatorar.
   Funções públicas têm docblock com a intenção e um exemplo de uso.
 - Logs em JSON estruturado.
-- Domínio (tabelas, colunas, rotas, campos JSON, models) em pt-BR como em `doc/db/`; o resto do código em
+- Domínio (tabelas, colunas, rotas, campos JSON, models) em pt-BR como em `docs/db/`; o resto do código em
   inglês; documentação, mensagens de commit e textos da UI em pt-BR.
 - A documentação muda no mesmo commit que o código. Melhoria percebida e fora do escopo atual vai para
   `docs/melhorias.md` no mesmo commit.
@@ -57,4 +57,6 @@ Use só os alvos locais. Os alvos `prod-*` são do mantenedor; não os execute.
 - Os testes do backend nunca rodam fora de um banco `*_test` (trava em `backend/tests/TestCase.php`).
   Não remova a trava nem os `<server ... force="true">` do `phpunit.xml`.
 - O papel do banco usado pela aplicação não é superusuário: extensões do Postgres são criadas em
-  `docker/postgres/init/20-denguard.sh`, não em migrations.
+  `docker/postgres/init/20-denguard.sh`; a migration só as garante com `IF NOT EXISTS`.
+- Schema e view vêm de `docs/db/`, por `DB::statement`. Alterar tabela usada pela view `prioridade_setor`
+  exige recriar a view na mesma migration: regras em [backend/README.md](backend/README.md).

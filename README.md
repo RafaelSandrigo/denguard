@@ -61,7 +61,7 @@ qualquer teste que tente rodar em outro banco.
 
 A extensão vem instalada nos bancos `denguard` e `denguard_test`; `GET /api/v1/health` mostra a versão.
 Convenções espaciais em [docs/arquitetura.md](docs/arquitetura.md#dados-geoespaciais); modelo de dados e
-contrato da API em [doc/db/](doc/db/).
+contrato da API em [docs/db/](docs/db/).
 
 ## Produção
 
