@@ -32,7 +32,7 @@ server {
 
     location ~ ^/(api|sanctum|up)(/|$) {
         include fastcgi_params;
-        fastcgi_pass app:9000;
+        fastcgi_pass denguard-app:9000;
         fastcgi_param SCRIPT_FILENAME /var/www/html/public/index.php;
         fastcgi_param SCRIPT_NAME /index.php;
         # O acesso público é sempre HTTPS; proxy -> nginx é HTTP interno.

@@ -65,7 +65,12 @@ services:
       target: prod
       args:
         CONFIG_DIR: docker/php
-    networks: [internal, egress]
+    networks:
+      # Alias exclusivo: o denguard-web também está na prod-network, onde um "app" de outra stack
+      # poderia responder pelo mesmo nome.
+      internal:
+        aliases: [denguard-app]
+      egress: {}
     deploy:
       resources:
         limits: { cpus: "1.0", memory: 512M }
