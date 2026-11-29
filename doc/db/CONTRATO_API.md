@@ -1,0 +1,166 @@
+# Contrato da API
+
+Base: `/api/v1`. JSON em `snake_case`. Datas em ISO 8601 UTC. Coordenadas em WGS84 (SRID 4326), GeoJSON com `[lon, lat]`.
+
+## Enums
+
+| Campo | Valores |
+|---|---|
+| `tipo_imovel` | `residencia`, `comercio`, `terreno_baldio`, `ponto_estrategico`, `outro` |
+| `situacao` | `trabalhado`, `fechado`, `recusado` |
+| `tipo_deposito` | `A1`, `A2`, `B`, `C`, `D1`, `D2`, `E` |
+| `categoria` (PE) | `borracharia`, `lava_rapido`, `pneus`, `desmanche`, `sucata_reciclagem`, `cemiterio`, `outro` |
+| `precisao_geo` | `endereco`, `rua`, `cep`, `manual` |
+| `origem` | `campo`, `simulado`, `cidadao`, `cnpj`, `manual`, `osm` |
+
+## GET /alerta
+
+```json
+{
+  "geocode": "3506508",
+  "municipio": "Birigui",
+  "se": 202647,
+  "data_ini_se": "2026-11-22",
+  "nivel": 3,
+  "casos_est": 12.5,
+  "rt": 1.2,
+  "tendencia": "subindo",
+  "historico": [{ "se": 202646, "casos_est": 9.0, "nivel": 2 }],
+  "previsao": [{ "data": "2026-12-01", "temp_min": 21.0, "temp_max": 33.5, "precip_mm": 12.0 }]
+}
+```
+
+`tendencia`: `subindo` se `rt > 1` nas 2 últimas semanas, `caindo` se `rt < 1` nas 2 últimas, senão `estavel`. Histórico das últimas 12 semanas. `nivel`: 1 verde, 2 amarelo, 3 laranja, 4 vermelho.
+
+## GET /setores
+
+GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `prioridade_setor`.
+
+```json
+{
+  "type": "FeatureCollection",
+  "data_referencia": "2026-11-29T18:00:00Z",
+  "features": [{
+    "type": "Feature",
+    "geometry": { "type": "MultiPolygon", "coordinates": [] },
+    "properties": {
+      "cd_setor": "350650805000002",
+      "rotulo": "Jd Alvorada",
+      "bairro": "Jd Alvorada",
+      "domicilios": 300,
+      "risco_estrutural": 0.9,
+      "imoveis_trabalhados_30d": 0,
+      "imoveis_com_foco_30d": 0,
+      "cobertura_30d": 0.0,
+      "indice_foco_30d": null,
+      "foco_estimado": true,
+      "pe_total": 0,
+      "pe_vencidos": 0,
+      "denuncias_pendentes": 0,
+      "c_risco": 0.9,
+      "c_sem_cobertura": 1.0,
+      "c_foco": 0.9,
+      "c_pe": 0.0,
+      "prioridade": 0.84,
+      "ponto_cego": true,
+      "ranking": 1
+    }
+  }]
+}
+```
+
+## GET /ranking?limite=10
+
+Mesmas `properties` de `/setores`, sem geometria, ordenado por `ranking`.
+
+## GET /pontos-cegos
+
+Mesmas `properties`, filtrado por `ponto_cego = true`, ordenado por `risco_estrutural` desc.
+
+## GET /pontos-estrategicos?vencidos=true
+
+GeoJSON `FeatureCollection` de pontos.
+
+```json
+{
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [-50.345, -21.295] },
+  "properties": {
+    "id": 1,
+    "nome": "Borracharia X",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua ..., 123",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000001",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+  }
+}
+```
+
+`vencido`: sem visita ou última visita há mais de 15 dias da `data_referencia`.
+
+## POST /visitas
+
+`multipart/form-data`. Foto: até 5 MB, `jpeg`, `png` ou `webp`. Limite: 30 requisições por minuto por IP.
+
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| `lat`, `lon` | número | sim |
+| `tipo_imovel` | enum | sim |
+| `situacao` | enum | sim |
+| `tem_foco` | booleano | sim |
+| `agente` | texto | sim |
+| `ponto_estrategico_id` | inteiro | se `tipo_imovel = ponto_estrategico` |
+| `focos[i][tipo_deposito]` | enum | se `tem_foco` |
+| `focos[i][quantidade]` | inteiro | não, padrão 1 |
+| `focos[i][foto]` | arquivo | não |
+| `denuncia_id` | inteiro | não, marca a denúncia como `vistoriada` |
+
+`cd_setor` é calculado no backend com `ST_Contains`. Fora de Birigui: `422`.
+
+Resposta `201`:
+
+```json
+{ "id": 42, "cd_setor": "350650805000001", "setor": { "ranking": 2, "prioridade": 0.61 } }
+```
+
+## POST /denuncias
+
+`multipart/form-data`: `lat`, `lon`, `descricao` (até 500 caracteres), `foto` (opcional, mesmas regras). Limite: 5 por minuto por IP. Resposta `201` com `id` e `cd_setor`.
+
+## GET /plano-semana?equipes=4&setores_por_equipe=3
+
+Gerado por template a partir da view. Sem IA.
+
+```json
+{
+  "data_referencia": "2026-11-29T18:00:00Z",
+  "alerta": { "nivel": 3, "tendencia": "subindo" },
+  "urgencia": "alta",
+  "equipes": [{
+    "equipe": 1,
+    "setores": [{
+      "cd_setor": "350650805000002",
+      "rotulo": "Jd Alvorada",
+      "prioridade": 0.84,
+      "motivos": ["risco estrutural alto (0,90)", "sem vistoria nos últimos 30 dias", "ponto cego"]
+    }]
+  }],
+  "pontos_estrategicos_vencidos": [{ "id": 1, "nome": "Borracharia X", "dias_sem_vistoria": null }],
+  "denuncias_pendentes": 3
+}
+```
+
+`urgencia`: nível 1 `baixa`, 2 `moderada`, 3 `alta`, 4 `critica`. Distribuição: setores em ordem de `ranking`, round-robin entre equipes. `motivos`: componentes com valor acima de 0,6, mais `ponto cego` e `N pontos estratégicos vencidos` quando houver.
+
+## Erros
+
+```json
+{ "erro": "validacao", "mensagem": "texto legível", "campos": { "lat": ["obrigatório"] } }
+```
+
+`422` validação, `429` limite de taxa, `500` interno.

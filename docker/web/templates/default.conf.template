@@ -1,0 +1,59 @@
+# denguard-web (produção): serve a SPA e encaminha a API ao php-fpm (mesma origem).
+# Fica atrás de um proxy reverso (Traefik); o TLS termina antes do nginx.
+
+# IP real do cliente: só confia no cabeçalho vindo de redes privadas (Traefik).
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 192.168.0.0/16;
+# Cabeçalho do CDN na borda. Troque por X-Forwarded-For se não houver CDN.
+real_ip_header CF-Connecting-IP;
+
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+    client_max_body_size 20m;
+    root /srv/spa;
+
+    # img-src aceita https: para os tiles de mapa (PostGIS/Leaflet etc.). Restrinja aos provedores
+    # quando eles forem definidos.
+    set $csp "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy $csp always;
+
+    location = /health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok";
+    }
+
+    location ~ ^/(api|sanctum|up)(/|$) {
+        include fastcgi_params;
+        fastcgi_pass app:9000;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        # O acesso público é sempre HTTPS; proxy -> nginx é HTTP interno.
+        fastcgi_param HTTPS on;
+        fastcgi_param HTTP_X_FORWARDED_PROTO https;
+        fastcgi_hide_header X-Powered-By;
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy $csp always;
+    }
+}

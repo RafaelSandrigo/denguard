@@ -1,0 +1,156 @@
+# Denguard — PRODUÇÃO.
+#
+#   - O tráfego chega por um Traefik que já existe na rede externa "prod-network" (o TLS termina antes dele).
+#   - Sem "ports:". Só o denguard-web entra na prod-network.
+#   - Use o Makefile (make prod-*).
+#   - app, queue, scheduler e denguard-web rodam imagens geradas de um commit por "make prod-release"
+#     (contexto ./.release, um "git archive" do commit). Editar arquivos aqui não muda produção até
+#     o próximo release.
+# O ambiente local fica em docker-compose.local.yml (make up).
+
+name: denguard
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-php: &php
+  image: denguard-php:release
+  logging: *logging
+  # A imagem é construída pelo serviço "app" (evita builds concorrentes da mesma tag).
+  pull_policy: never
+  env_file: [.env]
+  restart: unless-stopped
+  volumes:
+    - storage:/var/www/html/storage/app
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  denguard-web:
+    logging: *logging
+    image: denguard-web:release
+    build:
+      context: ./.release
+      dockerfile: docker/web/Dockerfile
+    restart: unless-stopped
+    depends_on: [app]
+    networks: [prod-network, internal]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 128M }
+    healthcheck:
+      # 127.0.0.1: no alpine, "localhost" resolve primeiro para ::1.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=prod-network"
+      - "traefik.http.routers.denguard.rule=Host(`${APP_DOMAIN}`)"
+      - "traefik.http.routers.denguard.entrypoints=web"
+      - "traefik.http.routers.denguard.service=denguard-web"
+      - "traefik.http.services.denguard-web.loadbalancer.server.port=80"
+
+  app:
+    <<: *php
+    build:
+      context: ./.release
+      dockerfile: docker/php/Dockerfile
+      target: prod
+      args:
+        CONFIG_DIR: docker/php
+    networks: [internal, egress]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+
+  queue:
+    <<: *php
+    user: www-data
+    command: ["php", "artisan", "queue:work", "redis", "--sleep=1", "--tries=3", "--max-time=3600"]
+    networks: [internal, egress]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  scheduler:
+    <<: *php
+    user: www-data
+    command: ["php", "artisan", "schedule:work"]
+    networks: [internal, egress]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 128M }
+
+  # Migrations (make prod-release, make prod-migrate). Sem cache de configuração.
+  migrate:
+    <<: *php
+    profiles: [ops]
+    restart: "no"
+    user: www-data
+    entrypoint: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+    command: []
+    networks: [internal]
+
+  postgres:
+    logging: *logging
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ROOT_PASSWORD:?defina DB_ROOT_PASSWORD no .env}
+      APP_DB_NAME: ${DB_DATABASE}
+      APP_DB_USER: ${DB_USERNAME}
+      APP_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Arquivo (e não o diretório): o diretório esconderia o 10_postgis.sh da imagem.
+      - ./docker/postgres/init/20-denguard.sh:/docker-entrypoint-initdb.d/20-denguard.sh:ro
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d \"$$APP_DB_NAME\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    logging: *logging
+    image: redis:8.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env}", "--appendonly", "yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 128M }
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  prod-network:
+    external: true
+  # Banco, cache e php-fpm: sem saída para a internet.
+  internal:
+    internal: true
+  # Saída para a internet (SMTP, APIs externas), sem acesso direto do banco.
+  egress: {}
+
+volumes:
+  postgres_data:
+  redis_data:
+  storage:

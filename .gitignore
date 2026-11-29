@@ -1,0 +1,16 @@
+# OS / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Segredos e ambiente: só os exemplos são versionados
+.env
+.env.*
+!.env.example
+!.env.local.example
+!backend/.env.testing
+
+# Contexto das imagens de produção: git archive do commit (make prod-release)
+.release/
