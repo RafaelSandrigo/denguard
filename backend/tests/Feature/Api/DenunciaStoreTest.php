@@ -141,6 +141,16 @@ class DenunciaStoreTest extends TestCase
         $this->assertSame([], Storage::disk('public')->allFiles());
     }
 
+    public function test_rejects_foto_above_16_megapixels_before_decoding_it(): void
+    {
+        $foto = UploadedFile::fake()->createWithContent('foto.jpg', $this->jpegWithExif(4100, 4100));
+
+        $response = $this->postDenuncia(['foto' => $foto]);
+
+        $this->assertFieldErrors($response, ['foto' => ['inválido: imagem com 16,8 MP (4100 × 4100 px); esperado até 16 MP']]);
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+
     public function test_rejects_file_that_is_not_an_image(): void
     {
         $foto = UploadedFile::fake()->create('foto.gif', 10, 'image/gif');

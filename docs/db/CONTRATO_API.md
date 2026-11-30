@@ -158,7 +158,7 @@ na view).
 
 ## POST /visitas
 
-`multipart/form-data`. Foto: até 5 MB, `jpeg`, `png` ou `webp`. Limite: 30 requisições por minuto por IP.
+`multipart/form-data`. Foto: até 5 MB, `jpeg`, `png` ou `webp`, com até 8000 px de lado e até 16 megapixels (acima disso, `422`). Limite: 30 requisições por minuto por IP.
 
 | Campo | Tipo | Obrigatório |
 |---|---|---|
@@ -225,8 +225,8 @@ Resposta `201`:
 - O servidor define `status = pendente`, `origem = cidadao` e `criado_em = now()`; nada disso vem do cliente.
 - **Privacidade:** a API não pede nem guarda nome, telefone ou e-mail. Telefones e e-mails escritos na `descricao`
   são trocados por `[telefone removido]` e `[e-mail removido]` antes de gravar.
-- Foto: mesmas regras da foto de foco em `POST /visitas` (conteúdo `jpeg`, `png` ou `webp`, até 5 MB e 8000 px de
-  lado, recodificada sem EXIF nem GPS). Fica no disco `public` em `denuncias/<uuid>.<ext>`; `denuncias.foto_path`
+- Foto: mesmas regras da foto de foco em `POST /visitas` (conteúdo `jpeg`, `png` ou `webp`, até 5 MB, 8000 px de
+  lado e 16 megapixels, recodificada sem EXIF nem GPS). Fica no disco `public` em `denuncias/<uuid>.<ext>`; `denuncias.foto_path`
   guarda o caminho. Se a gravação falhar, a foto é apagada.
 - A denúncia vira `vistoriada` só por `POST /visitas` com `denuncia_id`.
 
