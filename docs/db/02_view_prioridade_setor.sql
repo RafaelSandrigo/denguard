@@ -97,5 +97,23 @@ SELECT p.cd_setor,
        p.prioridade,
        p.ponto_cego,
        RANK() OVER (ORDER BY p.prioridade DESC) AS ranking,
-       (SELECT data_referencia FROM ref) AS data_referencia
+       (SELECT data_referencia FROM ref) AS data_referencia,
+       array_remove(ARRAY[
+           CASE WHEN p.risco_estrutural > 0.6
+                THEN 'risco estrutural alto (' || replace(to_char(p.risco_estrutural, 'FM0.00'), '.', ',') || ')' END,
+           CASE WHEN p.c_sem_cobertura > 0.6 AND p.imoveis_trabalhados_30d = 0
+                THEN 'sem vistoria nos últimos 30 dias'
+                WHEN p.c_sem_cobertura > 0.6 AND p.imoveis_trabalhados_30d < 20
+                THEN 'cobertura baixa (' || p.imoveis_trabalhados_30d || ' de ' || p.domicilios || ' domicílios)'
+                WHEN p.c_sem_cobertura > 0.6
+                THEN 'cobertura baixa nos últimos 30 dias (' || ROUND(p.cobertura_30d * 100) || '%)' END,
+           CASE WHEN p.foco_estimado OR p.c_foco <= 0.6 THEN NULL
+                WHEN p.imoveis_trabalhados_30d < 20
+                THEN 'foco em ' || p.imoveis_com_foco_30d || ' de ' || p.imoveis_trabalhados_30d
+                     || CASE WHEN p.imoveis_trabalhados_30d = 1 THEN ' imóvel vistoriado' ELSE ' imóveis vistoriados' END
+                ELSE 'índice de foco alto (' || replace(to_char(p.indice_foco_30d * 100, 'FM990.0'), '.', ',') || '%)' END,
+           CASE WHEN p.ponto_cego THEN 'ponto cego' END,
+           CASE WHEN p.pe_vencidos = 1 THEN '1 ponto estratégico vencido'
+                WHEN p.pe_vencidos > 1 THEN p.pe_vencidos || ' pontos estratégicos vencidos' END
+       ], NULL) AS motivos
 FROM pontuado p;
