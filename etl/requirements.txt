@@ -1,2 +1,8 @@
-requests
-psycopg[binary]
+psycopg[binary]==3.2.13
+pytest==8.3.4
+requests==2.33.1
+pandas==3.0.2
+geopandas==1.2.0
+pyogrio==0.13.0
+shapely==2.2.0
+matplotlib==3.10.9

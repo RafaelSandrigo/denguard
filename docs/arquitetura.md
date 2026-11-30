@@ -51,6 +51,7 @@ Interfaces são registradas no container em `app/Providers/AppServiceProvider.ph
 | `01_schema.sql` | Tabelas: `setores`, `pontos_estrategicos`, `alertas_cidade`, `clima_previsao`, `visitas`, `focos`, `denuncias`. |
 | `02_view_prioridade_setor.sql` | View `prioridade_setor`: componentes de risco, prioridade e ranking por setor. |
 | `03_testes.sql` | Consultas de sanidade da view (cada linha retornada é uma falha). |
+| `04_view_alerta_atual.sql` | View `alerta_atual`: semana mais recente de alerta por município, com a tendência. |
 | `CONTRATO_API.md` | Endpoints `/api/v1` (`/alerta`, `/setores`, `/ranking`, `/visitas`, `/denuncias`, `/plano-semana`...), enums e erros. |
 
 As migrations do Laravel reproduzem esses SQLs literalmente (`DB::statement`), e
