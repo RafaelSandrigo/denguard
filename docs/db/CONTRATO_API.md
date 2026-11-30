@@ -133,7 +133,8 @@ na view).
   em `pe_total`/`pe_vencidos` do setor. `id_externo` e `mei` nunca saem na API.
 - `vencidos=true`: só os vencidos; `vencidos=false`: só os em dia; sem o parâmetro: todos. Outro valor: `422`.
 - `ultima_visita`: ISO 8601 UTC ou `null`. `dias_sem_vistoria`: dias inteiros (arredondados para baixo) entre
-  `ultima_visita` e `data_referencia`; `null` se nunca houve visita.
+  `ultima_visita` e `data_referencia`, nunca negativo (visita depois da `data_referencia` conta `0`); `null` se
+  nunca houve visita.
 - Ponto fora dos setores carregados: `cd_setor: null`.
 
 ## POST /visitas

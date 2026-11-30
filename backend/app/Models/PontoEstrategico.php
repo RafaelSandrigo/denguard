@@ -15,7 +15,8 @@ class PontoEstrategico extends Model
     private const VENCIDO_SQL = '(ultima_visita_pe.ultima_visita IS NULL'
         .' OR ultima_visita_pe.ultima_visita < ?::timestamptz - make_interval(days => '.self::DIAS_PARA_VENCER.'))';
 
-    private const DIAS_SEM_VISTORIA_SQL = 'FLOOR(EXTRACT(EPOCH FROM (?::timestamptz - ultima_visita_pe.ultima_visita)) / 86400)::integer';
+    private const DIAS_SEM_VISTORIA_SQL = 'FLOOR(EXTRACT(EPOCH FROM ('
+        .'GREATEST(?::timestamptz, ultima_visita_pe.ultima_visita) - ultima_visita_pe.ultima_visita)) / 86400)::integer';
 
     protected $table = 'pontos_estrategicos';
 

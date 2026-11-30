@@ -94,6 +94,16 @@ class PontoEstrategicoIndexTest extends TestCase
         $this->assertFalse($properties['vencido']);
     }
 
+    public function test_visita_after_data_referencia_counts_zero_dias(): void
+    {
+        $visitadoDepois = $this->insertVisitedPonto('2026-11-30 10:00:00+00');
+
+        $properties = $this->propertiesOf($visitadoDepois);
+
+        $this->assertSame(0, $properties['dias_sem_vistoria']);
+        $this->assertFalse($properties['vencido']);
+    }
+
     public function test_ponto_outside_setores_has_null_cd_setor(): void
     {
         $this->assertNull($this->propertiesOf($this->foraDosSetores)['cd_setor']);
