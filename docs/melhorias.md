@@ -41,6 +41,8 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M26 | A divisão por proximidade é gulosa, não um agrupamento de verdade. | Avaliar `ST_ClusterKMeans` sobre os setores escolhidos, com o número de equipes como `k`, comparando com o guloso nos dados de Birigui. | `app/Services/SetorProximityGrouper.php` |
 | M27 | A máscara de contato da `descricao` das denúncias é uma regex simples: não pega nome próprio, telefone por extenso ("nove nove oito...") nem com separadores incomuns, e pode mascarar um número de 8 dígitos que não é telefone. | Avaliar um detector de dados pessoais (ou moderação manual antes de exibir o texto) e medir com denúncias reais anonimizadas. | `app/Services/ContactMasker.php` |
 | M28 | Nada impede várias denúncias iguais no mesmo ponto (mesmo cidadão reenviando ou vários vizinhos), o que infla `denuncias_pendentes` e a prioridade do setor. | Agrupar denúncias pendentes próximas (ex.: `ST_DWithin` de 30 m em 7 dias) na contagem da view ou ao gravar. | `POST /denuncias` |
+| M29 | O mapa usa os tiles oficiais do OpenStreetMap, que o `00_PLANO.md` desaconselha para a demo; a Carto, sugerida no plano, passou a exigir chave. | Avaliar um provedor com plano gratuito liberado por domínio (ex.: Stadia) e, com o provedor definido, fechar o `img-src` da CSP (M3). | `frontend/src/painel/MapaSetores.tsx` |
+| M30 | A view `prioridade_setor` conta os pontos estratégicos de MEI em `pe_total`/`pe_vencidos`, mas a API esconde os MEI em `/pontos-estrategicos` e no `/plano-semana`: o painel diz "4 PEs vencidos" num setor e nenhum aparece no mapa nem no plano. | Filtrar `NOT p.mei` também na view (o MEI fica de fora por privacidade, então não deveria pesar na prioridade), com migration recriando a view. | `docs/db/02_view_prioridade_setor.sql` |
 
 ## Concluídas
 
@@ -48,3 +50,6 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 |---|---|---|
 | M10 | Migrations do schema e da view a partir de `docs/db/`, com teste das verificações de `03_testes.sql`. | este commit |
 | M11 | `doc/db/` movido para `docs/db/`. | este commit |
+| M31 | O frontend recalculava os motivos do setor; agora exibe a coluna `motivos` da view, que a F5 repassa (`e22a0ca`). | `3483685` |
+| M32 | O `/plano-semana` mandava a mesma equipe de uma ponta a outra da cidade (round-robin); agora divide os setores por proximidade. | PR #4 (`dc3db08`) |
+| M33 | O front usava o `ClienteHibrido` (API em parte, mock no resto); com todos os endpoints na F5, fala só com a API, e o mock fica para o `?mock`. | `15e48b2` |

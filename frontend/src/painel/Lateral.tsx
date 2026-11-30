@@ -1,0 +1,82 @@
+import { useState } from 'react'
+import type { HttpClient } from '../api/httpClient'
+import { fetchPontosCegos, fetchRanking } from '../api/painelApi'
+import type { SetorProps } from '../api/types'
+import { Carregando } from './Carregando'
+import { DetalheSetor } from './DetalheSetor'
+import './lateral.css'
+import { PlanoSemana } from './PlanoSemana'
+import { PontosCegos } from './PontosCegos'
+import { Ranking } from './Ranking'
+import { useRecurso } from './useRecurso'
+
+type Aba = 'prioridades' | 'plano'
+
+type LateralProps = {
+  http: HttpClient
+  setor: SetorProps | null
+  aoSelecionar: (cdSetor: string | null) => void
+}
+
+/**
+ * Coluna da direita: o detalhe do setor escolhido ou, sem seleção, as abas de prioridades e plano.
+ *
+ * Exemplo: `<Lateral http={http} setor={setorSelecionado} aoSelecionar={setSelecionado} />`
+ */
+export function Lateral({ http, setor, aoSelecionar }: LateralProps) {
+  const [aba, setAba] = useState<Aba>('prioridades')
+  if (setor) return <DetalheSetor setor={setor} aoFechar={() => aoSelecionar(null)} />
+  return (
+    <>
+      <nav className="abas" aria-label="Seções da lateral">
+        <BotaoAba ativa={aba === 'prioridades'} aoClicar={() => setAba('prioridades')}>
+          Prioridades
+        </BotaoAba>
+        <BotaoAba ativa={aba === 'plano'} aoClicar={() => setAba('plano')}>
+          Plano da semana
+        </BotaoAba>
+      </nav>
+      {aba === 'prioridades' ? (
+        <Prioridades http={http} aoSelecionar={aoSelecionar} />
+      ) : (
+        <PlanoSemana http={http} aoSelecionar={aoSelecionar} />
+      )}
+    </>
+  )
+}
+
+type BotaoAbaProps = { ativa: boolean; aoClicar: () => void; children: string }
+
+function BotaoAba({ ativa, aoClicar, children }: BotaoAbaProps) {
+  return (
+    <button
+      type="button"
+      className={ativa ? 'aba aba--ativa' : 'aba'}
+      aria-pressed={ativa}
+      onClick={aoClicar}
+    >
+      {children}
+    </button>
+  )
+}
+
+function Prioridades({
+  http,
+  aoSelecionar,
+}: {
+  http: HttpClient
+  aoSelecionar: (cdSetor: string) => void
+}) {
+  const ranking = useRecurso(fetchRanking, http)
+  const pontosCegos = useRecurso(fetchPontosCegos, http)
+  return (
+    <>
+      <Carregando estado={ranking} nome="o ranking">
+        {(dados) => <Ranking setores={dados} aoSelecionar={aoSelecionar} />}
+      </Carregando>
+      <Carregando estado={pontosCegos} nome="os pontos cegos">
+        {(dados) => <PontosCegos setores={dados} aoSelecionar={aoSelecionar} />}
+      </Carregando>
+    </>
+  )
+}

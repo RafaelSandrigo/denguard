@@ -1,0 +1,16 @@
+/* Só o que a denúncia tem a mais que a tela do agente (agente.css): o campo de descrição. */
+.campo-descricao {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  resize: vertical;
+  border: 2px solid #c9ced4;
+  border-radius: 10px;
+}
+
+.campo-descricao__contador {
+  font-size: 13px;
+  font-weight: 400;
+  color: #59636e;
+}

@@ -5,12 +5,10 @@
     'Segoe UI',
     Roboto,
     sans-serif;
-  color-scheme: light dark;
+  color: #1f2328;
+  background: #f6f7f9;
 }
 
 body {
   margin: 0;
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
 }
