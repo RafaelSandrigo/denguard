@@ -4,6 +4,7 @@ import pontosCegos from '../mocks/pontos_cegos.json'
 import pontosEstrategicos from '../mocks/pontos_estrategicos.json'
 import ranking from '../mocks/ranking.json'
 import setores from '../mocks/setores.json'
+import { registrarVisitaMock } from '../mocks/visitaMock'
 import type { HttpClient } from './httpClient'
 
 // Respostas falsas no formato do CONTRATO_API.md, para construir o painel antes da API existir.
@@ -35,6 +36,16 @@ export class MockHttpClient implements HttpClient {
       )
     }
     return RESPOSTAS[path] as T
+  }
+
+  private visitasRegistradas = 0
+
+  async postForm<T>(path: string, form: FormData): Promise<T> {
+    if (path !== '/api/v1/visitas') {
+      throw new Error(`MockHttpClient: sem mock de POST para "${path}"; esperado /api/v1/visitas`)
+    }
+    this.visitasRegistradas += 1
+    return registrarVisitaMock(FONTES_PLANO.setores, form, this.visitasRegistradas) as T
   }
 }
 
