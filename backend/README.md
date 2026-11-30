@@ -14,6 +14,7 @@ exatamente como estão.
 | `2026_11_30_000001` a `000007` | Uma por tabela de `01_schema.sql`, na ordem das foreign keys: `setores`, `pontos_estrategicos`, `alertas_cidade`, `clima_previsao`, `visitas`, `focos`, `denuncias` |
 | `2026_11_30_000008_create_prioridade_setor_view` | `02_view_prioridade_setor.sql` |
 | `2026_11_30_000009_create_alerta_atual_view` | `04_view_alerta_atual.sql` |
+| `2026_11_30_040542_add_motivos_prioridade_setor_view` | `02_view_prioridade_setor.sql` atual (coluna `motivos`); o `down` volta ao SQL da `000008` |
 
 O Laravel roda as migrations em ordem alfabética do nome. As de cima usam o prefixo `2026_11_30_`, posterior à
 data em que o `make:migration` gera os nomes hoje; uma migration nova que dependa delas precisa de um prefixo

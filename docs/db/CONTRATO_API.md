@@ -77,15 +77,34 @@ GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `pr
       "c_pe": 0.0,
       "prioridade": 0.84,
       "ponto_cego": true,
-      "ranking": 1
+      "ranking": 1,
+      "motivos": ["risco estrutural alto (0,90)", "sem vistoria nos últimos 30 dias", "ponto cego"]
     }
   }]
 }
 ```
 
+`motivos` (`text[]` na view, array de strings no JSON) explica a prioridade do setor, na ordem abaixo. A lista
+pode vir vazia. Os textos são gerados pela view `prioridade_setor`; a API repassa sem recalcular.
+
+| Motivo | Quando aparece | Texto |
+|---|---|---|
+| Risco estrutural | `risco_estrutural > 0,6` | `risco estrutural alto (0,90)` |
+| Cobertura | `c_sem_cobertura > 0,6` sem nenhum imóvel vistoriado em 30 dias | `sem vistoria nos últimos 30 dias` |
+| | `c_sem_cobertura > 0,6` com menos de 20 imóveis vistoriados | `cobertura baixa (4 de 166 domicílios)` |
+| | `c_sem_cobertura > 0,6` com 20 ou mais | `cobertura baixa nos últimos 30 dias (15%)` |
+| Foco | `c_foco > 0,6` e `foco_estimado = false`, com menos de 20 imóveis vistoriados | `foco em 1 de 1 imóvel vistoriado`, `foco em 1 de 9 imóveis vistoriados` |
+| | `c_foco > 0,6` e `foco_estimado = false`, com 20 ou mais | `índice de foco alto (6,1%)` |
+| Ponto cego | `ponto_cego = true` | `ponto cego` |
+| Pontos estratégicos | `pe_vencidos > 0` | `1 ponto estratégico vencido`, `3 pontos estratégicos vencidos` |
+
+Com `foco_estimado = true` não há motivo de foco: o `c_foco` é o próprio risco estrutural, já coberto pelo motivo
+de risco e pelo de cobertura. Abaixo de 20 imóveis vistoriados, a contagem substitui a porcentagem, que engana em
+amostra pequena.
+
 ## GET /ranking?limite=10
 
-Mesmas `properties` de `/setores`, sem geometria, ordenado por `ranking` (empate: `cd_setor`).
+Mesmas `properties` de `/setores`, incluindo `motivos`, sem geometria, ordenado por `ranking` (empate: `cd_setor`).
 
 ```json
 { "data_referencia": "2026-11-29T18:00:00Z", "setores": [{ "cd_setor": "350650805000002", "ranking": 1, "...": "..." }] }
@@ -96,9 +115,9 @@ quantidade de linhas, mesmo no meio de um empate de `ranking`.
 
 ## GET /pontos-cegos
 
-Mesmas `properties`, filtrado por `ponto_cego = true`, ordenado por `risco_estrutural` desc (empate:
-`cd_setor`). Mesmo envelope de `/ranking` (`{ "data_referencia": "...", "setores": [...] }`), sem `limite`:
-vêm todos os pontos cegos.
+Mesmas `properties` de `/setores`, incluindo `motivos`, filtrado por `ponto_cego = true`, ordenado por
+`risco_estrutural` desc (empate: `cd_setor`). Mesmo envelope de `/ranking` (`{ "data_referencia": "...", "setores": [...] }`),
+sem `limite`: vêm todos os pontos cegos.
 
 ## GET /pontos-estrategicos?vencidos=true
 
@@ -189,7 +208,8 @@ Gerado por template a partir da view. Sem IA.
 }
 ```
 
-`urgencia`: nível 1 `baixa`, 2 `moderada`, 3 `alta`, 4 `critica`. Distribuição: setores em ordem de `ranking`, round-robin entre equipes. `motivos`: componentes com valor acima de 0,6, mais `ponto cego` e `N pontos estratégicos vencidos` quando houver.
+`urgencia`: nível 1 `baixa`, 2 `moderada`, 3 `alta`, 4 `critica`. Distribuição: setores em ordem de `ranking`, round-robin entre equipes. `motivos`: a coluna `motivos` da view `prioridade_setor`, como em `GET /setores`. O `/plano-semana` não recalcula os
+motivos.
 
 ## Erros
 
