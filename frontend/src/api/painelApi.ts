@@ -1,5 +1,23 @@
 import type { HttpClient } from './httpClient'
-import type { Alerta, SetoresCollection } from './types'
+import type { Alerta, SetoresCollection, SetorProps } from './types'
+
+/**
+ * Os setores mais prioritários, sem geometria, em ordem de ranking.
+ *
+ * Exemplo: `const top10 = await fetchRanking(new FetchHttpClient())`
+ */
+export function fetchRanking(http: HttpClient, limite = 10): Promise<SetorProps[]> {
+  return http.getJson<SetorProps[]>(`/api/v1/ranking?limite=${limite}`)
+}
+
+/**
+ * Setores de risco alto quase sem vistoria, do maior risco estrutural para o menor.
+ *
+ * Exemplo: `const cegos = await fetchPontosCegos(new FetchHttpClient())`
+ */
+export function fetchPontosCegos(http: HttpClient): Promise<SetorProps[]> {
+  return http.getJson<SetorProps[]>('/api/v1/pontos-cegos')
+}
 
 /**
  * Setores com a prioridade da view prioridade_setor, em GeoJSON.

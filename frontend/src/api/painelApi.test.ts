@@ -1,7 +1,53 @@
 import { describe, expect, it } from 'vitest'
-import { fetchAlerta, fetchSetores } from './painelApi'
-import type { Alerta, SetoresCollection } from './types'
+import { fetchAlerta, fetchPontosCegos, fetchRanking, fetchSetores } from './painelApi'
+import type { Alerta, SetoresCollection, SetorProps } from './types'
 import { FakeHttpClient } from '../test/FakeHttpClient'
+
+const SETOR: SetorProps = {
+  cd_setor: '350650805000002',
+  rotulo: 'Jd Alvorada',
+  bairro: 'Jd Alvorada',
+  domicilios: 300,
+  risco_estrutural: 0.9,
+  imoveis_trabalhados_30d: 0,
+  imoveis_com_foco_30d: 0,
+  cobertura_30d: 0,
+  indice_foco_30d: null,
+  foco_estimado: true,
+  pe_total: 0,
+  pe_vencidos: 0,
+  denuncias_pendentes: 0,
+  c_risco: 0.9,
+  c_sem_cobertura: 1,
+  c_foco: 0.9,
+  c_pe: 0,
+  prioridade: 0.84,
+  ponto_cego: true,
+  ranking: 1,
+}
+
+describe('fetchRanking', () => {
+  it('pede os 10 primeiros por padrão', async () => {
+    const http = new FakeHttpClient({ '/api/v1/ranking?limite=10': [SETOR] })
+
+    await expect(fetchRanking(http)).resolves.toEqual([SETOR])
+    expect(http.requestedPaths).toEqual(['/api/v1/ranking?limite=10'])
+  })
+
+  it('repassa o limite pedido', async () => {
+    const http = new FakeHttpClient({ '/api/v1/ranking?limite=3': [] })
+
+    await expect(fetchRanking(http, 3)).resolves.toEqual([])
+  })
+})
+
+describe('fetchPontosCegos', () => {
+  it('lê os pontos cegos em /api/v1/pontos-cegos', async () => {
+    const http = new FakeHttpClient({ '/api/v1/pontos-cegos': [SETOR] })
+
+    await expect(fetchPontosCegos(http)).resolves.toEqual([SETOR])
+  })
+})
 
 describe('fetchSetores', () => {
   it('lê os setores em /api/v1/setores', async () => {

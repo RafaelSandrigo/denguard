@@ -1,4 +1,6 @@
 import alerta from '../mocks/alerta.json'
+import pontosCegos from '../mocks/pontos_cegos.json'
+import ranking from '../mocks/ranking.json'
 import setores from '../mocks/setores.json'
 import type { HttpClient } from './httpClient'
 
@@ -9,6 +11,8 @@ import type { HttpClient } from './httpClient'
 const RESPOSTAS: Record<string, unknown> = {
   '/api/v1/setores': setores,
   '/api/v1/alerta': alerta,
+  '/api/v1/ranking?limite=10': ranking,
+  '/api/v1/pontos-cegos': pontosCegos,
 }
 
 /**
