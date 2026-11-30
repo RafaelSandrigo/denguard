@@ -1,5 +1,5 @@
 import type { SetorProps } from '../api/types'
-import { formatarPercentual } from './setor'
+import { formatarPercentual, pluralizar as plural } from './setor'
 
 // Mesmo corte da coluna motivos da view prioridade_setor: componente acima de 0,6 pede ação.
 const CORTE_MOTIVO = 0.6
@@ -17,9 +17,6 @@ export const COMPONENTES: Componente[] = [
   { chave: 'c_foco', nome: 'Focos', peso: 0.2 },
   { chave: 'c_pe', nome: 'Pontos estratégicos vencidos', peso: 0.1 },
 ]
-
-const plural = (quantidade: number, singular: string, plural: string) =>
-  `${quantidade} ${quantidade === 1 ? singular : plural}`
 
 /**
  * O que a equipe deve fazer no setor, por template a partir dos componentes. Sem IA.

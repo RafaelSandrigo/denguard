@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { escaparHtml, formatarIndice, formatarPercentual, separarRotulo } from './setor'
+import { escaparHtml, formatarIndice, formatarPercentual, pluralizar, separarRotulo } from './setor'
 
 describe('separarRotulo', () => {
   it('separa o bairro da rua principal', () => {
@@ -21,6 +21,14 @@ describe('formatarPercentual', () => {
   it('arredonda para inteiro', () => {
     expect(formatarPercentual(0.084)).toBe('8%')
     expect(formatarPercentual(0)).toBe('0%')
+  })
+})
+
+describe('pluralizar', () => {
+  it('usa o singular só para 1', () => {
+    expect(pluralizar(1, 'PE vencido', 'PEs vencidos')).toBe('1 PE vencido')
+    expect(pluralizar(2, 'PE vencido', 'PEs vencidos')).toBe('2 PEs vencidos')
+    expect(pluralizar(0, 'ponto', 'pontos')).toBe('0 pontos')
   })
 })
 

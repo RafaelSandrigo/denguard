@@ -1,5 +1,5 @@
 import type { SetorProps } from '../api/types'
-import { formatarIndice, separarRotulo } from './setor'
+import { formatarIndice, pluralizar, separarRotulo } from './setor'
 
 type RankingProps = { setores: SetorProps[]; aoSelecionar: (cdSetor: string) => void }
 
@@ -58,7 +58,9 @@ function SelosSetor({ setor }: { setor: SetorProps }) {
     <span className="selos">
       {setor.ponto_cego && <span className="selo selo--cego">ponto cego</span>}
       {setor.foco_estimado && <span className="selo">foco estimado</span>}
-      {setor.pe_vencidos > 0 && <span className="selo">{setor.pe_vencidos} PE vencido(s)</span>}
+      {setor.pe_vencidos > 0 && (
+        <span className="selo">{pluralizar(setor.pe_vencidos, 'PE vencido', 'PEs vencidos')}</span>
+      )}
     </span>
   )
 }

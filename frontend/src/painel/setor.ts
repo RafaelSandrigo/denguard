@@ -18,6 +18,15 @@ export function formatarPercentual(fracao: number): string {
 }
 
 /**
+ * Quantidade com o substantivo no singular ou no plural, para não mostrar "vencido(s)" na tela.
+ *
+ * Exemplo: `pluralizar(2, 'PE vencido', 'PEs vencidos')` devolve `'2 PEs vencidos'`
+ */
+export function pluralizar(quantidade: number, singular: string, plural: string): string {
+  return `${quantidade} ${quantidade === 1 ? singular : plural}`
+}
+
+/**
  * Número decimal com vírgula e duas casas, para prioridade e risco.
  *
  * Exemplo: `formatarIndice(0.9667)` devolve `'0,97'`

@@ -4,13 +4,13 @@ import type { HttpClient } from '../api/httpClient'
 import { fetchPontosEstrategicos, fetchSetores } from '../api/painelApi'
 import type { SetorProps } from '../api/types'
 import { useRecurso } from '../painel/useRecurso'
-import { separarRotulo } from '../painel/setor'
+import { pluralizar, separarRotulo } from '../painel/setor'
 import './agente.css'
 import { FormVisita } from './FormVisita'
 import { type PontoProximo, pontosProximos, setorDoPonto } from './geo'
 import type { Localizador, Posicao } from './localizador'
 import { useLocalizacao } from './useLocalizacao'
-import { montarFormVisita, type Visita } from './visita'
+import { comPosicaoAtualizada, montarFormVisita, type Visita } from './visita'
 
 type AgenteAppProps = { http: HttpClient; localizador: Localizador }
 type Envio = { resposta: RespostaVisita | null; erro: string | null; enviando: boolean }
@@ -26,14 +26,21 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
   const setores = useRecurso(fetchSetores, http)
   const pontos = useRecurso(fetchPontosEstrategicos, http)
   const [envio, setEnvio] = useState<Envio>({ resposta: null, erro: null, enviando: false })
-  const setor = setores.dados && local.posicao ? setorDoPonto(setores.dados, local.posicao) : null
+  // Fica depois de "Registrar outra visita", para o cartão não voltar à posição antiga.
+  const [ultima, setUltima] = useState<RespostaVisita | null>(null)
+  const setorBruto =
+    setores.dados && local.posicao ? setorDoPonto(setores.dados, local.posicao) : null
+  const setor = setorBruto && comPosicaoAtualizada(setorBruto, ultima)
   const proximos = pontos.dados && local.posicao ? pontosProximos(pontos.dados, local.posicao) : []
 
   const registrar = (visita: Visita) => {
     if (!local.posicao) return
     setEnvio({ resposta: null, erro: null, enviando: true })
     enviarVisita(http, montarFormVisita(visita, local.posicao))
-      .then((resposta) => setEnvio({ resposta, erro: null, enviando: false }))
+      .then((resposta) => {
+        setUltima(resposta)
+        setEnvio({ resposta, erro: null, enviando: false })
+      })
       .catch((motivo: Error) => setEnvio({ resposta: null, erro: motivo.message, enviando: false }))
   }
 
@@ -115,8 +122,10 @@ function Onde({
         </p>
       )}
       <p>
-        {proximos.length} ponto(s) estratégico(s) a menos de 200 m
-        {vencidos > 0 && <strong className="texto-alerta"> · {vencidos} vencido(s)</strong>}
+        {pluralizar(proximos.length, 'ponto estratégico', 'pontos estratégicos')} a menos de 200 m
+        {vencidos > 0 && (
+          <strong className="texto-alerta"> · {pluralizar(vencidos, 'vencido', 'vencidos')}</strong>
+        )}
       </p>
     </>
   )

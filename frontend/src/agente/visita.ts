@@ -1,4 +1,21 @@
+import type { RespostaVisita } from '../api/agenteApi'
+import type { SetorProps } from '../api/types'
 import type { Coordenada } from './geo'
+
+/**
+ * Setor com o ranking e a prioridade que o POST /visitas devolveu, quando a resposta é dele.
+ * Assim a tela não mostra a posição de antes da visita sem baixar o /setores inteiro de novo
+ * no celular.
+ *
+ * Exemplo: `comPosicaoAtualizada(setor, resposta).ranking` devolve `resposta.setor.ranking`
+ */
+export function comPosicaoAtualizada(
+  setor: SetorProps,
+  resposta: RespostaVisita | null,
+): SetorProps {
+  if (!resposta || resposta.cd_setor !== setor.cd_setor) return setor
+  return { ...setor, ...resposta.setor }
+}
 
 export type TipoImovel =
   'residencia' | 'comercio' | 'terreno_baldio' | 'ponto_estrategico' | 'outro'

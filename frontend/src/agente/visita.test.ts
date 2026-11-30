@@ -1,5 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { montarFormVisita, validarVisita, VISITA_VAZIA, type Visita } from './visita'
+import type { SetorProps } from '../api/types'
+import {
+  comPosicaoAtualizada,
+  montarFormVisita,
+  validarVisita,
+  VISITA_VAZIA,
+  type Visita,
+} from './visita'
+
+describe('comPosicaoAtualizada', () => {
+  const setor = { cd_setor: '350650805000108', ranking: 40, prioridade: 0.3 } as SetorProps
+  const resposta = { id: 1, cd_setor: '350650805000108', setor: { ranking: 6, prioridade: 0.61 } }
+
+  it('troca ranking e prioridade pelos que a API devolveu', () => {
+    expect(comPosicaoAtualizada(setor, resposta)).toMatchObject({ ranking: 6, prioridade: 0.61 })
+  })
+
+  it('mantém o setor quando a resposta é de outro setor ou ainda não veio', () => {
+    expect(comPosicaoAtualizada(setor, { ...resposta, cd_setor: '350650805000002' })).toBe(setor)
+    expect(comPosicaoAtualizada(setor, null)).toBe(setor)
+  })
+})
 
 const COMPLETA: Visita = {
   agente: ' ACE-03 ',
