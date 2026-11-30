@@ -59,6 +59,26 @@ class SetorIndexTest extends TestCase
         $this->assertIsBool($properties['ponto_cego']);
     }
 
+    public function test_motivos_is_the_list_from_the_view_keeping_the_decimal_comma(): void
+    {
+        $this->getJson('/api/v1/setores')->assertJsonPath('features.0.properties.motivos', [
+            'risco estrutural alto (0,90)',
+            'sem vistoria nos últimos 30 dias',
+            'ponto cego',
+        ]);
+    }
+
+    public function test_motivos_is_an_empty_list_when_nothing_explains_the_prioridade(): void
+    {
+        $setorCoberto = '350650805000003';
+        $this->insertSetor($setorCoberto, 'Setor Coberto', -50.3300, 1, '0.1000');
+        $this->insertVisita($setorCoberto, 'simulado', '2026-11-29 18:00:00+00');
+
+        $features = collect($this->getJson('/api/v1/setores')->json('features'));
+
+        $this->assertSame([], $features->firstWhere('properties.cd_setor', $setorCoberto)['properties']['motivos']);
+    }
+
     public function test_orders_features_by_ranking(): void
     {
         $response = $this->getJson('/api/v1/setores');

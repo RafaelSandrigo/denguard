@@ -16,7 +16,7 @@ class SetorPropertiesResource extends JsonResource
         'cd_setor', 'rotulo', 'bairro', 'domicilios', 'risco_estrutural',
         'imoveis_trabalhados_30d', 'imoveis_com_foco_30d', 'cobertura_30d', 'indice_foco_30d', 'foco_estimado',
         'pe_total', 'pe_vencidos', 'denuncias_pendentes',
-        'c_risco', 'c_sem_cobertura', 'c_foco', 'c_pe', 'prioridade', 'ponto_cego', 'ranking',
+        'c_risco', 'c_sem_cobertura', 'c_foco', 'c_pe', 'prioridade', 'ponto_cego', 'ranking', 'motivos',
     ];
 
     /**
@@ -24,7 +24,7 @@ class SetorPropertiesResource extends JsonResource
      *
      * Exemplo: (new SetorPropertiesResource($prioridadeSetor))->resolve() // ['cd_setor' => '3506...', ...]
      *
-     * @return array<string, string|int|float|bool|null>
+     * @return array<string, string|int|float|bool|list<string>|null>
      */
     public function toArray(Request $request): array
     {

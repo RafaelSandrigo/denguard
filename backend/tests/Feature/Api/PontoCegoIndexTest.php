@@ -40,6 +40,7 @@ class PontoCegoIndexTest extends TestCase
             'setores' => ['*' => SetorPropertiesResource::PROPERTIES],
         ]);
         $response->assertJsonPath('setores.0.ponto_cego', true);
+        $this->assertContains('ponto cego', $response->json('setores.0.motivos'));
     }
 
     public function test_returns_only_pontos_cegos_by_descending_risco_estrutural(): void

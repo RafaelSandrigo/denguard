@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class PrioridadeSetor extends Model
@@ -17,6 +18,19 @@ class PrioridadeSetor extends Model
     public $incrementing = false;
 
     public $timestamps = false;
+
+    /**
+     * Toda consulta traz as colunas da view e os motivos (text[]) em JSON, em motivos_json; sem isso o PDO devolve {"..."}.
+     *
+     * Exemplo: PrioridadeSetor::query()->get() // select prioridade_setor.*, array_to_json(...) AS motivos_json
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('motivos_json', function (Builder $query): void {
+            $query->addSelect('prioridade_setor.*')
+                ->selectRaw('array_to_json(prioridade_setor.motivos) AS motivos_json');
+        });
+    }
 
     /**
      * Converte os NUMERIC da view, que o driver do Postgres devolve como string, nos tipos do contrato da API.
@@ -45,7 +59,20 @@ class PrioridadeSetor extends Model
             'prioridade' => 'float',
             'ponto_cego' => 'boolean',
             'ranking' => 'integer',
+            'motivos_json' => 'array',
         ];
+    }
+
+    /**
+     * Motivos da prioridade como lista de strings, lidos do motivos_json que o escopo global seleciona.
+     *
+     * Exemplo: PrioridadeSetor::query()->first()->motivos // ['risco estrutural alto (0,90)', 'ponto cego']
+     *
+     * @return Attribute<list<string>, never>
+     */
+    protected function motivos(): Attribute
+    {
+        return Attribute::get(fn (): array => $this->motivos_json);
     }
 
     /**
@@ -57,7 +84,6 @@ class PrioridadeSetor extends Model
     protected function withGeometry(Builder $query): void
     {
         $query->join('setores', 'setores.cd_setor', '=', 'prioridade_setor.cd_setor')
-            ->select('prioridade_setor.*')
             ->selectRaw('ST_AsGeoJSON(setores.geom, 6) AS geometry_geojson');
     }
 

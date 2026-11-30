@@ -34,6 +34,11 @@ class RankingIndexTest extends TestCase
             'setores' => ['*' => SetorPropertiesResource::PROPERTIES],
         ]);
         $this->assertIsFloat($response->json('setores.0.prioridade'));
+        $response->assertJsonPath('setores.0.motivos', [
+            'risco estrutural alto (0,95)',
+            'sem vistoria nos últimos 30 dias',
+            'ponto cego',
+        ]);
     }
 
     public function test_returns_10_setores_by_default(): void
