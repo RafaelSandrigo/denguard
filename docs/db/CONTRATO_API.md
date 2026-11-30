@@ -74,7 +74,14 @@ GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `pr
 
 ## GET /ranking?limite=10
 
-Mesmas `properties` de `/setores`, sem geometria, ordenado por `ranking`.
+Mesmas `properties` de `/setores`, sem geometria, ordenado por `ranking` (empate: `cd_setor`).
+
+```json
+{ "data_referencia": "2026-11-29T18:00:00Z", "setores": [{ "cd_setor": "350650805000002", "ranking": 1, "...": "..." }] }
+```
+
+`limite`: inteiro de 1 até o número de setores carregados; padrão 10. Fora disso, `422`. O corte é pela
+quantidade de linhas, mesmo no meio de um empate de `ranking`.
 
 ## GET /pontos-cegos
 
@@ -167,3 +174,10 @@ Gerado por template a partir da view. Sem IA.
 ```
 
 `422` validação, `429` limite de taxa, `500` interno.
+
+No `422`, `erro` é `validacao`, `mensagem` lista os campos com problema e cada mensagem de `campos` traz o
+valor recebido e o formato esperado:
+
+```json
+{ "erro": "validacao", "mensagem": "Dados inválidos: limite.", "campos": { "limite": ["inválido: 0; esperado inteiro entre 1 e 269"] } }
+```

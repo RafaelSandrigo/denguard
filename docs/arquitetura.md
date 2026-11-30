@@ -107,5 +107,6 @@ A configuração chega aos containers por variáveis de ambiente (`env_file`); o
 | GET | `/api/v1/health` | Estado da API, banco conectado e versão do PostGIS. |
 | GET | `/api/v1/user` | Usuário autenticado (Sanctum). |
 | GET | `/api/v1/setores` | Setores em GeoJSON com as colunas da view `prioridade_setor`. |
+| GET | `/api/v1/ranking` | Setores mais prioritários, sem geometria (`?limite=`, padrão 10). |
 
 Os endpoints de domínio a implementar estão em [docs/db/CONTRATO_API.md](db/CONTRATO_API.md).
