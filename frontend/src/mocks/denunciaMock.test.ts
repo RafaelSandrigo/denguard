@@ -38,9 +38,9 @@ describe('registrarDenunciaMock', () => {
     expect(registrarDenunciaMock(SETORES, formEm(-50.345), 3)).toEqual({ id: 3, cd_setor: 'A' })
   })
 
-  it('responde 422 fora dos setores', () => {
+  it('responde o mesmo 422 da API fora dos setores', () => {
     expect(() => registrarDenunciaMock(SETORES, formEm(-50.1), 1)).toThrow(
-      'A localização está fora dos setores de Birigui.',
+      'Dados inválidos: lat, lon.',
     )
   })
 })

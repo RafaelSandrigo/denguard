@@ -3,6 +3,7 @@ import { enviarDenuncia } from '../api/denunciaApi'
 import type { HttpClient } from '../api/httpClient'
 import { CampoFoto } from '../agente/CampoFoto'
 import type { Localizador, Posicao } from '../agente/localizador'
+import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { useLocalizacao } from '../agente/useLocalizacao'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
@@ -33,7 +34,9 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
     setEnvio({ enviada: false, erro: null, enviando: true })
     enviarDenuncia(http, montarFormDenuncia(denuncia, local.posicao))
       .then(() => setEnvio({ enviada: true, erro: null, enviando: false }))
-      .catch((motivo: Error) => setEnvio({ enviada: false, erro: motivo.message, enviando: false }))
+      .catch((motivo: unknown) =>
+        setEnvio({ enviada: false, erro: mensagemParaUsuario(motivo), enviando: false }),
+      )
   }
 
   return (
