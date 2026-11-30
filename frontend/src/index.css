@@ -5,12 +5,136 @@
     'Segoe UI',
     Roboto,
     sans-serif;
-  color-scheme: light dark;
+  color: #1f2328;
+  background: #f6f7f9;
 }
 
 body {
   margin: 0;
+}
+
+.painel {
   display: grid;
-  min-height: 100vh;
-  place-items: center;
+  grid-template-rows: auto auto 1fr;
+  height: 100vh;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.painel__marca {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.painel__marca h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.painel__marca span,
+.painel__aviso {
+  color: #59636e;
+}
+
+.faixa {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr;
+  gap: 12px;
+}
+
+.faixa__nivel,
+.faixa__cartao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.faixa__cartao {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.faixa__rotulo {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.faixa__destaque {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.faixa__tendencia {
+  font-weight: 600;
+}
+
+.faixa__tendencia--subindo {
+  color: #c62828;
+}
+
+.faixa__tendencia--caindo {
+  color: #2e7d32;
+}
+
+.faixa__tendencia--estavel {
+  color: #59636e;
+}
+
+.faixa__cartao svg {
+  width: 100%;
+}
+
+.faixa__eixo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #59636e;
+}
+
+.mapa {
+  position: relative;
+  min-height: 0;
+}
+
+.mapa__leaflet {
+  height: 100%;
+  border-radius: 8px;
+}
+
+/* Fundo em tons de cinza: as cores do mapa ficam só para a prioridade dos setores. */
+.mapa .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.9) brightness(1.05);
+}
+
+.mapa__legenda {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  z-index: 1000;
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.mapa__legenda i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  border: 1px solid #999;
+}
+
+.mapa__legenda .mapa__legenda-ponto-cego {
+  background: transparent;
+  border: 2px dashed #1f2328;
+  box-sizing: border-box;
 }

@@ -81,8 +81,13 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 |---|---|
 | `src/api/` | Acesso à API: `HttpClient` (interface) e uma função por endpoint (`fetchHealthStatus`). |
 | `src/test/` | Fakes nomeados para os testes (`FakeHttpClient`). |
+| `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap) e funções puras de cor e formato. |
+| `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` enquanto a API não existe. |
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e as injeta nos componentes. |
 | `src/App.tsx` | Componente raiz. |
+
+Enquanto os endpoints do backend não existem, `main.tsx` injeta o `MockHttpClient`; quando existirem, troque
+por `FetchHttpClient`. Nenhum componente muda, porque os dois implementam o mesmo `HttpClient`.
 
 Componentes não chamam `fetch` direto: recebem um `HttpClient` e usam as funções de `src/api/`.
 Testes ficam ao lado do arquivo testado (`healthApi.test.ts`).

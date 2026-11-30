@@ -1,38 +1,48 @@
-import { useEffect, useState } from 'react'
-import { fetchHealthStatus, type HealthStatus } from './api/healthApi'
+import type { ReactNode } from 'react'
 import type { HttpClient } from './api/httpClient'
+import { fetchAlerta, fetchSetores } from './api/painelApi'
+import { FaixaAlerta } from './painel/FaixaAlerta'
+import { MapaSetores } from './painel/MapaSetores'
+import { type EstadoRecurso, useRecurso } from './painel/useRecurso'
 
 type AppProps = { http: HttpClient }
 
-// Página inicial provisória: confirma que a SPA alcança a API e o PostGIS.
+// Painel da vigilância: faixa de alerta e mapa; ranking e detalhe do setor entram em seguida.
 function App({ http }: AppProps) {
-  const [health, setHealth] = useState<HealthStatus | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetchHealthStatus(http)
-      .then(setHealth)
-      .catch((reason: Error) => setError(reason.message))
-  }, [http])
+  const alerta = useRecurso(fetchAlerta, http)
+  const setores = useRecurso(fetchSetores, http)
 
   return (
-    <main>
-      <h1>Denguard</h1>
-      {error && <p>API indisponível: {error}</p>}
-      {!error && !health && <p>Verificando a API…</p>}
-      {health && <HealthSummary health={health} />}
+    <main className="painel">
+      <header className="painel__marca">
+        <h1>Denguard</h1>
+        <span>Painel da vigilância · Birigui (SP)</span>
+      </header>
+      <Carregando estado={alerta} nome="o alerta">
+        {(dados) => <FaixaAlerta alerta={dados} />}
+      </Carregando>
+      <Carregando estado={setores} nome="os setores">
+        {(dados) => <MapaSetores setores={dados} />}
+      </Carregando>
     </main>
   )
 }
 
-function HealthSummary({ health }: { health: HealthStatus }) {
-  return (
-    <ul>
-      <li>API: {health.status}</li>
-      <li>Banco: {health.database}</li>
-      <li>PostGIS: {health.postgis ?? 'não instalado'}</li>
-    </ul>
-  )
+type CarregandoProps<T> = {
+  estado: EstadoRecurso<T>
+  nome: string
+  children: (dados: T) => ReactNode
+}
+
+function Carregando<T>({ estado, nome, children }: CarregandoProps<T>) {
+  if (estado.erro)
+    return (
+      <p className="painel__aviso">
+        Falha ao carregar {nome}: {estado.erro}
+      </p>
+    )
+  if (!estado.dados) return <p className="painel__aviso">Carregando {nome}…</p>
+  return children(estado.dados)
 }
 
 export default App
