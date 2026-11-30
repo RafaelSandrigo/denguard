@@ -24,6 +24,7 @@ navegador ──► nginx ──┬── /api, /sanctum, /up ──► php-fpm 
 | Cache, fila, sessão | Redis 8 | — |
 | Servidor web | nginx | `docker/web/` |
 | E-mail local | Mailpit | — |
+| Carga de dados | Python 3.13 + psycopg | `docker/etl/`, `etl/` |
 
 ## Backend (`backend/`)
 
@@ -99,6 +100,30 @@ Testes ficam ao lado do arquivo testado (`healthApi.test.ts`).
 
 A configuração chega aos containers por variáveis de ambiente (`env_file`); o Laravel não lê `backend/.env`.
 
+## Carga de dados (ETL)
+
+Os dados de setores, pontos estratégicos, alertas, clima e a simulação de campo são gerados fora do deploy, pelo
+ETL em `etl/` (cada fase tem seu README), e versionados em `etl/*/saida`. O deploy só carrega esses arquivos no
+banco, num container próprio (`etl`, perfil `ops`, fora do `make up`):
+
+```bash
+make dados-carregar        # local: imagem do código atual, banco do docker-compose.local.yml
+make prod-dados-carregar   # produção: imagem do commit do último make prod-release (.release)
+```
+
+- **Ordem.** `etl/carregar.sh` roda os `carregar.py` em F1 → F2 → F3 → F4 e para no primeiro erro: os pontos da
+  F2 apontam para os setores da F1, e as visitas da F4 para setores e pontos já carregados.
+- **Idempotente.** F1 a F3 fazem upsert pela chave natural; a F2 desativa os pontos que saíram do CSV; a F4
+  apaga e regrava só as linhas com `origem = 'simulado'`. Rodar de novo não duplica nada.
+- **Pré-requisito.** Tabelas e views criadas (`make migrate`, ou o `make prod-release`).
+- **Imagem enxuta.** `python:3.13-slim` com `etl/requirements-carga.txt` (só `psycopg`). O `etl/requirements.txt`
+  (geopandas, pandas, matplotlib) serve para gerar os dados, não para carregar. A imagem recebe só os
+  `carregar.py`, os módulos que eles importam e as saídas versionadas (lista em
+  `docker/etl/Dockerfile.dockerignore`); arquivos locais fora do Git, como os CSVs da F2 com CNPJ, não entram.
+- **Conexão.** `DATABASE_URL` é montada no Compose com `DB_USERNAME`, `DB_PASSWORD` e `DB_DATABASE` do
+  `.env.local`/`.env`, com host `postgres`. Nenhuma fase precisa do `F2_ID_SEGREDO` (só o `montar_csv.py`, que gera
+  o CSV da F2).
+
 ## Endpoints atuais
 
 | Método | Caminho | Descrição |
@@ -106,5 +131,11 @@ A configuração chega aos containers por variáveis de ambiente (`env_file`); o
 | GET | `/up` | Health check do Laravel. |
 | GET | `/api/v1/health` | Estado da API, banco conectado e versão do PostGIS. |
 | GET | `/api/v1/user` | Usuário autenticado (Sanctum). |
+| GET | `/api/v1/setores` | Setores em GeoJSON com as colunas da view `prioridade_setor`. |
+| GET | `/api/v1/ranking` | Setores mais prioritários, sem geometria (`?limite=`, padrão 10). |
+| GET | `/api/v1/pontos-cegos` | Setores com risco alto e pouca cobertura, do maior risco ao menor. |
+| GET | `/api/v1/pontos-estrategicos` | Pontos estratégicos sem MEI em GeoJSON, com a situação de vistoria (`?vencidos=`). |
+| GET | `/api/v1/alerta` | Alerta InfoDengue mais recente de Birigui, histórico de 12 semanas e previsão do tempo. |
+| POST | `/api/v1/visitas` | Registra visita de campo com focos e fotos (sem EXIF); devolve ranking e prioridade do setor. |
 
 Os endpoints de domínio a implementar estão em [docs/db/CONTRATO_API.md](db/CONTRATO_API.md).

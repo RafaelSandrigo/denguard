@@ -103,6 +103,24 @@ services:
     command: []
     networks: [internal]
 
+  # Carga dos dados versionados do ETL, F1 -> F4, do commit do último release (make prod-dados-carregar).
+  etl:
+    logging: *logging
+    image: denguard-etl:release
+    build:
+      context: ./.release
+      dockerfile: docker/etl/Dockerfile
+    profiles: [ops]
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://${DB_USERNAME}:${DB_PASSWORD}@postgres:5432/${DB_DATABASE}
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
   postgres:
     logging: *logging
     image: postgis/postgis:17-3.5-alpine

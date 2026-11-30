@@ -12,11 +12,13 @@ Traz para o banco o nível de alerta semanal de dengue (InfoDengue) e a previsã
 API InfoDengue ──► infodengue.py ──► saida/alertas.csv ─┐
                                                        ├─► carregar.py ─────► Postgres local
 API Open-Meteo ──► clima.py ──────► saida/clima.csv ───┘
-                                                       └─► dados:carregar ──► produção (no deploy)
+                                                       └─► make prod-dados-carregar ──► produção (no deploy)
 ```
 
 Os CSVs em `saida/` são a entrega: versionados, no formato do contrato entre ETL e carga (colunas da tabela sem
-`created_at`, UTF-8, separador `,`, ponto decimal, datas ISO 8601). Ninguém conecta no banco de produção.
+`created_at`, UTF-8, separador `,`, ponto decimal, datas ISO 8601). Ninguém conecta no banco de produção a partir
+da própria máquina: lá, o container `etl` carrega os CSVs do commit em produção
+([docs/arquitetura.md](../../docs/arquitetura.md#carga-de-dados-etl)).
 
 ## Como rodar
 
@@ -92,7 +94,7 @@ Sem chave de API. A resposta vem em colunas (uma lista por variável); o `clima.
 | `clima.py` | Busca e transforma a previsão diária |
 | `csv_saida.py` | Grava os CSVs no formato do contrato |
 | `run.py` | Comando único: gera os dois CSVs para todos os municípios |
-| `carregar.py` | Upsert dos CSVs no banco de `DATABASE_URL`. Provisório até o `php artisan dados:carregar` existir |
+| `carregar.py` | Upsert dos CSVs no banco de `DATABASE_URL`. No container: `make dados-carregar` / `make prod-dados-carregar` |
 | `json_log.py` | Logs em JSON, com as mesmas chaves dos logs do Laravel |
 
 ## Validação

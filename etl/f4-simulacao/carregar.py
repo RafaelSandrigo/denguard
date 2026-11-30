@@ -11,7 +11,9 @@ from json_log import configure_logging
 logger = logging.getLogger("etl.f4")
 
 SAIDA_DIR = Path(__file__).resolve().parent / "saida"
-HOSTS_LOCAIS = frozenset({"localhost", "127.0.0.1", "::1", "postgres"})
+# Dados simulados só vão para o Postgres do Compose: o local (pela porta publicada ou pelo serviço) ou o de
+# produção, que também se chama "postgres" na rede interna (make prod-dados-carregar). Um host remoto é engano.
+HOSTS_DO_COMPOSE = frozenset({"localhost", "127.0.0.1", "::1", "postgres"})
 Linha = dict[str, str | int | bool | None]
 
 APAGAR_SIMULADOS = (
@@ -40,8 +42,9 @@ def database_url() -> str:
     if not url:
         raise SystemExit("DATABASE_URL vazia; esperado algo como postgresql://usuario:senha@127.0.0.1:5433/denguard")
     host = conninfo_to_dict(url).get("host") or "localhost"
-    if host not in HOSTS_LOCAIS:
-        raise SystemExit(f"host do banco: {host}; esperado o Postgres do Compose local ({', '.join(sorted(HOSTS_LOCAIS))})")
+    if host not in HOSTS_DO_COMPOSE:
+        hosts = ", ".join(sorted(HOSTS_DO_COMPOSE))
+        raise SystemExit(f"host do banco: {host}; esperado o Postgres do Compose local ou de produção ({hosts})")
     return url
 
 

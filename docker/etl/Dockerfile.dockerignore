@@ -1,0 +1,18 @@
+# Só o que a carga lê: os carregar.py, os módulos que eles importam e as saídas versionadas.
+# Lista de permissão: arquivos locais fora do Git (ex.: etl/f2-cnpj/saida/estabelecimentos_*.csv, com CNPJ)
+# nunca entram na imagem.
+*
+!etl/carregar.sh
+!etl/requirements-carga.txt
+!etl/*/carregar.py
+!etl/f1-ibge/saida/setores_birigui.geojson
+!etl/f2-cnpj/saida/pontos_estrategicos.csv
+!etl/f3-infodengue-clima/clima.py
+!etl/f3-infodengue-clima/csv_saida.py
+!etl/f3-infodengue-clima/http_client.py
+!etl/f3-infodengue-clima/infodengue.py
+!etl/f3-infodengue-clima/json_log.py
+!etl/f3-infodengue-clima/municipios.py
+!etl/f3-infodengue-clima/saida/*.csv
+!etl/f4-simulacao/json_log.py
+!etl/f4-simulacao/saida/*.csv
