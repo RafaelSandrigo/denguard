@@ -31,6 +31,7 @@ const SETOR: SetorProps = {
   prioridade: 0.84,
   ponto_cego: true,
   ranking: 1,
+  motivos: ['risco estrutural alto (0,90)', 'sem vistoria nos últimos 30 dias', 'ponto cego'],
 }
 
 describe('fetchRanking', () => {

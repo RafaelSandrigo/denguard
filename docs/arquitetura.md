@@ -87,8 +87,10 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente` ou painel). |
 | `src/App.tsx` | Componente raiz do painel. |
 
-Enquanto os endpoints do backend não existem, `main.tsx` injeta o `MockHttpClient`; quando existirem, troque
-por `FetchHttpClient`. Nenhum componente muda, porque os dois implementam o mesmo `HttpClient`.
+Enquanto nem todos os endpoints do backend existem, `main.tsx` injeta o `ClienteHibrido`: as rotas listadas em
+`ROTAS_DA_API` vão para a API (`FetchHttpClient`) e o resto sai do `MockHttpClient` (`?mock` na URL força tudo do
+mock). Quando todos existirem, fica só o `FetchHttpClient`. Nenhum componente muda, porque todos implementam o
+mesmo `HttpClient`. Os motivos de cada setor vêm prontos da view (`motivos`); o front só exibe.
 
 Componentes não chamam `fetch` direto: recebem um `HttpClient` e usam as funções de `src/api/`.
 Testes ficam ao lado do arquivo testado (`healthApi.test.ts`).

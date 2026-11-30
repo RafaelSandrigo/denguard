@@ -28,6 +28,7 @@ const setor = (ranking: number, extra: Partial<SetorProps> = {}): SetorProps => 
   prioridade: 1 - ranking / 10,
   ponto_cego: false,
   ranking,
+  motivos: [`motivo do setor ${ranking}`],
   ...extra,
 })
 
@@ -82,8 +83,8 @@ describe('montarPlanoSemana', () => {
     ])
   })
 
-  it('inclui os motivos de cada setor', () => {
-    expect(plano.equipes[0].setores[0].motivos).toEqual(['cobertura baixa (10 de 100 domicílios)'])
+  it('repassa os motivos da view sem recalcular', () => {
+    expect(plano.equipes[0].setores[0].motivos).toEqual(['motivo do setor 1'])
   })
 
   it('recusa zero equipes', () => {

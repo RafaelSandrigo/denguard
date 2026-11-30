@@ -21,7 +21,12 @@
       "c_pe": 0.0,
       "prioridade": 0.9,
       "ponto_cego": true,
-      "ranking": 1
+      "ranking": 1,
+      "motivos": [
+        "risco estrutural alto (1,00)",
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego"
+      ]
     },
     {
       "cd_setor": "350650805000382",
@@ -43,7 +48,12 @@
       "c_pe": 0.0,
       "prioridade": 0.7169,
       "ponto_cego": true,
-      "ranking": 2
+      "ranking": 2,
+      "motivos": [
+        "risco estrutural alto (0,69)",
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego"
+      ]
     },
     {
       "cd_setor": "350650805000161",
@@ -65,7 +75,11 @@
       "c_pe": 0.0,
       "prioridade": 0.6548,
       "ponto_cego": true,
-      "ranking": 3
+      "ranking": 3,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego"
+      ]
     },
     {
       "cd_setor": "350650805000383",
@@ -87,7 +101,12 @@
       "c_pe": 0.667,
       "prioridade": 0.6259,
       "ponto_cego": false,
-      "ranking": 4
+      "ranking": 4,
+      "motivos": [
+        "risco estrutural alto (0,88)",
+        "índice de foco alto (4,5%)",
+        "2 pontos estratégicos vencidos"
+      ]
     },
     {
       "cd_setor": "350650805000287",
@@ -109,7 +128,12 @@
       "c_pe": 1.0,
       "prioridade": 0.5829,
       "ponto_cego": true,
-      "ranking": 5
+      "ranking": 5,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego",
+        "3 pontos estratégicos vencidos"
+      ]
     },
     {
       "cd_setor": "350650805000372",
@@ -131,7 +155,12 @@
       "c_pe": 1.0,
       "prioridade": 0.5603,
       "ponto_cego": true,
-      "ranking": 6
+      "ranking": 6,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego",
+        "3 pontos estratégicos vencidos"
+      ]
     },
     {
       "cd_setor": "350650805000312",
@@ -153,7 +182,12 @@
       "c_pe": 0.667,
       "prioridade": 0.5572,
       "ponto_cego": true,
-      "ranking": 7
+      "ranking": 7,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego",
+        "2 pontos estratégicos vencidos"
+      ]
     },
     {
       "cd_setor": "350650805000235",
@@ -175,7 +209,11 @@
       "c_pe": 0.333,
       "prioridade": 0.5467,
       "ponto_cego": false,
-      "ranking": 8
+      "ranking": 8,
+      "motivos": [
+        "índice de foco alto (5,7%)",
+        "1 ponto estratégico vencido"
+      ]
     },
     {
       "cd_setor": "350650805000049",
@@ -197,7 +235,11 @@
       "c_pe": 1.0,
       "prioridade": 0.5462,
       "ponto_cego": false,
-      "ranking": 9
+      "ranking": 9,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "3 pontos estratégicos vencidos"
+      ]
     },
     {
       "cd_setor": "350650805000282",
@@ -219,7 +261,12 @@
       "c_pe": 0.333,
       "prioridade": 0.5276,
       "ponto_cego": true,
-      "ranking": 10
+      "ranking": 10,
+      "motivos": [
+        "sem vistoria nos últimos 30 dias",
+        "ponto cego",
+        "1 ponto estratégico vencido"
+      ]
     }
   ]
 }

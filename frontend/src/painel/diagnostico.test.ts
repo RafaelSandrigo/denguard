@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SetorProps } from '../api/types'
-import { acoesSugeridas, motivos, motivosDoSetor } from './diagnostico'
+import { acoesSugeridas } from './diagnostico'
 
 const SEM_VISITA: SetorProps = {
   cd_setor: '350650805000002',
@@ -23,6 +23,7 @@ const SEM_VISITA: SetorProps = {
   prioridade: 0.84,
   ponto_cego: true,
   ranking: 1,
+  motivos: ['risco estrutural alto (0,90)', 'sem vistoria nos últimos 30 dias', 'ponto cego'],
 }
 
 const VISITADO_COM_FOCO: SetorProps = {
@@ -40,47 +41,6 @@ const VISITADO_COM_FOCO: SetorProps = {
   pe_vencidos: 1,
   denuncias_pendentes: 2,
 }
-
-describe('motivos', () => {
-  it('repete o exemplo do contrato e não dá motivo de foco quando ele é estimado', () => {
-    expect(motivos(SEM_VISITA)).toEqual([
-      'risco estrutural alto (0,90)',
-      'sem vistoria nos últimos 30 dias',
-      'ponto cego',
-    ])
-  })
-
-  it('usa o índice com uma casa a partir de 20 imóveis vistoriados', () => {
-    expect(motivos(VISITADO_COM_FOCO)).toEqual([
-      'índice de foco alto (10,0%)',
-      '1 ponto estratégico vencido',
-    ])
-  })
-
-  it('troca a porcentagem pela contagem abaixo de 20 imóveis vistoriados', () => {
-    const amostraPequena = {
-      ...VISITADO_COM_FOCO,
-      imoveis_trabalhados_30d: 9,
-      imoveis_com_foco_30d: 1,
-      c_sem_cobertura: 0.9,
-      pe_vencidos: 0,
-    }
-    expect(motivos(amostraPequena)).toEqual([
-      'cobertura baixa (9 de 300 domicílios)',
-      'foco em 1 de 9 imóveis vistoriados',
-    ])
-  })
-})
-
-describe('motivosDoSetor', () => {
-  it('prefere os motivos que vêm da API', () => {
-    expect(motivosDoSetor({ ...SEM_VISITA, motivos: ['da view'] })).toEqual(['da view'])
-  })
-
-  it('calcula quando a API ainda não manda o campo', () => {
-    expect(motivosDoSetor(SEM_VISITA)).toHaveLength(3)
-  })
-})
 
 describe('acoesSugeridas', () => {
   it('manda a primeira vistoria quando ninguém foi ao setor', () => {

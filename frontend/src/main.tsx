@@ -11,14 +11,15 @@ import { MockHttpClient } from './api/MockHttpClient'
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento #root não encontrado em index.html')
 
-// Endpoints que o backend já implementa (branch feat/f5-api). O resto (POST /visitas,
-// /plano-semana) sai do mock até existir; quando tudo existir, use só o FetchHttpClient.
+// Endpoints que o backend já implementa (branch feat/f5-api). O resto (/plano-semana,
+// POST /denuncias) sai do mock até existir; quando tudo existir, use só o FetchHttpClient.
 const ROTAS_DA_API = [
   '/api/v1/setores',
   '/api/v1/ranking',
   '/api/v1/pontos-cegos',
   '/api/v1/pontos-estrategicos',
   '/api/v1/alerta',
+  '/api/v1/visitas',
 ]
 
 // ?mock na URL força tudo do mock: plano B para a gravação se a API cair.

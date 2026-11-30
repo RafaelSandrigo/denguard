@@ -6,7 +6,6 @@ import type {
   SetorDoPlano,
   Urgencia,
 } from '../api/types'
-import { motivosDoSetor } from '../painel/diagnostico'
 
 const URGENCIA_POR_NIVEL: Record<number, Urgencia> = {
   1: 'baixa',
@@ -62,6 +61,6 @@ export function montarPlanoSemana(
 function paraSetorDoPlano(
   setor: SetoresCollection['features'][number]['properties'],
 ): SetorDoPlano {
-  const { cd_setor, rotulo, prioridade } = setor
-  return { cd_setor, rotulo, prioridade, motivos: motivosDoSetor(setor) }
+  const { cd_setor, rotulo, prioridade, motivos } = setor
+  return { cd_setor, rotulo, prioridade, motivos }
 }
