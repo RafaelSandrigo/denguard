@@ -2,3 +2,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 */brutos/
+f2-cnpj/saida/*
+!f2-cnpj/saida/pontos_estrategicos.csv

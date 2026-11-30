@@ -1,0 +1,330 @@
+id_externo,nome,cnae,categoria,origem,endereco,lat,lon,precisao_geo,cd_setor,mei,ativo
+465521e7d35139e89e9d506e6b95915b6a66c9a39f44aba888fd6a79a2fa2529,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000046,true,true
+33233242490ebbdf6760c19e4ad108930f97212b526d20da2996309be866e587,Recuperação de materiais não especificados anteriormente,3839499,sucata_reciclagem,cnpj,"Rua Antonio Azevedo Marques, 447 - Novo Parque Sao Vicente - Birigui-SP - 16204-187",-21.310141,-50.346955,rua,350650805000076,false,true
+caefbac3d901d7baf8b1ecafc8a50db958cb6c814355d507d48ebbbc6d13fbd4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000070,true,true
+a23f0a7c44dbe9ddb9be4c85400a87023b82360b846ab4fc23dbc9ee8c770693,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000047,true,true
+be7e751c5b728f3a649772b0e081e55914417d9b2cd51c202720b83387c2d3ec,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000370,true,true
+c844b591b58f10f8cd92f98853f84135dbdb04e54d9b463eb88e367953e0c1b6,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000173,true,true
+5f261597676f3bd2605bc891dc2e7af96293e56e79b2253714918eebfce9c357,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Barao Do Rio Branco, 95 - Centro - Birigui-SP - 16200-001",-21.283185,-50.343017,rua,350650805000183,false,true
+87afae64e4e7e397e487b9d433339136280b813a3d81f96cd81e655118718f7d,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000186,true,true
+5f99cc92d98ecd45f4ff55ce97bc43b726ccf6d6322c331c225505dffc45475e,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000202,true,true
+70eada0f3274958597054baf306a85f291eaebbb98838ecc3c27e998936ea224,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000194,true,true
+f496257655cf7460544c23f467f264c8bdcd23d41138f9c87371721c855469bd,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000220,true,true
+099af4e679c11dd4219d098e2c5f29e9cd58d1fc01535c676d9e49889e82db14,AUTO POSTO BRISAS DE BIRIGUI,4520005,lava_rapido,cnpj,"Rua Saudades, 1685 - Centro - Birigui-SP - 16200-005",-21.297080,-50.342307,rua,350650805000167,false,true
+03066e652a2eb04ba7b86db09eb8fe806465b2f70520648b589323e5d4998342,BIRO VEICULOS E LAVA JATO,4520005,lava_rapido,cnpj,"Avenida Cidade Jardim, 1112 - Cidade Jardim - Birigui-SP - 16203-124",-21.286795,-50.322057,rua,350650805000065,false,true
+b3edf71ef771794a7dddc10ef4367b3f7f7b50371f0ce19ef1655da264a05655,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000037,true,true
+7f923524ad39285b8efaff8c0afca15c9d643a90e8cd2ab3d3178f32d5b97bf3,POSTO MODELO II,4520005,lava_rapido,cnpj,"Rua Jose Masson, 800 - Jardim Recanto Dos Passaros - Birigui-SP - 16201-155",-21.276168,-50.328854,rua,350650805000333,false,true
+f0d8728a46cb1622e25582f1d7426ccb5aef4c9fd81523d76270c9213d0c7c92,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000050,true,true
+35e9296ab0ba574a647d1b68c25c988c7141c26619e10e7fd725a082a6753845,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000006,true,true
+8e3d27518365b1b2d72520c1fa43a7ddef467b06a7cb65f54800ba9207f5d1cd,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000197,true,true
+b7f8f7681ba9688f01f2e7a3dcc46993e56c524fa1d453bc31c6ec8186e31b7d,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000210,true,true
+a67cc11cd9261d8a0c9409a1d33a9f316d5c88eb70ccabfdfad5b542227da2d5,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000064,true,true
+b975ed0343c9efb9c422ced8c22a1cefc086392e9c847983059c8e8dd74bb095,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000022,true,true
+ff955a6a77b1792cbe6ee0ab71d2cdd99233ca838ace849d905ca26dddc25a3d,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000123,true,true
+2eefc36370bf4560481ad95ce2c02fbb66bbe324473f4540dcd46f23487c36bc,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000310,true,true
+f655fdd9e52a5c7eab6c1bf51136962376b966dcd9dcf66158a68f421645eb60,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000142,true,true
+99a0c4d2e569fbc04b3a040c8eab54eb8500002c07b14f4e4a5d9d76c0729bd1,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000085,true,true
+8c39aa15b4be6551ca6cf89b7b35d68145517f0f84c10688f215a1ead2e594cf,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000183,true,true
+6fdd23455f6ef06c9ff307f7479fbe3558dcd722f78b0ea6f77ab19eefe57f88,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000051,true,true
+f6320ccfb8c700c5fc57a731cf26ee7c4809b21bcab4d24af1b4ce6564767477,ARENOP,3811400,outro,cnpj,"Rua Santa Cecilia, 445 - Patrimonio Santo Antonio - Birigui-SP - 16200-800",-21.283828,-50.346819,rua,350650805000130,false,true
+b7b1a22ed91aacceaa98f0d6b6ffe7ffba77c46ee77724c673891a563ef12962,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000130,true,true
+2a19f5fdf607dcf200db123b64997499a196557c6e8ca756bb45b9d1ec80f317,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000250,true,true
+0e3c13fc47f336928c341bc438e2f65aaf88ce2bc818ba1fc33dff2da268c40a,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000037,true,true
+cca89e870e4fb7c5ccbcac3d823f2b88aa80f9fe7996962b62c6c213d06d31b5,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000365,true,true
+79e473d125face63f89c5088318558f612982dcc1f68d3e52312ec00ae50f5ed,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000302,true,true
+7b1f9efe2a471562e17ddd46ec60725323780890ed4d4751ac891a4e5099eebd,LEO PECAS,4530704,desmanche,cnpj,"Rua Dona Rosa, 131 - Vila Giampietro - Birigui-SP - 16200-777",-21.287628,-50.351559,rua,350650805000205,false,true
+d0f42d95820e374832a49601c048551f27fdef9f42ec679cbbc27787f1399fbc,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,,true,true
+aeed4b2828cf284a60e16942cdd3ef1cfc1f431d266971c15423d0193e6f046b,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,cep,350650805000229,true,true
+809329e188cbc98b2dfd3dfed49aa8a077d028e47173f2220fa861e217d152d8,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000205,true,true
+f718a512176b8c4dfe32c00c39c19866facb9acc242a448daea5c9e6c0645d0d,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000333,true,true
+f4a1736c303fd3d0793025ef69db9e8af1c82109c1fd92bf1c9b7e54e2c94ed5,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,endereco,350650805000323,true,true
+fc72d09a78be653be7145256eb4a0e3aed1cfb3839da3f1f95d38e1304288212,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Maestro Antonio Passarelli, 736 - Centro - Birigui-SP - 16200-004",-21.297149,-50.343254,rua,350650805000167,false,true
+308c6adae81dd3ce039321fcdcc37dc70d15b3bd56dc60be5dff1e5b9e6758ea,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000028,true,true
+b7855e880587092e013ea661ae1e7726077c4d79b34c0ce25d9ce84c32921026,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000028,true,true
+e6c2ee600fc15927c59054ec6b8bce87e371b179a4e4b75d19bb8cd0eaf701b2,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,,true,true
+55366dfce5db9ee7a525a9457b28fbf6da16a1698ee48aba6e5de45f8d1741c4,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000126,true,true
+f6cd3050c15eafa544f9ecc5a004b55ade536bd0a69ac74b8991200004e68939,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000362,true,true
+3705e05e3a8086b4b7063b3c8d670da57b8d398248a10622bffa2d1511f5ed7b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000037,true,true
+82a92b6aa2028803fb26c2bd684b1f4cf30fa81aabe49dc8bd9319426ccb5751,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,,,,rua,350650805000282,true,true
+996ae49760826681a3c9b097c4bd636d8679bb5099c3a8f9f19a8c488ff546f3,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000363,true,true
+b43ad84f86e92b9160e2f2ac720f95b3eb1eacdbcae6cd413904f7cfb04b52e0,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000301,true,true
+dea3ed710366ad62fab582900bb87cad8ec2596b43fb2542578eb1f2ab8b5265,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000130,true,true
+a48f25a91459b8dc5aebf5c12629a699e4db7323a8672f2cf9af46037e16fa64,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000049,true,true
+f225972dcb284a6e1307b2dfcb2993b8cbc02837543dd1680f38e6c4b1ac8345,BORRACHARIA 3 IRMAOS,4530705,pneus,cnpj,"Rua Jose Masson, 529 - Jardim Aeroporto - Birigui-SP - 16201-155",-21.276168,-50.328854,rua,350650805000333,false,true
+dcef55f032085eaa3a851adfe74f6ddb8ebb04d777aef84c829db1706d50c301,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,"Rua Tupi, 649 - Vila Giampietro - Birigui-SP - 16200-020",-21.287061,-50.351001,rua,350650805000205,false,true
+e5aaac6a6930d6a1611f6da5e04d43e572a3b40e27a126cb7542acb62dba1ef3,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000052,true,true
+45ab82162b799eb94d83628edea3cca3ab179e199e7728338be738546c15682c,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000037,true,true
+b962a52d5039e7422d2b0a320aaaa069be133ad2430de793c5b38cbbe530564f,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000212,true,true
+f332ad2ecf53486bb9d33e4126cd5322288a50abdab24bef84d1eb6bfc8f2318,Reforma de pneumáticos usados,2212900,pneus,cnpj,"Avenida Antonio Da Silva Nunes, 2725 - Recanto Verde - Birigui-SP - 16201-191",-21.268280,-50.332017,rua,350650805000208,false,true
+0efd4ab415fce93cf2b7d6709125a26e05f3336172ec2cc16c64315e25da89bb,R. A. MECANICA DE VEICULOS,4530704,desmanche,cnpj,"Rua Walter Adas, 157 - Residencial Capuano - Birigui-SP - 16204-100",-21.303280,-50.357029,rua,350650805000240,false,true
+6d8ea0db5679f99cfd9db907dc9c1e1fafcb6c8cae048e41d0711b587ac21fbd,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000034,true,true
+7e6db8b7211942b1af1ba67ce28e00b003d4142f437c2762197bef9bb28b5d4d,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000053,true,true
+20da31326b3f2e394570726a17bad947101abb92915df64bd9ac20765ae23357,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000228,true,true
+b8f81eeb6ab83851631977119be132c28f71b9656a5a7c53022134890352e8d6,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Doutor Arthur Cordeiro, 620 - Patrimonio Silvares - Birigui-SP - 16201-003",-21.290029,-50.332904,rua,350650805000163,false,true
+5bc04bff5aac7d07acce96de3c65f1ba6651c104dc0a30a96c6f7ccc651cf817,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,endereco,350650805000276,true,true
+611a2b2f1a53815d5b293c20eb5e1744bc59503c22948224a4f06c88282b96ae,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000297,true,true
+85d2d541c50c82a8c5647bff31272bea5f7d3e2f41b7b4d5b9c79f0cd58f1b4a,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000228,true,true
+be5092b6f7ca90aa9d359ef09e6fd28753fc9fa47ec6be0fbada3dd8ed798744,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000321,true,true
+868bb2c0a2db6d5378bdd4648183780d571ab59122158a2e7e7aabadc0fa0df9,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000164,true,true
+4395c83731e0b088f660c5be53aef297ed8088fa8e4573dbe902f519e99560a1,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Avenida Youssef Ismail Mansour, 169 - Jardim Alto Do Silvares - Birigui-SP - 16202-484",-21.281409,-50.329672,rua,350650805000213,false,true
+c7ec7a305cdb41d9ccfe2467af22001b8fd819ae123d17e6f09ee77c9822353b,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000302,true,true
+79faaf3eac8cebdf0c7e86de806755a3dcf814f0544aa2f79b5b5065cf275918,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000306,true,true
+4d99b5df4a4f97e264ce15f14907d4632174e1b824aa5d3f8f765ec35189fd8c,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000145,true,true
+54895304292a1338328d5a1f4a7b0a41e1f487658bb04aae2e5b8a81a99f3f19,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000173,true,true
+2c4f91da001a0eeb7baefe816e00651add7056b51b8bea20c2bddf86ad4b8f93,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000123,true,true
+3960a0058da21d31ad6e743b754e13e14098717b5f565764575d3a01c308405e,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000322,true,true
+af35d28eca27fc55dd3eeddf58afaffb5ba1181c04c50b2dc80b22d40575b8b4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Silvares, 774 - Patrimonio Silvares - Birigui-SP - 16201-013",-21.283527,-50.335041,rua,350650805000171,false,true
+07d47f1ef4b71aed19427605c9c7cc7363fad2a6bdf477751a048241427a14b9,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,"Avenida Joao Cernach, 801 - Jardim Nossa Senhora De Fatima - Birigui-SP - 16200-765",-21.285623,-50.336766,rua,350650805000170,false,true
+a56bb923c42a9f832b67dbec0e11b3e4d89faed30baf7edfe90b7db5372ab0d3,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000271,true,true
+f6a1d6faa4feed78fe2b3ec63905fb4acb5aa7bd0c5c923aa34aebb3f9b828a7,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Nove De Julho, 50 - Centro - Birigui-SP - 16200-060",-21.292219,-50.342183,rua,350650805000370,false,true
+b1443f0071fdbd238960635e820dfc3fab3edf594b3c44f59487525c87de479b,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000216,true,true
+bc704c799432a0a734d9221f89742701d97ce692a16dabe95526379b710c0443,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000223,true,true
+779d2db3698dd5825a5c69f07551f7f55e697cbaa2337170c6662fae0407453a,MECANICA ELITE,4530705,pneus,cnpj,"Avenida Joao Cernach, 3131 - Jardim Costa Rica - Birigui-SP - 16202-018",-21.288929,-50.330465,rua,350650805000016,false,true
+c92d6fe8a1e61c87dddb6fda3581db7bd522f12f3753fc72f4c95b7183a14cc6,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000282,true,true
+6084b545ab9e8b14f0039dcc60671dc8f95d08395623dd59233e299831479d5b,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000302,true,true
+76e77d7774713f957c7db1aabe77b7dac3c82e7b639c9d3ab22a75d7f752840b,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000050,true,true
+be2455417ad721dbec35ca981553a1ff619f5dcd26ddd511cf61b3bd645c23bb,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000093,true,true
+90f2833e35af695d77860bc36f10fb89f127fed27f7a89a5ed4a4aca1bf0e970,"Recuperação de materiais metálicos, exceto alumínio",3831999,sucata_reciclagem,cnpj,,,,rua,350650805000065,true,true
+297c2185089b2448ad46bb1fbd4619cb9f6edc9688e9fe29aab06872431771c5,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000046,true,true
+04ff77de62dbfbaf59048a478573454a043ab63f30eae385eb319ac573552d7b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000321,true,true
+a8b227cc5ce775542ca6ebc874d572cbd34d4a73a0932ef6e3fa1459b0f434b0,ROYAL MAQUINAS/RENIL/BIRI ENTULHOS/TRANSTUDO/SILVEIRA,3811400,outro,cnpj,"Avenida Geraldo Liessi, 480 - 2O Distrito Industrial Armando Penterich - Birigui-SP - 16201-530",-21.264902,-50.311475,rua,,false,true
+5c083f66022b2b2f280f6e1122a38e1afd7570626a4352831b82614bd6fb853b,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,endereco,350650805000022,true,true
+07e9b8e0d1c3695e5f235bdd83d8d28a1d4257c4a9659fcbd23cf30c06dcb214,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000167,true,true
+55d59543866242a9035319ab59a2c631fedac1dc5777441f9a0602a170a53c52,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000365,true,true
+50cd67916dca26a8b541c17ddd20dab94454863b279611d2473a2f266cc6298f,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000197,true,true
+6a0b395ddd57d3de916b407144d515da32dd14324f1ea75e7c7097db9bc88a51,AUTO POSTO PINHEIROS,4520005,lava_rapido,cnpj,"Rua Paschoal Maracci, 402 - Jardim Pinheiros - Birigui-SP - 16203-064",-21.298420,-50.329254,rua,350650805000173,false,true
+f184c914fd9de1eb9977ec10d0860005c220971fea2581427e33c4670514bda0,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Carmelina Bianchini Lolli, 640 - Parque Das Arvores - Birigui-SP - 16206-480",-21.292464,-50.364552,rua,350650805000275,false,true
+62f3f2693f1475e2fb46feb9ad87dc4755c03c194046b910d2a5b01a6ffe10ce,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000070,true,true
+c725aa1e57794100a2f52f79185b549109a49bf3d83a68c4a5e1d76d49b109ff,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000355,true,true
+f77705a7bbee547784b0b1d65d94590ae64fb2e8c32fe0b1479ddf6efef184bf,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000333,true,true
+33f63d167a23570a3210f789e32b37f367e59a4f3477b38c65a9c89b397a58ac,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000364,true,true
+a25741d89738740476ec1f4762cc93ab70d9396aff1f88d16dff6fe91c564d0a,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000293,true,true
+bfca2d0d3832d475cfed65b8b3c4bdb31ad643d455df3a9a99bf2b3182d24efe,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000319,true,true
+7ac02cbdf531222efad9dd5939b425ba60fc3213e7453419f1f0e1301f49b557,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,,,,endereco,350650805000371,true,true
+bc507db4d2d4ffde1cae6507d0fafe2278523c11d01baa841d367a729cbcf491,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000183,true,true
+fdafdfc20eae2ed0416f105410892d35b125d0789ba7fba191cd656e9bde67b8,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000213,true,true
+7b174e47ec9d827f50db5303cfece3532965ac2507ed819e6425f127626349bf,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000322,true,true
+3718dfa4048ed3dd46bca568bd1c08727dc4c1fd8974f9a584afc7c75b0e9cf8,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000229,true,true
+e10a2b391261c55c032c641577e53c5a5d02d341aa9bf86b92b86f87af3d3efa,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000302,true,true
+5e1bbe733cca833c6c0d96b3a39a4a731dede21dc356f477c3017b12c02a7ae9,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000241,true,true
+b9c07b815b92f150d5a8376751396718c05b534197470f3f5243ebda90629ef2,"Recuperação de materiais metálicos, exceto alumínio",3831999,sucata_reciclagem,cnpj,,,,rua,350650805000070,true,true
+7f3ddf711f54b00d248f23cf662b5cecd33739e580c0d2e46bba393d240bcab4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000321,true,true
+8abb541045508e88ef489213ba33e85cf8578e361368b25b8b3f522ddb2848bc,DSF MECANICA AUTOMOTIVA,4530705,pneus,cnpj,"Rua Santo Catharin, 179 - Parque Das Arvores Ii - Birigui-SP - 16206-527",-21.296871,-50.370166,rua,350650805000275,false,true
+4bd8a1ea1315599045b10d38cbe2157a455fc01a9e8ebae561290b8576861a66,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000179,true,true
+6921c84c8b16a19ba06705aae5569cb0d77bc5d0c6ca382f706bc3653cc91db4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000072,true,true
+cf487eb8cecb704af5e634951c06d180d72c924e1b5b4868ecb7f43df9e66ef2,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000088,true,true
+b9d5247896c3511a89b82d8ef3f8c1312f2dc5b83476283780a73c644d8aa0d5,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Avenida Silvio Guarnieri, 617 - Jandaia Ii Residencial Parque - Birigui-SP - 16203-593",-21.303834,-50.318646,rua,350650805000219,false,true
+5310acd249b9740d6749ad3622bd73d8663d1d75fb54140602cfe5692cf485df,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000062,true,true
+bc55a920fce263b2672a1fc20713304672aa57c9a63b956bee0014aff00f69e8,Reforma de pneumáticos usados,2212900,pneus,cnpj,"Avenida Euclides Miragaia, 3300 - Novo Jardim Stabile - Birigui-SP - 16204-054",-21.302162,-50.345495,rua,350650805000022,false,true
+8671c5876311648f68ca73a8d87af5f842f9e6a09a9434d2a6624b850d64f3cc,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Avenida Afif Jose Abdo, 37 - Residencial Portal Da Perola Ii - Birigui-SP - 16201-413",-21.249606,-50.318040,rua,350650805000310,false,true
+f743d367c9e5c7cf237e6b33266963b4908ae3615e1d95ec2da9dd26d3cbd0a7,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000090,true,true
+8c9d6d1a9b9a0d0a85ab6838f4b0fbb0a1ee388c29d257459d8d00a079793853,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000208,true,true
+cd20ab3f6c409cafbaa23e3a94da8e7a721d44d4053d49d8d334be0700cd3a3d,Recuperação de materiais não especificados anteriormente,3839499,sucata_reciclagem,cnpj,,,,rua,350650805000271,true,true
+61891242db9ea1f608552b9d09f59dc3693fadaed6d9055189d73b8cd563c3d0,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000302,true,true
+8b59f12d1f2b0da73932d93cff182c034ab4ff2494eef6392138f714d749bf14,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000197,true,true
+5066910908e878adc70a25b7646e7b3e4564c0c1a26c122c793988c450151e56,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000022,true,true
+257144b3ef1775719c58d62305a8e08298774d0a14b941bd845f3d73d65a8f2b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000276,true,true
+f10420cdb177801428870b317d5637a2058b6d45f9a0f782f6259a060818c256,Comércio por atacado de pneumáticos e câmaras-de-ar,4530702,pneus,cnpj,,,,rua,350650805000286,true,true
+57c23d9d52c2083413345354886cc80da1bff0dfd73b4f8cc5db3b50ba3f1b6a,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,"Rua Angelo Vendrame, 657 - Novo Jardim Stabile - Birigui-SP - 16204-068",-21.298599,-50.359241,rua,350650805000197,false,true
+020934c8b22bb94177604f44caaee5780b1cec3724819f214f5fe61d3dd72374,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000363,true,true
+9e1f1520aab11c189c0cd02a6d2b5ab8df417a02706b61648c2014e95c7aace3,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000171,true,true
+1b2afa54a343be511b0e1d9b61f98c2e2e1da242c6dcb37d8e64b0cdff3b8d64,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000006,true,true
+fce5905c925066cd99eac6e04eacd111665db702e2977e1dcb8bb225f2f4e149,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000123,true,true
+d1865669821123d85aa5630ce258d8ebcc1a90e08b9c20c47ce588a86950ea7b,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000376,true,true
+8e6614a3b1664fdaaddccb57d2cced2bb901d183627cd094d8011381a654ae4e,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000306,true,true
+d8ddb3869347a3946352af358542e4a634f96fe4b74eedcc1e113f07456b57e0,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000366,true,true
+1d407e844f1fa8826bc5fb82f6bd4f9e85ae1595daf7c56cc8e23c03b92f0d6f,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000226,true,true
+73485b2c546a6b4e8d15511d0b057a121cc1e9827bc3db289af61b80f5fbcffb,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000070,true,true
+743437a0625b686295871f53a9f8be25e0a6a90aa399c1d6178847b9a51fd5c4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000229,true,true
+9a3aacf0a5e1febdc80d8f15cb0882897ccd6c9395c537ac2f804359d96701d2,LAVA JATO 9 DE JULHO,4520005,lava_rapido,cnpj,"Rua Jose Domingos Alonso, 44 - Novo Jardim Stabile - Birigui-SP - 16204-057",-21.296998,-50.359531,rua,350650805000198,false,true
+42d417f3036bf85c0ce1ff8ec11a10cd53861b6634a8da6bd189cc0c7b8be4c5,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000194,true,true
+28116a055b632786a1702076ee1fc9b77d87cd96e02796ab7fdf944419b141e0,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000164,true,true
+9901138dc99cd7eb0c7e5d59e68140cb2f70c89db8186b6b8a28cda5a71ae538,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000241,true,true
+0bcc7dc14563dab0985f1af8625cc1bf283de8fb3c1bd8b45316a90ead6aa13e,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000262,true,true
+60a03454a8bb419da1146c7449c917f537739233d99de26b175e620814656b8a,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000262,true,true
+978b7c8299892dfb8463dd6e8edde36c8bb59c8a252e9a68610c3e99e15c42b0,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000028,true,true
+48db79d29d152a39201f2113bdf40bf4b18a4c5d485c902c5a8315b4dbffd1da,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000280,true,true
+76fd733313bed86bf8a804cdc28fb709f2282c308289fff49524f446adde3c17,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,,,,rua,350650805000065,true,true
+b061a5b8a80ad4c278afb23573f0780bb05357204076a3a1b88e0d3c0b812752,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000307,true,true
+a0816740bc2412be4de6ee27ecadcde12bb97c6d30633e860bc668ccbce621a3,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000064,true,true
+254d512cdda9d6c0c81d3625e1565bcba56de622e394ee3cba8643698bfd8b3d,JS PNEUS,4530705,pneus,cnpj,"Avenida Nove De Julho, 2636 - Novo Jardim Stabile - Birigui-SP - 16204-050",-21.292812,-50.352221,rua,350650805000206,false,true
+1760c2600056b7a54eda3929cf951940e00b3d908c0c83816972c1cbff2444c7,Coleta de resíduos não-perigosos,3811400,outro,cnpj,"Rua Eduardo Rocha Garcia, 1005 - Parque Residencial Nelson Calixto - Birigui-SP - 16203-122",-21.291820,-50.329186,rua,350650805000173,false,true
+ffe20c7cd4a72ba47434b7163e3922edaa2c69a0e17b16fb254c4a30787e2803,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000147,true,true
+f79dafd958d9162eacdab549168c56ecd365c857a73d6c6c278e14117da7463d,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000064,true,true
+67aeb016be8a25dd9c49a8eb07e771818ca1171e834d7841d3314d555753a578,Comércio atacadista de resíduos de papel e papelão,4687701,sucata_reciclagem,cnpj,"Rodovia Sp 461 Km 20,5, S/N - Jardim Sao Conrado - Birigui-SP - 16208-830",-21.209555,-50.294976,rua,,false,true
+ce8a17034a95aaab62386b0f00b140f33d429c26e076c93ad6fbadd91707386a,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000167,true,true
+878f5dd1d182b189df827c2ba837dda909e4c790b0a0e150a1f4c9bf0c3bfae7,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000028,true,true
+3365febaf9534893eb0532e3d7f3e72107b8bda47133cedab906f792e2e55692,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000167,true,true
+9fdf3ff342a516c2342c6ebba57ef14d460daf695c05b86eb3c51c33670661ae,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000275,true,true
+8aff73b6ffb7107cb242e741228d1c9669d89237c4fd2d84bfdd7f9f31f6b1f0,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000141,true,true
+546032119fed223484bfc03a82f32b4a67de780a0e04afc9bd09211554736609,2A AUTO MECANICA,4530704,desmanche,cnpj,"Rua Aurora, 2158 - Vila Isabel Marin - Birigui-SP - 16204-040",-21.300156,-50.356009,rua,350650805000123,false,true
+17a6305d9c1e16951c2ea61e3b46277275553f708d28fe456d51c5daae203fa6,AUTOZONE,4530705,pneus,cnpj,"Avenida Euclides Miragaia, 1639 - Vila Germano - Birigui-SP - 16200-130",-21.302346,-50.342711,endereco,350650805000048,false,true
+5ea8fc77becea0456e10c3cbfd83e927a99f0df4e6d30bb55f41cab9db96749d,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,"Rua Agustinho Pereira, 497 - Residencial Monte Libano - Birigui-SP - 16202-123",-21.288270,-50.309140,rua,350650805000268,false,true
+c38523966f82dd28ca425a89e8f8edb6863ef479cbd1b1085ed9b59980fcd7fd,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000167,true,true
+ac29e09c12d1038386f1d763292b621c924ab0f80a3c98f37e6f8ca30b638678,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000256,true,true
+bb3c52e2f8656fa9fdfb6e27f89d261ea985533444e40a59a1c91dfff865e5db,Comércio por atacado de pneumáticos e câmaras-de-ar,4530702,pneus,cnpj,,,,rua,350650805000163,true,true
+5780e870c5508d6078f356557758afde60f14e7494d03c3384779d8c1a098e2d,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000046,true,true
+e8d7dec4822c3be5433c9bd74290cb317e99d1c253a9fc185db64f70efbae5b3,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000304,true,true
+b0658e652e9f0538b8901af67e1e0a9c7318b72badc82f9c5d53f02cbabffb02,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000310,true,true
+e4e29a6abc675b8da453780f58d8075846c215039a7da71e6cdb17a41b8a510e,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000180,true,true
+e9c0806e91083d4db74680cd045fce71ee20f71694e8f1ba8bb294127892942f,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000280,true,true
+5841b7de7056046867e0bf1ed8ffe6d86480168d6c055f6ae21123d254ac40be,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000313,true,true
+b727a8e6babc75bb07e1868a51c024a79cc612cbc912556a36d1923bd5198a21,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000261,true,true
+a5d4a59c8f3b81dd76dba216c00d5a8bef426f81822b9981d8bbdb0d6db9c597,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000205,true,true
+c1feb23a4dc89ee8fcd508fe9a2917e547b23eccf2a4d3042c011fb0a285973b,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000182,true,true
+d54cbf081b7d7dd7a08e8d8688b39140c838a6979189a9885834d487f597dd08,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000221,true,true
+53b86cd5b3ed3d8278864f841b67606092f16a0c8c5b939874919851fc244fb7,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000240,true,true
+7a8a71ca2f97be865dd79ae1181cbca2e2a99c1257f9bd4b6f82c1021f80fbd2,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000280,true,true
+3388218c34db4f28cffa8515c2769da2af8cabba4d5e0fb95fbc1a3b23419c1f,"Comércio atacadista de resíduos e sucatas não-metálicos, exceto de papel e papelão",4687702,sucata_reciclagem,cnpj,,,,rua,350650805000333,true,true
+ba0bfafab479a17cb342929be129ad3ed832bfefa1f84a82baef511ce2ff8c69,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000195,true,true
+b90915833689f993b1371366cdd92740f5919071354ceb8e46b752b64f48c6bd,Comércio atacadista de resíduos e sucatas metálicos,4687703,sucata_reciclagem,cnpj,"Rodovia Marechal Rondon, S/N - Chacara Colonial - Birigui-SP - 16200-970",-21.334247,-50.330975,rua,,false,true
+9640bcd52ccd40e0b598aab96bc8b87d9b8ff5f6b674b18753a3acfe2952d4d4,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,"Rua Tiradentes, 853 - Vila Moimaz - Birigui-SP - 16202-004",-21.290210,-50.313831,rua,350650805000306,false,true
+9ac1d3d2013e872a3e4b2c75fb488fd14f2351f4d5d1d61eccbf0dbd170ea095,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000212,true,true
+85c999440f3900ddd036be7ed96d898835f3c092072ed99518eae0824aef1a49,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000207,true,true
+49a4d963d0351abfa7521078f4a7abdf58ac3292eda8c9b12d8750902da21cc5,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000247,true,true
+9f9b5bd244cc26624823dbc0537a98bcb162388690ce8382ffa140614b2f2fb6,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,,,,rua,350650805000173,true,true
+2cd08e9480d7abc039a1af88f0cf3d6e0432bebee0d2ce40f2fb38fffd6ca834,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000167,true,true
+feda14149f8f92272f701ba1b982500d35eebd07bbea983f3a7ee59410461f29,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000022,true,true
+ca6f3fa5ddfd587f92d87bae0b4b7ef69da7fd6c615a506d44c328c28d2acae6,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000197,true,true
+9c0be9d131d2f40446134bf352fbb8c655e8cae5edb49a9731b15581cd0ec05a,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000308,true,true
+a39ace43df895ac185b588df10bf847db987e82e67c4e331fde7fd748e9b48b2,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000287,true,true
+18e10774741f090d553a811a08d3f090f71ef8765ce76cb675853f4ea58723d9,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,,,,rua,350650805000070,true,true
+f5067efae00a2daa4bb8db1d13095d0e5dd6b725029f432232df57931f1dce70,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000220,true,true
+fbc62892fb50eb11ec6fd9131b4e29931897b6a80737d0a900cd86a608b95006,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000301,true,true
+72a968a68558b70fd73d91c52314f2aa5b18852217d3367a583d0d64808eb083,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000196,true,true
+fde51ade6ce1c9ab2faa97b4659e6c724182012d3b10c27df91da3eff4431a32,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000188,true,true
+4c5ad25b2d43f957acd73ed8ec2e367b814d375199646965da5c82bea9955c3a,Comércio atacadista de resíduos e sucatas metálicos,4687703,sucata_reciclagem,cnpj,"Avenida Euclides Miragaia, 1169 - Vila Guaruja - Birigui-SP - 16200-130",-21.301435,-50.335390,rua,350650805000019,false,true
+e4ef0c53104f1881313d03d551e1cfb43ac28b777f95a5afc72814ec21ea4032,Coleta de resíduos não-perigosos,3811400,outro,cnpj,"Rua Jose Moya, 130 - Residencial Portal Da Perola - Birigui-SP - 16208-028",-21.244455,-50.322800,rua,350650805000276,false,true
+b56ff36548c25e784cf835f8b4b3806a93b6f350369dbde6a02e390351c9f189,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000065,true,true
+74b225f0f29bc4b34604d5e9d2c57d8f7da295287118a1361329a4b6fb1d9d1e,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000211,true,true
+d7a97eb48833e7eed63e05df10c91976a8ee91b71eb8f3e90a3d72299643cf61,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000364,true,true
+ca4c74e016bd12a31d5882a662f31478c8442f2deb3f313fcf1d78009fd31b24,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000104,true,true
+4b9193d74f7e94559340e4f7eeee39c87f05ed639ee909234619f34e01b01daa,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000262,true,true
+f691d34ed07d5ebddf6d95d8d808a6c4762432a1caf8b3677408f6132131347d,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000147,true,true
+68096a824afe9900207eae63ffd7e62e3922b717a5927d4ac45928ec458408ca,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000308,true,true
+8f40453bf668ec4500b56e88cd84c4cf165eac8166eb8a78364ebf8ca960eaf8,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000365,true,true
+ce69a0822d597ea662b9129f025984ef9b2b435992442ad287f4c067fbea6726,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000037,true,true
+e39ad3675252544c86001edcdd3640793f903e541fd6e273a51e7fa883ac0e27,Gestão e manutenção de cemitérios,9603301,cemiterio,cnpj,"Rua Saudades, 622 - Centro - Birigui-SP - 16200-006",-21.297080,-50.342307,rua,350650805000167,false,true
+a7cd941ccbeaed85953073638270cb938dbf5f38eb24e73751ffc28541358fd2,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000076,true,true
+1cfdc15bffe880fb78a58e44048322361ca8db701639a8a861269e8814296e42,Gestão e manutenção de cemitérios,9603301,cemiterio,cnpj,"Rua Fernando Castilho, 1567 - Jandaia Residencial Parque - Birigui-SP - 16203-445",-21.306392,-50.317678,rua,350650805000072,false,true
+114bf0f0cd561e679d1304b861e0c60224b79a897c7ceb98dba2122b311ac5d6,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000076,true,true
+47b7229f6d505228c332044a89d35861140f562925792ba2f8d6f55884f6d4ce,RR RECICLADOS E INJETADOS,4687702,sucata_reciclagem,cnpj,"Rua Waldir Cintra, 70 - Jorge Issa - Birigui-SP - 16200-970",-21.320072,-50.343505,rua,350650805000150,false,true
+de89a5c134eb07712e85b80a8ff924af559aa1b85a37199a27a1b108d4422ade,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000126,true,true
+0c715e9c69ba88d8a0ee5e0493667179bb7eefac9e66773e5438c88bb1c9cd3e,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000096,true,true
+7917e713ccba37e09b5287dd301637cca1d96fcc39d8fbd880d1f8b78a25d5c5,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000030,true,true
+128058cc7b73ce6e16824338f884feaf55134454da6c12bc8b9884a7a1c695e1,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000120,true,true
+6b409878890eb6ed8ed38953fae3e8afac0c612e893589e8dce2b13d357d189d,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,"Avenida Nove De Julho, 1363 - Jardim Nossa Senhora De Fatima - Birigui-SP - 16200-767",-21.292812,-50.352221,rua,350650805000206,false,true
+494da492653e91e0a7af9c9714c8b6b5478d93a2bd9f23782d8de9ad754fbdfc,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,endereco,350650805000276,true,true
+fb55e0c52d020e774b844a3f77f6c0d2f920f4ecc018623d104feb29db673d6a,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000167,true,true
+dc9de291581eba33b327055e2df8ea20d078a2e5307bf1432b9192df2daeb2b5,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000228,true,true
+d8450bb8bb5401f107527305b06dd909c8dddd1a5bfe844753335e87b9c484c7,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000028,true,true
+c9f60a06f8d0a6a9c1ffd605b9e6a500e49bc823db5271f5cead5e70914bd520,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000150,true,true
+970f8bcbe9403b4e6b687211b238442b437be524a5e2b46a53797480e6da8bee,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000047,true,true
+9ee8b9ca2af0d57f83a0b8a6c46721ec318143fc4e35ff6df7e91893e01cb61d,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Avenida Joao Cernach, 2625 - Patrimonio Silvares - Birigui-SP - 16201-000",-21.287063,-50.345281,rua,350650805000028,false,true
+2a09d4d6997a4e198a60752cbdfe4d6bf99d5c8e98f058b17b9fd2ad31c9916d,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000028,true,true
+90200a4b754207cc6ddfae0712980463ba369b93fa0d849cd34f88b16163f6d1,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000310,true,true
+a3870bbee0ff33d9ab563d84173d4246cd8b3e684c20c6462417d03e96cce0b0,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000037,true,true
+f17804935e64d9972874a0d3e5d8765b71ab1a74cec17a8c79a0a7259f17fc65,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000301,true,true
+bba7f417ac0d774a1c1d0606862764d67d88d48410ad17675b996955474ed0f5,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000070,true,true
+3a297af24072a9cdfed98a9b9ce6035b01bd42682aa28c8ac5cd0b759f2c7dcb,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000359,true,true
+79c6de998d61efa7b06e66c4d958f6023d9e77f8f176f95a817c80abd27c3acc,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000271,true,true
+de0cf5f435000cc9e66966c719ef47a368ce340f540369efd4c9716233dfa75c,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000143,true,true
+49cccba140216b15e9fb7794ae7a6b76bf16bb7a0b065c169b27aef37c7471be,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,"Avenida Euclides Miragaia, 2963 - Residencial Capuano - Birigui-SP - 16204-113",-21.302162,-50.345495,rua,350650805000022,false,true
+d69deb4adc1dc7660309eaeb42316bd5f1822891c720eff847c709926ede91a4,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000391,true,true
+4fe6890aaa99b614aabd3b74c28d78abbe2f870fdf831734df1035478bf8bdd5,"Recuperação de materiais metálicos, exceto alumínio",3831999,sucata_reciclagem,cnpj,,,,rua,350650805000191,true,true
+013f7e2d4294d77a0e8157dad984fcfd5d8dc6aa590837e91be82fbfedf0d237,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000316,true,true
+ba93f11fab6f83cd2e4a1f21a441f7ebb45c65d4506b124dd305611cee7af736,Recuperação de sucatas de alumínio,3831901,sucata_reciclagem,cnpj,"Rua Professora Lydia Helena Frandsen Sthur, 242 - Jardim Morumbi - Birigui-SP - 16200-175",-21.300384,-50.346518,rua,350650805000022,false,true
+edad8bc95f6aa63895a8342ac84234ecd2687a9842cd446a4dd81c30065cbded,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000019,true,true
+51d9f04b7d0bc1e4ae1b505fa38ce774b44e48f2d2418eedb4c45dffa5907224,POSTO UNI MIRAGAIA II,4520005,lava_rapido,cnpj,"Avenida Euclides Miragaia, 2704 - Jardim Jussara Maria - Birigui-SP - 16204-000",-21.301435,-50.335390,rua,350650805000019,false,true
+003da6df8e1a9d261cc4590d42d727f467caef561c650e1af012df3113b6f881,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000291,true,true
+51dfe8d8ee9c84072b17b39fb7cdb8dfa010821bd32c8322ff5c2f0cf1c5f3c9,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,,true,true
+0f52d0d6fa54a6b73e28652be5f9df2c3fa749042260b5a372d628beb2357e0b,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000247,true,true
+d6583b9ca1d4b72913b5e8008b9d9633aa8816d9ef543fa3dfa2329e1fe9cf64,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Bom Jesus, 1225 - Vila Bandeirantes - Birigui-SP - 16203-098",-21.302606,-50.327627,rua,350650805000195,false,true
+53a69c04a719b74a1881c1d0552ff59452560bf303403ffb7e6cd9d2ed93a5a8,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,"Avenida Euclides Miragaia, 2256 - Jardim Jussara Maria - Birigui-SP - 16204-000",-21.301435,-50.335390,rua,350650805000019,false,true
+b3aa825d3e36b42274ee8147d417f94a449d051b1efeedd5d33d3aa90e5e465a,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000172,true,true
+79eba90218d49cbc06c861267b169cdb139e7dd5a8671a947cdc4f6cadf4682b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000147,true,true
+a46060dd0ec836ad692916ebd4d04af6590e2760eefc73df0f343b82cc1edb3e,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000072,true,true
+8373b98c8ba4e510f16b54868fbbcc577d3899b751092e4b76c597380307768d,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000318,true,true
+43451f68cf3138e639e8da623ced505415764ddcfabf67b319fd06c349974b9b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000311,true,true
+7c62342aa226bc2e3bf4f62c0a90940916f45fec7a32782ce765c410788c875e,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000322,true,true
+343361761715538b045feaf1fced51805a28695052cfcc4a712a3f70534a8f92,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000359,true,true
+353a33ba22c44d74035c1f0232719d8c7169bf5fde9e7f1be7fd67819f3f1804,DOURADINHO PNEUS AUTO CENTER,4530705,pneus,cnpj,"Avenida Nove De Julho, 2605 - Novo Jardim Stabile - Birigui-SP - 16204-050",-21.292812,-50.352221,rua,350650805000206,false,true
+0db0b120fd9126b7c1532f9d4c274defaa5a9cd331cdfef7a814088b74066804,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000050,true,true
+5845988e21aa001d3b5d70c1b02a0ce6b310a8ff82e1c63da653028e92a27728,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000171,true,true
+80ac6f9960d99bef0532d9fa2d2668a221b3d3ce85dd01fe9906d1a84fa9e39c,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000085,true,true
+580144011bd39b17817053b25c17f650a43bb3812646d2e13009a5fa4377c3c2,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000211,true,true
+85036176e1afee4d5fc091948852b6dd84606fb54fc31c97dc47158f9fe611ef,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000173,true,true
+58316bcf1340e996f4d9a4e042256e455a56642d0439725291ae4167addd1769,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000197,true,true
+0ffa6ec7e6dfe71a065d246ed7abc204d2297d861f024935121a416870267392,Comércio atacadista de resíduos e sucatas metálicos,4687703,sucata_reciclagem,cnpj,"Avenida Euclides Miragaia, 1169 - Vila Guaruja - Birigui-SP - 16200-130",-21.301435,-50.335390,rua,350650805000019,false,true
+bfdef3e6896e23173b3772fefbfbaff15577c246168d9d09d794bc464b234a01,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000365,true,true
+10e2c4181abad4c09affb47eefc9c64ade0956df69a0a4575c0e23f9e550ce6b,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000207,true,true
+2739a3547bdea1c240487b6af93be86470af30299995b1040620828e6e3e0afa,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000093,true,true
+9fca83ba348bf64d2683584bb1d48fcba9329359799506421345838861b360c7,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000370,true,true
+632223bad6ab11a6aa5cf3370713b968f240336831b12f20e058402f42b022b9,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000096,true,true
+eb6bb5f1d5f9cc8265e90f878079ca1a1cdadee1167d66c1c0f05e03752633af,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000051,true,true
+610c4f54854465a73faae9936c6c7a8e0d1c424d06f6e960fbd98abf1196beee,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000371,true,true
+64c10208c9193f847104bbb72024fc2ae8b07f1e2a5143a63722539e8d86e099,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000365,true,true
+b92f985faf7e7485b33e635f62d893cc0a66eec6f8a3f52e58aee28cd046d557,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000193,true,true
+96b852d82fd5afe340881d1b7cca4a736e0aaf6d600fb1053a8864fc2bb7f04a,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000046,true,true
+0f54e8c8137997dad01b837a59f9e280f0def2dda3df8791e406ca04f9e73b58,RECOVERY TECNOLOGIA EM TRANSFORMACAO,3831901,sucata_reciclagem,cnpj,"Rua Barao Do Rio Branco, 3 - Centro - Birigui-SP - 16200-001",-21.294978,-50.341318,rua,350650805000167,false,true
+429c705a3eb1745c72a566058f244945f2643988bfca7378cc2f75dd854cf2c9,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000205,true,true
+903c871bbc61050faed5c6a70180cbf2a891c18cc9563419567cea2c4d9289d7,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000324,true,true
+8a8a0686c23d1ad50479f2aaefa060626bdbdd0fda81f21170a9944de4788b80,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000298,true,true
+5c2d40b8e2b671698caeb3e1c3d88d33fc3d37843ac3b7da33e1289ee023ebf7,Comércio atacadista de resíduos de papel e papelão,4687701,sucata_reciclagem,cnpj,"Rua Jose Antonio Alexandre, 493 - Distrito Industrial Jorge Issa Junior - Birigui-SP - 16204-444",-21.318587,-50.345011,rua,350650805000150,false,true
+4762ac7d294a1fe15ddf84cd08c441ba7ee468657d0e42db76245bae37d94aff,ECO CACAMBAS,3811400,outro,cnpj,"Rua Faustino Segura, 80 - Jardim Sao Cristovao - Birigui-SP - 16200-370",-21.305980,-50.338120,rua,350650805000047,false,true
+c19b13e67b60a837572281d253923410d47cf156ba138123abb987f81e6795e4,Recuperação de materiais não especificados anteriormente,3839499,sucata_reciclagem,cnpj,,,,rua,350650805000197,true,true
+8a47d9355088a79566c29b1c0b81ee17800f36d03c2c78d227e54cf58ab166f7,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000076,true,true
+d1552b4cfb6349ed9764a1120a8ef5114315d591e7b5fdcbc75f352f7178762e,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000307,true,true
+7d960a42763bf5ea5fea3ce4871383f390039addafd66c3f8f69d8689b8612f4,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000291,true,true
+19d128721489faa3a271ec4d7f8d3e929d106b5e74a6b5c19a8d708c47899ddb,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000164,true,true
+b703838360cc55be628e670bbd1ca75ca52196d67887ec483e6776423e66330f,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000324,true,true
+85f3be60229619e3b0a04d4cf23fbdd98aaba78772c1d5469544bcdb74128063,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000324,true,true
+2e679f853a836331a1cee88da2381ed3570b2055df6c2f40349a258e0b47b315,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,"Rua Joao Garcia Sanches, 60 - Jardim Brasilia - Birigui-SP - 16204-280",-21.302834,-50.362948,rua,350650805000244,false,true
+ee220df71870f25e487ec504e0229facd1b339a39cfded21b4db3ccfd1100a05,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Consolacao, 140 - Parque R Pinheiros - Birigui-SP - 16203-031",-21.303381,-50.323057,rua,350650805000070,false,true
+772bb0faf8d8d80c800085c19a3bb57d995ba07c4412a52ea75d83b9137c8413,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000206,true,true
+4f71ddeae1f5166cb47f07085ea34e696f5249334e5afa0430aebba2b69a8336,S & A SUCATAS,4687703,sucata_reciclagem,cnpj,"Rua Jose Urbano Cursino, 1025 - Jd Sao Conrado - Birigui-SP - 16201-116",-21.267413,-50.337063,rua,350650805000247,false,true
+7ab57e9c4ffc430c5d4fc949d7b0952922dcc35b34e14d04eb147fa39da93eb4,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000186,true,true
+cb567c97b77f44c30f2cead1dc0eb25444ec140eb6b295c11b69e1bbde03d71c,OSASCO AUTO CENTER,4530705,pneus,cnpj,"Rua Jose Masson, 2154 - Residencial So Jose - Birigui-SP - 16201-255",-21.276168,-50.328854,rua,350650805000333,false,true
+2b4d20e1fff4458467fa951ba1177f38764ca66ec9c92d5600cabae8b0f1da1a,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000193,true,true
+5d500d433e76f2ca85a0f8d964cc2419cfbc136ec46a6717ca8fc7c781bcb81c,Coleta de resíduos não-perigosos,3811400,outro,cnpj,"Rua Luiz De Franca Martins, 324 - Colinas Park Residencial - Birigui-SP - 16207-010",-21.301241,-50.371085,rua,350650805000308,false,true
+c3cd688e99e7ebd3f49512dd164357d99c42b9b8fc644de6b401ab12dc9fd6a6,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000146,true,true
+c5874c8d8ac4e16a59dc841c27322a384ca6ac0de1d1d55c58d0d90d0f5a6778,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000047,true,true
+55da3931d5d88195e0e9915a7ba102df688a7193986d2a3ce3644c47663a43f1,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000241,true,true
+af4cc4d2d5d10ee276ce05f3fcda05c61b47e52a815ae4afa0ee3fc5a197affe,Comércio atacadista de resíduos e sucatas metálicos,4687703,sucata_reciclagem,cnpj,,,,rua,350650805000053,true,true
+291615a0a4349627db975c71a8ca37ec5b3f16c08eb14c68cdcfccb886fddb64,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000229,true,true
+1ac0a53141bc6933b94f764a61de4e97d4be0218a7001da3f18e8caaf4c179a4,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Rua Joao Galo, 598 - Centro - Birigui-SP - 16200-085",-21.301594,-50.337529,rua,350650805000046,false,true
+8b5eb3463cd7a25925d571ff74145550d106a5bed534bc3c3a9abdc6661c1b85,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000051,true,true
+16fc91bf5e84305a459e8c7418d775c5464ac10f9e59c789fe560ca9384cb687,Gestão e manutenção de cemitérios,9603301,cemiterio,cnpj,"Rua Francisco Galindo De Castro, 931 - Centro - Birigui-SP - 16200-070",-21.297212,-50.350712,rua,350650805000176,false,true
+564b719e8efe2f8565c1441af5df5921a02a11cdcb7d960a62479f6eaa568bd6,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000322,true,true
+a67c2b77f484c33ef6d632f21168b67bdfcf4a8070f5f03f0eed059c7860cecb,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000064,true,true
+08bc3045468896ed6c2ac61d8daabdaec0d966aa3300f3ad92926467e32e159d,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000028,true,true
+b2177d707ae0cd43204b7e996a141308f0717044af941d5afd8ec63d707a41b6,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000167,true,true
+7b2b53fe09d9fddaa9f0f001faaa94db6f813a12a288c43524a0c5149eb90702,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000173,true,true
+f15323f0b002ab8f018bf4c83d62f01a6e427e54275061c584cd695fa85aa8e1,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000310,true,true
+ae11789ce06b3df4248faf3ffba45593f17cc4a5322656675dccf33a7273af57,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000024,true,true
+3d7a84359a72fac064d0dfe737a64ea773c085323de7d1b9999f620b8443bd1f,ALMEIDA COLETAS,4687702,sucata_reciclagem,cnpj,"Rua Tupi, 603 - Jardim Tropical - Birigui-SP - 16200-729",-21.287061,-50.351001,rua,350650805000205,false,true
+771f031a5123491e82bc29884c98afa5c42c2c92d5940373df1a3818ef6141eb,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000359,true,true
+9b50a012c1195d4203f3cb409f04fef5cfbb7cdb765b434e7beeac3bfbb57cf4,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000366,true,true
+f37e947677b68a9b741df6a39e55cef9bd4bd864a492081eb9572ad2cd1892e8,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000249,true,true
+bd60a59618ef935e2c1c890eb8ba3e467c2688f71a06d9174dcc19987bf04964,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000247,true,true
+dea5ca7cb198e3ab8bead77c5b48527ea4cd87d3499f5072fc0c5486e1eba403,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000206,true,true
+aaab3933cd2238e0b092e71bbd370f8e30e0eab35e40084aac0ea1298fea33e3,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,"Avenida Vitoria Regia, 3172 - Res. Monte Libano - Birigui-SP - 16202-065",-21.287614,-50.320024,rua,350650805000064,false,true
+a2ef218ff64c7034fffc6e4889cb59a4765c99806600c47f27aaef37e9f085b4,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000163,true,true
+8832c361e6576894405a03c79abffa410580d6dcd483d176b703d4cc54ccef8d,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000173,true,true
+06786884241de1e80aadbc68020f4025b428b8f9692b59c64bfc2e37cdfdd389,COOPERTRAB,3811400,outro,cnpj,"Avenida Antonio Da Silva Nunes, 2726 - Estiva/Recanto Verde - Birigui-SP - 16201-191",-21.268280,-50.332017,rua,350650805000208,false,true
+1d4a674ad1a857e1eece5013d7c7d0ae56bd1c4901cd368e09476498be97f2b0,FERRO VELHO OIS MENINO,4687703,sucata_reciclagem,cnpj,"Rua Nicolau Da Silva Nunes, 593 - Jardim Popi - Birigui-SP - 16201-038",-21.278170,-50.334143,rua,350650805000034,false,true
+0110942e9712b4c84e7505828f8a9e596fc8f30c188d569e12fdb1ba2945a691,Serviços de borracharia para veículos automotores,4520006,borracharia,cnpj,,,,rua,350650805000173,true,true
+b25b87c79a76e1dfc5f9f9f7551b71abd2369f5e931c04bf8a0a6e336f0d025c,PNEUS E CAMARAS BIRIGUI,4530705,pneus,cnpj,"Rua Jairo Ferreira De Camargo, 453 - Residencial Aero Park - Birigui-SP - 16202-466",-21.279924,-50.326980,rua,350650805000211,false,true
+9a95a346f9a721af59e2d3981d99d81d029651d547a4c97d8ab9183fa8ad10c8,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000205,true,true
+179d2713d4f9d91369ba83edf7006dbd8009fdff20e205f0d0bc24a5091d6609,Recuperação de materiais plásticos,3832700,sucata_reciclagem,cnpj,,,,rua,350650805000070,true,true
+25515f92ec80ca6e5ffcc3fe8c9d36e8ee7d0742b684e051e1d85a8e82f11d1a,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000093,true,true
+90c78e57162d06097746a344fe6057be09215da7ecd357b2bc1bd3496bdd36a6,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000163,true,true
+ee35ec7a782444a3dc7171ceaa28c88a3f095f71bb5bb918af7e96958a1ef5a1,"Serviços de lavagem, lubrificação e polimento de veículos automotores",4520005,lava_rapido,cnpj,,,,rua,350650805000145,true,true
+6e57b9d97f84620312d67509d344b9cca96b2b46e2ad8c7cb4150f2037f5b70d,GARAGE BRAVURA,4520005,lava_rapido,cnpj,"Rua Doutor Arthur Cordeiro, 1141 - Patrimonio Silvares - Birigui-SP - 16201-003",-21.290029,-50.332904,rua,350650805000163,false,true
+dfee3fcaf52893ba4232f9ab5bdcce0cd3ac5f31a8eb709c4d4cb9e1021f253a,Coleta de resíduos não-perigosos,3811400,outro,cnpj,,,,rua,350650805000172,true,true
+7ce730fb094e5fa3b21b2df3d968f157b637df5fb3e7c45cd4c856d524675cdf,Comércio a varejo de peças e acessórios usados para veículos automotores,4530704,desmanche,cnpj,,,,rua,350650805000245,true,true
+4b099532c72c705bb2ed2a60828be75cefdae4684e7180d576e5a19266360f0a,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000266,true,true
+b56da8222a86ecc444bbfb10bc7aaf25ed551acf2ca46b84d39057a39cab7372,OLIVEIRA RODAS E ACESSORIOS AUTOMOTIVOS,4520005,lava_rapido,cnpj,"Rua Sao Pedro, 556 - Vila Bandeirantes - Birigui-SP - 16203-088",-21.297618,-50.326817,rua,350650805000191,false,true
+f4c9ea96d462797f46c3f1b3cc41456e16e54ea1a3303e4895b61dc038f5d938,Comércio a varejo de pneumáticos e câmaras-de-ar,4530705,pneus,cnpj,,,,rua,350650805000321,true,true
+9efd7956cd551a910463071c27568943f14b02a3e726af8045127cb0dbb3da25,Cemitério da Saudade,9603301,cemiterio,manual,"Rua Saudades - Centro, Birigui-SP",-21.295574,-50.341893,manual,350650805000167,false,true
+77444b03f885b94195997d65a2fd14e248b29c2d29c6d28233a986bc854b160a,Cemitério da Consolação,9603301,cemiterio,manual,Birigui-SP,-21.301874,-50.325357,manual,350650805000120,false,true

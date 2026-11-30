@@ -19,18 +19,19 @@ CREATE INDEX setores_geom_idx ON setores USING GIST (geom);
 
 CREATE TABLE pontos_estrategicos (
     id            BIGSERIAL PRIMARY KEY,
-    cnpj          CHAR(14),
+    id_externo    CHAR(64) NOT NULL,
     nome          TEXT NOT NULL,
     cnae          CHAR(7),
     categoria     TEXT NOT NULL CHECK (categoria IN ('borracharia','lava_rapido','pneus','desmanche','sucata_reciclagem','cemiterio','outro')),
     origem        TEXT NOT NULL CHECK (origem IN ('cnpj','manual','osm')),
     endereco      TEXT,
-    geom          geometry(Point, 4326) NOT NULL,
+    geom          geometry(Point, 4326),
     precisao_geo  TEXT NOT NULL CHECK (precisao_geo IN ('endereco','rua','cep','manual')),
     cd_setor      VARCHAR(16) REFERENCES setores(cd_setor),
     ativo         BOOLEAN NOT NULL DEFAULT true,
+    mei           BOOLEAN NOT NULL DEFAULT false,
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
-    UNIQUE (cnpj)
+    UNIQUE (id_externo)
 );
 
 CREATE INDEX pontos_estrategicos_geom_idx ON pontos_estrategicos USING GIST (geom);
