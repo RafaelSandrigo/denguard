@@ -13,6 +13,11 @@ exatamente como estão.
 | `0000_00_00_000000_create_postgis_extension` | `CREATE EXTENSION` de `01_schema.sql` |
 | `2026_11_30_000001` a `000007` | Uma por tabela de `01_schema.sql`, na ordem das foreign keys: `setores`, `pontos_estrategicos`, `alertas_cidade`, `clima_previsao`, `visitas`, `focos`, `denuncias` |
 | `2026_11_30_000008_create_prioridade_setor_view` | `02_view_prioridade_setor.sql` |
+| `2026_11_30_000009_create_alerta_atual_view` | `04_view_alerta_atual.sql` |
+
+O Laravel roda as migrations em ordem alfabética do nome. As de cima usam o prefixo `2026_11_30_`, posterior à
+data em que o `make:migration` gera os nomes hoje; uma migration nova que dependa delas precisa de um prefixo
+que venha depois (por isso a `alerta_atual` é `000009`), senão roda antes das tabelas num banco vazio.
 
 ### Regras ao mudar o schema
 
@@ -22,8 +27,18 @@ exatamente como estão.
   O PostgreSQL bloqueia `ALTER`/`DROP` de colunas usadas por ela. Uma migration que altere essas tabelas
   precisa, no `up`, dar `DROP VIEW prioridade_setor`, alterar a tabela e recriar a view com o SQL atual de
   `02_view_prioridade_setor.sql`; no `down`, o inverso.
-- **Mudou a lógica da view?** Atualize `02_view_prioridade_setor.sql` e crie uma migration nova com
+- **A view `alerta_atual` depende de `alertas_cidade`.** A mesma regra vale: alterar colunas dessa tabela
+  exige `DROP VIEW alerta_atual` e recriar a view com o SQL de `04_view_alerta_atual.sql`.
+- **Mudou a lógica de uma view?** Atualize o SQL em `docs/db/` e crie uma migration nova com
   `CREATE OR REPLACE VIEW` (ou `DROP` + `CREATE`, se colunas mudarem de nome, tipo ou ordem).
+
+### View `alerta_atual`
+
+Uma linha por município: a semana epidemiológica mais recente de `alertas_cidade`, com a `tendencia` do
+contrato (`GET /alerta`): `subindo` se `rt > 1` nas 2 últimas semanas, `caindo` se `rt < 1` nas 2 últimas,
+senão `estavel`. A semana mais recente sempre tem `nivel` (a coluna é `NOT NULL` e o ETL da F3 descarta semanas
+sem nível). Se faltar o `rt` de uma das 2 semanas (semana única ou `rt` nulo), a tendência é `estavel`. A API só
+faz `SELECT * FROM alerta_atual WHERE geocode = ?`. Testes em `tests/Feature/AlertaAtualViewTest.php`.
 
 ### Extensão PostGIS
 
