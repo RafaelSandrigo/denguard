@@ -60,6 +60,8 @@ class PrioridadeSetor extends Model
             'ponto_cego' => 'boolean',
             'ranking' => 'integer',
             'motivos_json' => 'array',
+            'ponto_lon' => 'float',
+            'ponto_lat' => 'float',
         ];
     }
 
@@ -85,6 +87,20 @@ class PrioridadeSetor extends Model
     {
         $query->join('setores', 'setores.cd_setor', '=', 'prioridade_setor.cd_setor')
             ->selectRaw('ST_AsGeoJSON(setores.geom, 6) AS geometry_geojson');
+    }
+
+    /**
+     * Inclui um ponto dentro do setor (ST_PointOnSurface, que nunca cai fora do polígono, ao contrário do
+     * centróide) nos atributos ponto_lon e ponto_lat.
+     *
+     * Exemplo: PrioridadeSetor::query()->withRepresentativePoint()->first()->ponto_lon // -50.345
+     */
+    #[Scope]
+    protected function withRepresentativePoint(Builder $query): void
+    {
+        $query->join('setores AS setor_ponto', 'setor_ponto.cd_setor', '=', 'prioridade_setor.cd_setor')
+            ->selectRaw('ST_X(ST_PointOnSurface(setor_ponto.geom)) AS ponto_lon')
+            ->selectRaw('ST_Y(ST_PointOnSurface(setor_ponto.geom)) AS ponto_lat');
     }
 
     /**

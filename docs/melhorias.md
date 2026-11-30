@@ -36,6 +36,9 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M21 | As fotos dos focos ficam no disco `public` (`storage/app/public/focos`), mas nada as serve: o nginx manda `/storage` para a SPA e não há `storage:link`. | Quando o painel for exibir fotos, servir `/storage` no nginx (local e produção) a partir do volume `storage`, ou criar um endpoint. | `docker/web/`, `config/filesystems.php` |
 | M22 | Requisição acima de 20 MB (nginx e `post_max_size`) volta `413` fora do formato de erro do contrato (HTML do nginx ou `PostTooLargeException`). | Renderizar `PostTooLargeException` como `{erro, mensagem}` e, no nginx, uma página de erro JSON para `/api`. | `bootstrap/app.php`, `docker/web/` |
 | M23 | O `make prod-release` não roda a carga do ETL: se o commit muda `etl/*/saida`, os dados novos só entram quando alguém lembra do `make prod-dados-carregar`. | Rodar a carga no `prod-release` quando `git diff` entre o commit anterior e o novo tocar `etl/*/saida` ou `etl/*/carregar.py`. | `Makefile` |
+| M24 | No `/plano-semana`, a última equipe recebe os setores que sobraram depois das outras e pode ficar com setores espalhados pela cidade. | Depois do guloso, trocar setores entre equipes enquanto a soma das distâncias à semente diminuir, ou usar a M26. | `app/Services/SetorProximityGrouper.php` |
+| M25 | O `/plano-semana` dá o mesmo número de setores a cada equipe, mas a carga é desigual: setores diferem em domicílios e em pontos estratégicos. | Dividir pela soma de `domicilios` (e pontos estratégicos) em vez da contagem de setores. | `app/Actions/BuildPlanoSemana.php` |
+| M26 | A divisão por proximidade é gulosa, não um agrupamento de verdade. | Avaliar `ST_ClusterKMeans` sobre os setores escolhidos, com o número de equipes como `k`, comparando com o guloso nos dados de Birigui. | `app/Services/SetorProximityGrouper.php` |
 
 ## Concluídas
 

@@ -85,6 +85,18 @@ class PontoEstrategico extends Model
         $query->whereRaw($condition, [self::sqlTimestamp($dataReferencia)]);
     }
 
+    /**
+     * Ordena do mais atrasado ao menos atrasado: nunca visitados primeiro, depois dias_sem_vistoria desc; empate
+     * por id. Exige withVistoria, que calcula dias_sem_vistoria.
+     *
+     * Exemplo: PontoEstrategico::query()->withVistoria($dataReferencia)->mostOverdueFirst()->get()
+     */
+    #[Scope]
+    protected function mostOverdueFirst(Builder $query): void
+    {
+        $query->orderByRaw('dias_sem_vistoria DESC NULLS FIRST')->orderBy('pontos_estrategicos.id');
+    }
+
     private static function ultimaVisitaQuery(QueryBuilder $visitas): QueryBuilder
     {
         return $visitas->from('visitas')

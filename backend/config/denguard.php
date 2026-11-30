@@ -7,6 +7,15 @@ return [
         'timezone' => env('DENGUARD_TIMEZONE', 'America/Sao_Paulo'),
     ],
 
+    // Padrões do GET /plano-semana: as equipes e os setores por equipe podem vir na query string (1 a 10 cada).
+    'plano_semana' => [
+        'equipes' => 4,
+        'setores_por_equipe' => 4,
+        'agentes_por_equipe' => 5,
+        'max_equipes' => 10,
+        'max_setores_por_equipe' => 10,
+    ],
+
     'visitas' => [
         'limite_por_minuto' => 30,
         'max_focos' => 3,

@@ -9,10 +9,20 @@ trait InsertsDomainRows
 {
     protected function insertSetor(string $cdSetor, string $rotulo, float $westLon, int $domicilios, string $risco): void
     {
+        $this->insertSetorAt($cdSetor, $rotulo, $westLon, -21.3000, $domicilios, $risco);
+    }
+
+    /**
+     * Setor quadrado de 0,01 grau com o canto sudoeste em (westLon, southLat).
+     */
+    protected function insertSetorAt(string $cdSetor, string $rotulo, float $westLon, float $southLat, int $domicilios, string $risco): void
+    {
+        $envelope = sprintf('ST_Multi(ST_MakeEnvelope(%F, %F, %F, %F, 4326))', $westLon, $southLat, $westLon + 0.01, $southLat + 0.01);
+
         DB::table('setores')->insert([
             'cd_setor' => $cdSetor,
             'rotulo' => $rotulo,
-            'geom' => DB::raw(sprintf('ST_Multi(ST_MakeEnvelope(%F, -21.3000, %F, -21.2900, 4326))', $westLon, $westLon + 0.01)),
+            'geom' => DB::raw($envelope),
             'domicilios' => $domicilios,
             'area_km2' => '1.1500',
             'pct_agua_inadequada' => '0.1000',

@@ -204,13 +204,15 @@ Resposta `201`:
 
 `multipart/form-data`: `lat`, `lon`, `descricao` (até 500 caracteres), `foto` (opcional, mesmas regras). Limite: 5 por minuto por IP. Resposta `201` com `id` e `cd_setor`.
 
-## GET /plano-semana?equipes=4&setores_por_equipe=3
+## GET /plano-semana?equipes=4&setores_por_equipe=4
 
 Gerado por template a partir da view. Sem IA.
 
 ```json
 {
   "data_referencia": "2026-11-29T18:00:00Z",
+  "semana": 202647,
+  "agentes_por_equipe": 5,
   "alerta": { "nivel": 3, "tendencia": "subindo" },
   "urgencia": "alta",
   "equipes": [{
@@ -227,8 +229,33 @@ Gerado por template a partir da view. Sem IA.
 }
 ```
 
-`urgencia`: nível 1 `baixa`, 2 `moderada`, 3 `alta`, 4 `critica`. Distribuição: setores em ordem de `ranking`, round-robin entre equipes. `motivos`: a coluna `motivos` da view `prioridade_setor`, como em `GET /setores`. O `/plano-semana` não recalcula os
-motivos.
+- Parâmetros: `equipes` e `setores_por_equipe`, inteiros de 1 a 10 cada. Sem eles, valem os padrões de
+  `config/denguard.php` (4 equipes, 4 setores por equipe). Se `equipes × setores_por_equipe` passar do número de
+  setores carregados, `422` com a mesma mensagem em `equipes` e em `setores_por_equipe`:
+  `"inválido: equipes 3 × setores_por_equipe 2 = 6; esperado no máximo 5 (setores carregados)"`.
+- `agentes_por_equipe`: fixo em `config/denguard.php` (5), só para exibição.
+- `semana`: a SE do alerta atual do município (a mesma `se` de `GET /alerta`). O plano não recebe semana: é sempre
+  calculado sobre a `data_referencia` da view.
+- `alerta` (`nivel`, `tendencia`, como em `GET /alerta`) e `urgencia`: nível 1 `baixa`, 2 `moderada`, 3 `alta`,
+  4 `critica`. Sem alerta carregado, `semana`, `alerta` e `urgencia` vêm `null` e o plano sai assim mesmo (nada de `404`).
+- **Seleção, depois divisão.** Primeiro entram na semana os `equipes × setores_por_equipe` primeiros da view
+  `prioridade_setor` (ordem de `ranking`, empate por `cd_setor`). Depois eles são divididos entre as equipes por
+  proximidade, para cada equipe ficar com setores vizinhos e não espalhados pela cidade (agrupamento guloso por
+  semente):
+  1. cada setor é reduzido a um ponto dentro dele (`ST_PointOnSurface`);
+  2. o setor de melhor ranking ainda sem equipe é a semente da próxima equipe, que recebe os
+     `setores_por_equipe − 1` setores livres mais próximos dela (distância equirretangular; empate de distância
+     pelo ranking);
+  3. repete até todos os setores escolhidos terem equipe.
+
+  A equipe 1 fica sempre com o setor mais urgente. Dentro de cada equipe, os setores saem em ordem de `ranking`.
+  Todas as equipes recebem o mesmo número de setores; a última fica com o que sobrou e pode sair mais espalhada.
+- `motivos`: a coluna `motivos` da view `prioridade_setor`, como em `GET /setores`. O `/plano-semana` não recalcula
+  os motivos.
+- `pontos_estrategicos_vencidos`: só os pontos dos setores escolhidos na semana, ativos e sem MEI, vencidos pela
+  mesma regra de `GET /pontos-estrategicos`. Do mais atrasado ao menos atrasado: nunca visitados primeiro
+  (`dias_sem_vistoria: null`), depois `dias_sem_vistoria` decrescente, empate por `id`.
+- `denuncias_pendentes`: total de denúncias `pendente` dos setores escolhidos na semana.
 
 ## Erros
 
