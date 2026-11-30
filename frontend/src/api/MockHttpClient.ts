@@ -8,8 +8,11 @@ import type { Alerta, PontosEstrategicosCollection, SetoresCollection } from './
 // Os setores têm a geometria real da F1 (IBGE) e valores de visita inventados.
 // O alerta é o real da F3 (InfoDengue e Open-Meteo), montado a partir dos CSVs de etl/f3-infodengue-clima/saida/.
 // Os pontos estratégicos são fictícios (nomes "exemplo N"), sem nenhuma empresa real.
+// As denúncias também: textos genéricos em pontos sorteados nos setores com pendência.
 // Cada JSON é carregado sob demanda (import dinâmico): em produção, com a API real, eles nem são baixados.
 const CARREGAR: Record<string, () => Promise<unknown>> = {
+  '/api/v1/denuncias?status=pendente': () =>
+    import('../mocks/denuncias.json').then((m) => m.default),
   '/api/v1/setores': () => import('../mocks/setores.json').then((m) => m.default),
   '/api/v1/alerta': () => import('../mocks/alerta.json').then((m) => m.default),
   '/api/v1/ranking?limite=10': () => import('../mocks/ranking.json').then((m) => m.default),

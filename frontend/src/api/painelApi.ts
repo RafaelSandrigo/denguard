@@ -1,12 +1,22 @@
 import type { HttpClient } from './httpClient'
 import type {
   Alerta,
+  DenunciasCollection,
   ListaSetores,
   PlanoSemana,
   PontosEstrategicosCollection,
   SetoresCollection,
   SetorProps,
 } from './types'
+
+/**
+ * Denúncias de moradores ainda não vistoriadas, em GeoJSON, para a camada do mapa.
+ *
+ * Exemplo: `const denuncias = await fetchDenunciasPendentes(new FetchHttpClient())`
+ */
+export function fetchDenunciasPendentes(http: HttpClient): Promise<DenunciasCollection> {
+  return http.getJson<DenunciasCollection>('/api/v1/denuncias?status=pendente')
+}
 
 /**
  * Plano da semana gerado pela API a partir da view: setores por equipe, com os motivos.

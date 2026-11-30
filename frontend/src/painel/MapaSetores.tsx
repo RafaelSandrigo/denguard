@@ -1,11 +1,16 @@
 import 'leaflet/dist/leaflet.css'
 import { useMemo, useState } from 'react'
 import { LayersControl, MapContainer, TileLayer, useMapEvents } from 'react-leaflet'
-import type { PontosEstrategicosCollection, SetoresCollection } from '../api/types'
+import type {
+  DenunciasCollection,
+  PontosEstrategicosCollection,
+  SetoresCollection,
+} from '../api/types'
+import { CamadaDenuncias } from './CamadaDenuncias'
 import { CamadaPontos } from './CamadaPontos'
 import { CamadaSetores } from './CamadaSetores'
-import { calcularFaixas, type FaixaPrioridade } from './cores'
-import { CATEGORIAS, categoriasPresentes } from './pontos'
+import { calcularFaixas } from './cores'
+import { LegendaDenuncias, LegendaPontos, LegendaPrioridade } from './LegendaMapa'
 
 // Tiles padrão do OSM: não exigem chave (a Carto passou a exigir) e a política de uso aceita
 // tráfego leve como o da demo, desde que a atribuição apareça no mapa.
@@ -17,23 +22,27 @@ const TILES_ATRIBUICAO =
 // ficaria pequena no vídeo. Eles continuam no mapa, é só arrastar.
 const CENTRO_URBANO: [number, number] = [-21.288, -50.335]
 const ZOOM_INICIAL = 14
-const NOME_CAMADA_PONTOS = 'Pontos estratégicos'
+const CAMADA_PONTOS = 'Pontos estratégicos'
+const CAMADA_DENUNCIAS = 'Denúncias pendentes'
 
 type MapaSetoresProps = {
   setores: SetoresCollection
   pontos: PontosEstrategicosCollection | null
+  denuncias: DenunciasCollection | null
   selecionado: string | null
   aoSelecionar: (cdSetor: string) => void
 }
 
 /**
- * Mapa de Birigui com os setores censitários coloridos pela prioridade e, numa camada que liga
- * e desliga, os pontos estratégicos.
+ * Mapa de Birigui com os setores censitários coloridos pela prioridade e, em camadas que ligam
+ * e desligam, os pontos estratégicos e as denúncias pendentes.
  *
- * Exemplo: `<MapaSetores setores={setores} pontos={pontos} selecionado={cd} aoSelecionar={setCd} />`
+ * Exemplo: `<MapaSetores setores={s} pontos={p} denuncias={d} selecionado={cd} aoSelecionar={setCd} />`
  */
-export function MapaSetores({ setores, pontos, selecionado, aoSelecionar }: MapaSetoresProps) {
-  const [pontosVisiveis, setPontosVisiveis] = useState(true)
+export function MapaSetores(props: MapaSetoresProps) {
+  const { setores, pontos, denuncias, selecionado, aoSelecionar } = props
+  const [visiveis, setVisiveis] = useState<Record<string, boolean>>({})
+  const visivel = (camada: string) => visiveis[camada] ?? true
   const faixas = useMemo(
     () => calcularFaixas(setores.features.map(({ properties }) => properties.prioridade)),
     [setores],
@@ -54,75 +63,48 @@ export function MapaSetores({ setores, pontos, selecionado, aoSelecionar }: Mapa
           selecionado={selecionado}
           aoSelecionar={aoSelecionar}
         />
-        {pontos && (
-          <LayersControl position="topright" collapsed={false}>
-            <LayersControl.Overlay checked name={NOME_CAMADA_PONTOS}>
-              <CamadaPontos pontos={pontos} />
-            </LayersControl.Overlay>
-          </LayersControl>
-        )}
-        <SeguirCamada nome={NOME_CAMADA_PONTOS} aoMudar={setPontosVisiveis} />
+        <CamadasOpcionais pontos={pontos} denuncias={denuncias} />
+        <SeguirCamadas
+          aoMudar={(camada, ligada) => setVisiveis((v) => ({ ...v, [camada]: ligada }))}
+        />
       </MapContainer>
       <div className="mapa__legenda">
         <LegendaPrioridade faixas={faixas} />
-        {pontos && pontosVisiveis && <LegendaPontos pontos={pontos} />}
+        {pontos && visivel(CAMADA_PONTOS) && <LegendaPontos pontos={pontos} />}
+        {denuncias && visivel(CAMADA_DENUNCIAS) && (
+          <LegendaDenuncias total={denuncias.features.length} />
+        )}
       </div>
     </div>
   )
 }
 
-// A legenda dos pontos some junto com a camada, para não explicar o que não está no mapa.
-function SeguirCamada({ nome, aoMudar }: { nome: string; aoMudar: (visivel: boolean) => void }) {
+type CamadasOpcionaisProps = Pick<MapaSetoresProps, 'pontos' | 'denuncias'>
+
+// Cada camada entra no controle quando os dados chegam; o mapa não espera por elas.
+function CamadasOpcionais({ pontos, denuncias }: CamadasOpcionaisProps) {
+  if (!pontos && !denuncias) return null
+  return (
+    <LayersControl position="topright" collapsed={false}>
+      {pontos && (
+        <LayersControl.Overlay checked name={CAMADA_PONTOS}>
+          <CamadaPontos pontos={pontos} />
+        </LayersControl.Overlay>
+      )}
+      {denuncias && (
+        <LayersControl.Overlay checked name={CAMADA_DENUNCIAS}>
+          <CamadaDenuncias denuncias={denuncias} />
+        </LayersControl.Overlay>
+      )}
+    </LayersControl>
+  )
+}
+
+// A legenda de cada camada some junto com ela, para não explicar o que não está no mapa.
+function SeguirCamadas({ aoMudar }: { aoMudar: (camada: string, ligada: boolean) => void }) {
   useMapEvents({
-    overlayadd: (evento) => {
-      if (evento.name === nome) aoMudar(true)
-    },
-    overlayremove: (evento) => {
-      if (evento.name === nome) aoMudar(false)
-    },
+    overlayadd: (evento) => aoMudar(evento.name, true),
+    overlayremove: (evento) => aoMudar(evento.name, false),
   })
   return null
-}
-
-function LegendaPrioridade({ faixas }: { faixas: FaixaPrioridade[] }) {
-  return (
-    <>
-      <strong>Prioridade</strong>
-      {[...faixas].reverse().map(({ cor, rotulo }) => (
-        <span key={cor}>
-          <i style={{ background: cor }} /> {rotulo}
-        </span>
-      ))}
-      <span>
-        <i className="mapa__legenda-ponto-cego" /> ponto cego
-      </span>
-    </>
-  )
-}
-
-function LegendaPontos({ pontos }: { pontos: PontosEstrategicosCollection }) {
-  const categorias = categoriasPresentes(pontos.features.map(({ properties }) => properties))
-  return (
-    <>
-      <strong className="mapa__legenda-titulo">Pontos estratégicos</strong>
-      <span className="mapa__legenda-situacoes">
-        <span>
-          <b className="pe pe--em-dia" /> em dia
-        </span>
-        <span>
-          <b className="pe pe--vencido" /> vencido
-        </span>
-        <span>
-          <b className="pe pe--em-dia pe--aproximado" /> local aproximado
-        </span>
-      </span>
-      <span className="mapa__legenda-categorias">
-        {categorias.map((categoria) => (
-          <span key={categoria}>
-            <b>{CATEGORIAS[categoria].letra}</b> {CATEGORIAS[categoria].nome}
-          </span>
-        ))}
-      </span>
-    </>
-  )
 }

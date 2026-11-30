@@ -181,6 +181,35 @@
   vertical-align: -2px;
 }
 
+/* Denúncia de morador: quadrado azul com "!", forma e cor que nenhuma outra camada usa. */
+.denuncia {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font:
+    800 11px/1 system-ui,
+    sans-serif;
+  color: #fff;
+  background: #0b57d0;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+  box-sizing: border-box;
+}
+
+.mapa__legenda .denuncia {
+  vertical-align: -3px;
+}
+
+/* A dica do Leaflet não quebra linha; o texto do morador pode ser longo, então quebra em 260 px. */
+.dica-denuncia {
+  display: block;
+  width: max-content;
+  max-width: 260px;
+  white-space: normal;
+}
+
 .painel__corpo {
   display: grid;
   grid-template-columns: 1fr 480px;

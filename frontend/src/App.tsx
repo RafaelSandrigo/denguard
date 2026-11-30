@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import type { HttpClient } from './api/httpClient'
-import { fetchAlerta, fetchPontosEstrategicos, fetchSetores } from './api/painelApi'
+import {
+  fetchAlerta,
+  fetchDenunciasPendentes,
+  fetchPontosEstrategicos,
+  fetchSetores,
+} from './api/painelApi'
 import type { SetoresCollection, SetorProps } from './api/types'
 import { Carregando } from './painel/Carregando'
 import { FaixaAlerta } from './painel/FaixaAlerta'
@@ -16,8 +21,9 @@ type AppProps = { http: HttpClient }
 function App({ http }: AppProps) {
   const alerta = useRecurso(fetchAlerta, http)
   const setores = useRecurso(fetchSetores, http)
-  // Sem Carregando: o mapa abre com os setores e os pontos entram quando chegarem.
+  // Sem Carregando: o mapa abre com os setores e as camadas entram quando chegarem.
   const pontos = useRecurso(fetchPontosEstrategicos, http)
+  const denuncias = useRecurso(fetchDenunciasPendentes, http)
   const [selecionado, setSelecionado] = useState<string | null>(null)
 
   return (
@@ -35,6 +41,7 @@ function App({ http }: AppProps) {
             <MapaSetores
               setores={dados}
               pontos={pontos.dados}
+              denuncias={denuncias.dados}
               selecionado={selecionado}
               aoSelecionar={setSelecionado}
             />

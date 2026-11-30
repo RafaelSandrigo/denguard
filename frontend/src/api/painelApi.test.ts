@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   fetchAlerta,
+  fetchDenunciasPendentes,
   fetchPlanoSemana,
   fetchPontosCegos,
   fetchPontosEstrategicos,
@@ -105,6 +106,16 @@ describe('fetchPlanoSemana', () => {
 
     await expect(fetchPlanoSemana(http, 4, 3)).resolves.toEqual({ equipes: [] })
     expect(http.requestedPaths).toEqual([path])
+  })
+})
+
+describe('fetchDenunciasPendentes', () => {
+  it('pede só as denúncias pendentes', async () => {
+    const vazio = { type: 'FeatureCollection', features: [] }
+    const http = new FakeHttpClient({ '/api/v1/denuncias?status=pendente': vazio })
+
+    await expect(fetchDenunciasPendentes(http)).resolves.toEqual(vazio)
+    expect(http.requestedPaths).toEqual(['/api/v1/denuncias?status=pendente'])
   })
 })
 

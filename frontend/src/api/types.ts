@@ -86,6 +86,20 @@ export type PontoEstrategicoProps = {
 
 export type PontosEstrategicosCollection = FeatureCollection<Point, PontoEstrategicoProps>
 
+export type StatusDenuncia = 'pendente' | 'vistoriada'
+
+// A foto não sai (só tem_foto) e a descrição já vem com telefone e e-mail mascarados pela API.
+export type DenunciaProps = {
+  id: number
+  cd_setor: string | null
+  descricao: string
+  status: StatusDenuncia
+  criado_em: string
+  tem_foto: boolean
+}
+
+export type DenunciasCollection = FeatureCollection<Point, DenunciaProps>
+
 export type Urgencia = 'baixa' | 'moderada' | 'alta' | 'critica'
 
 export type SetorDoPlano = {
