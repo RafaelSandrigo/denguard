@@ -27,7 +27,7 @@ class DatabaseSchemaTest extends TestCase
     {
         $queries = $this->verificationQueries();
 
-        $this->assertCount(10, $queries);
+        $this->assertCount(11, $queries);
         foreach ($queries as $query) {
             $this->assertSame([], DB::select($query), "Verificação falhou: {$query}");
         }

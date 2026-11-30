@@ -41,6 +41,10 @@ SELECT 'setor sem visita deveria usar risco estrutural como foco estimado' AS fa
 FROM prioridade_setor
 WHERE foco_estimado AND c_foco <> c_risco;
 
+SELECT 'motivo de foco em setor com foco estimado' AS falha, cd_setor
+FROM prioridade_setor
+WHERE foco_estimado AND EXISTS (SELECT 1 FROM unnest(motivos) AS motivo WHERE motivo LIKE '%foco%');
+
 SELECT cd_setor, rotulo, ranking, prioridade, c_risco, c_sem_cobertura, c_foco, c_pe, ponto_cego
 FROM prioridade_setor
 ORDER BY ranking
