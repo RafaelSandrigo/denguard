@@ -35,6 +35,7 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M20 | `.env.example` e `.env.local.example` definem `APP_TIMEZONE=America/Sao_Paulo`, mas `config/app.php` fixa `UTC`; a variável não tem efeito e confunde. | Remover `APP_TIMEZONE` dos exemplos (a API trabalha em UTC; o fuso do município fica em `DENGUARD_TIMEZONE`). | `config/app.php` |
 | M21 | As fotos dos focos ficam no disco `public` (`storage/app/public/focos`), mas nada as serve: o nginx manda `/storage` para a SPA e não há `storage:link`. | Quando o painel for exibir fotos, servir `/storage` no nginx (local e produção) a partir do volume `storage`, ou criar um endpoint. | `docker/web/`, `config/filesystems.php` |
 | M22 | Requisição acima de 20 MB (nginx e `post_max_size`) volta `413` fora do formato de erro do contrato (HTML do nginx ou `PostTooLargeException`). | Renderizar `PostTooLargeException` como `{erro, mensagem}` e, no nginx, uma página de erro JSON para `/api`. | `bootstrap/app.php`, `docker/web/` |
+| M23 | O `make prod-release` não roda a carga do ETL: se o commit muda `etl/*/saida`, os dados novos só entram quando alguém lembra do `make prod-dados-carregar`. | Rodar a carga no `prod-release` quando `git diff` entre o commit anterior e o novo tocar `etl/*/saida` ou `etl/*/carregar.py`. | `Makefile` |
 
 ## Concluídas
 

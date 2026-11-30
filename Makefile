@@ -22,9 +22,9 @@ REF     ?= HEAD
 
 .DEFAULT_GOAL := help
 .PHONY: help setup up down restart ps logs build sh artisan composer npm migrate fresh seed \
-        test test-back test-front lint format check psql db-init \
+        test test-back test-front lint format check psql db-init dados-carregar \
         prod-env prod-release prod-up prod-down prod-restart prod-ps prod-logs prod-sh prod-artisan \
-        prod-migrate prod-psql prod-db-init
+        prod-migrate prod-psql prod-db-init prod-dados-carregar
 
 help: ## Lista os comandos
 	@echo "Local:"
@@ -115,6 +115,9 @@ psql: ## psql no banco local
 db-init: ## Reaplica papel, bancos e PostGIS no banco local (idempotente)
 	$(LOCAL) exec -T postgres sh /docker-entrypoint-initdb.d/20-denguard.sh
 
+dados-carregar: .env.local ## Carrega no banco local os dados do ETL, F1 -> F4 (idempotente; migrate antes)
+	$(LOCAL) run --rm --build -T etl
+
 # ==============================================================================
 # Produção (atrás de Traefik; https://denguard.sandrigo.com.br)
 # ==============================================================================
@@ -171,3 +174,8 @@ prod-psql: ## psql no banco de produção (superusuário, pelo socket do contain
 
 prod-db-init: ## Reaplica papel, bancos e PostGIS em produção (idempotente)
 	$(PROD) exec -T postgres sh /docker-entrypoint-initdb.d/20-denguard.sh
+
+prod-dados-carregar: ## Carrega em produção os dados do ETL do último release, F1 -> F4 (idempotente)
+	@test -d .release || { echo "prod-dados-carregar: rode make prod-release antes"; exit 1; }
+	$(PROD) build etl
+	$(PROD) run --rm -T etl

@@ -4,8 +4,9 @@ Gera visitas, focos e denúncias **simulados** para os setores de Birigui, para 
 cobertura, índice de foco, PE vencidos e pontos cegos antes de existirem dados reais de campo. Tudo sai com
 `origem = 'simulado'` e pode ser apagado sem tocar nos dados reais.
 
-> Só para o Postgres do Compose **local**. O `carregar.py` recusa qualquer host fora de `localhost`, `127.0.0.1`,
-> `::1` e `postgres` (nome do serviço no Compose local).
+> Só para o Postgres do Compose, local ou de produção. O `carregar.py` recusa qualquer host fora de `localhost`,
+> `127.0.0.1`, `::1` e `postgres` (nome do serviço nos dois Composes). Em produção os dados simulados entram pelo
+> `make prod-dados-carregar` e saem com `DELETE ... WHERE origem = 'simulado'`.
 
 ## Como rodar
 
@@ -50,7 +51,8 @@ As tabelas não têm coluna para as chaves da simulação, então elas existem s
 - `visitas.id_externo` (`sim-v-000001`...) liga cada linha de `focos.csv` à sua visita (`visita_id_externo`).
 - `visitas.pe_id_externo` é o `id_externo` do ponto estratégico da F2; o `carregar.py` troca pelo `ponto_estrategico_id`.
 
-Não existe `php artisan dados:carregar` no backend; quando existir, ele deve ler estes mesmos arquivos.
+O container `etl` (`make dados-carregar`, `make prod-dados-carregar`) carrega estes mesmos arquivos, depois das
+fases F1 a F3; veja [docs/arquitetura.md](../../docs/arquitetura.md#carga-de-dados-etl).
 
 ## Data de referência
 
@@ -148,5 +150,5 @@ Rodar a carga duas vezes deixa o banco com as mesmas contagens.
 | `datas.py` | Âncora, último instante útil e sorteio de datas |
 | `geo.py` | Sorteio de pontos dentro do polígono |
 | `entrada.py` | Leitura dos setores da F1 e dos pontos da F2 |
-| `carregar.py` | Carga no Postgres local |
+| `carregar.py` | Carga no Postgres do Compose (local ou produção) |
 | `json_log.py` | Logs em JSON, com as mesmas chaves dos logs do Laravel |

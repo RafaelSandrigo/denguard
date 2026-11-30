@@ -21,6 +21,8 @@ O `gerar_saida.py` faz o seguinte:
 6. grava as contagens em `saida/metricas_etapa3.json`.
 
 O `carregar.py` faz `INSERT ... ON CONFLICT (cd_setor) DO UPDATE` numa única transação, sem TRUNCATE nem DELETE.
+Sem Python no host, `make dados-carregar` roda a carga num container, junto com as fases F2 a F4
+([docs/arquitetura.md](../../docs/arquitetura.md#carga-de-dados-etl)).
 A geometria entra como `ST_Multi(ST_SetSRID(ST_GeomFromGeoJSON(...), 4326))`.
 
 ## Arquivos

@@ -14,7 +14,7 @@ set DATABASE_URL=postgresql://denguard:denguard@127.0.0.1:5433/denguard
 python etl/f2-cnpj/carregar.py
 ```
 
-No Linux/Mac, troque `set` por `export`. Pode rodar quantas vezes quiser: o script atualiza os registros pelo `id_externo` e não duplica nada. Quando existir o `php artisan dados:carregar`, ele substitui este passo.
+No Linux/Mac, troque `set` por `export`. Pode rodar quantas vezes quiser: o script atualiza os registros pelo `id_externo` e não duplica nada. Sem Python no host, `make dados-carregar` faz este passo num container, junto com as outras fases (F1 → F4); em produção, `make prod-dados-carregar`. Detalhes em [docs/arquitetura.md](../../docs/arquitetura.md#carga-de-dados-etl).
 
 ## Quero refazer os dados do zero
 
