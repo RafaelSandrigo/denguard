@@ -1,59 +1,66 @@
-import csv, os, sys
+import csv
+import os
+import sys
 from pathlib import Path
+
 import psycopg
 
 ARQ = Path(__file__).resolve().parent / "saida" / "pontos_estrategicos.csv"
-URL = os.environ.get("DATABASE_URL")
-if not URL:
-    sys.exit("Defina a variavel DATABASE_URL")
 
-with open(ARQ, encoding="utf-8", newline="") as f:
-    linhas = [{**l, "cnpj": l["cnpj"] or None, "cnae": l["cnae"] or None, "endereco": l["endereco"] or None,
-               "ativo": l["ativo"] == "true"} for l in csv.DictReader(f)]
-com_cnpj = [l for l in linhas if l["cnpj"]]
-manuais = [l for l in linhas if not l["cnpj"]]
-
-INSERIR = """
-INSERT INTO pontos_estrategicos (cnpj, nome, cnae, categoria, origem, endereco, geom, precisao_geo, ativo)
-VALUES (%(cnpj)s, %(nome)s, %(cnae)s, %(categoria)s, %(origem)s, %(endereco)s,
-        ST_SetSRID(ST_MakePoint(%(lon)s::float8, %(lat)s::float8), 4326), %(precisao_geo)s, %(ativo)s)
-ON CONFLICT (cnpj) DO UPDATE SET
+UPSERT = """
+INSERT INTO pontos_estrategicos
+    (id_externo, nome, cnae, categoria, origem, endereco, geom, precisao_geo, cd_setor, mei, ativo)
+VALUES (%(id_externo)s, %(nome)s, %(cnae)s, %(categoria)s, %(origem)s, %(endereco)s,
+        ST_SetSRID(ST_MakePoint(%(lon)s::float8, %(lat)s::float8), 4326),
+        %(precisao_geo)s, %(cd_setor)s, %(mei)s, %(ativo)s)
+ON CONFLICT (id_externo) DO UPDATE SET
     nome = EXCLUDED.nome, cnae = EXCLUDED.cnae, categoria = EXCLUDED.categoria, origem = EXCLUDED.origem,
     endereco = EXCLUDED.endereco, geom = EXCLUDED.geom, precisao_geo = EXCLUDED.precisao_geo,
-    ativo = EXCLUDED.ativo
+    cd_setor = EXCLUDED.cd_setor, mei = EXCLUDED.mei, ativo = EXCLUDED.ativo
 """
 
-ATUALIZAR_MANUAL = """
-UPDATE pontos_estrategicos SET
-    cnae = %(cnae)s, categoria = %(categoria)s, endereco = %(endereco)s,
-    geom = ST_SetSRID(ST_MakePoint(%(lon)s::float8, %(lat)s::float8), 4326),
-    precisao_geo = %(precisao_geo)s, ativo = %(ativo)s
-WHERE origem = 'manual' AND nome = %(nome)s
+RESUMO = """
+SELECT count(*), count(*) FILTER (WHERE ativo), count(*) FILTER (WHERE mei), count(geom), count(cd_setor)
+FROM pontos_estrategicos
 """
 
-with psycopg.connect(URL) as conn, conn.cursor() as cur:
-    cur.executemany(INSERIR, com_cnpj)
-    for m in manuais:
-        cur.execute(ATUALIZAR_MANUAL, m)
-        if cur.rowcount == 0:
-            cur.execute(INSERIR, m)
-    cur.execute("UPDATE pontos_estrategicos SET ativo = false WHERE origem = 'cnpj' AND NOT (cnpj = ANY(%s))",
-                ([l["cnpj"] for l in com_cnpj],))
 
-    cur.execute("SELECT count(*) FROM setores")
-    if cur.fetchone()[0]:
-        cur.execute("""
-            UPDATE pontos_estrategicos p
-            SET cd_setor = (SELECT s.cd_setor FROM setores s WHERE ST_Contains(s.geom, p.geom) LIMIT 1)
-        """)
-    else:
-        print("setores vazia: cd_setor fica nulo ate a F1 carregar os setores")
+def preparar(linha):
+    return {
+        **linha,
+        "cnae": linha["cnae"] or None,
+        "endereco": linha["endereco"] or None,
+        "lat": linha["lat"] or None,
+        "lon": linha["lon"] or None,
+        "cd_setor": linha["cd_setor"] or None,
+        "mei": linha["mei"] == "true",
+        "ativo": linha["ativo"] == "true",
+    }
 
-    cur.execute("SELECT count(*), count(*) FILTER (WHERE ativo), count(cd_setor) FROM pontos_estrategicos")
-    total, ativos, com_setor = cur.fetchone()
-    cur.execute("SELECT categoria, count(*) FROM pontos_estrategicos WHERE ativo GROUP BY 1 ORDER BY 2 DESC")
-    categorias = cur.fetchall()
 
-print(f"total: {total}  ativos: {ativos}  com setor: {com_setor}  sem setor: {total - com_setor}")
-for cat, n in categorias:
-    print(f"{n:4d}  {cat}")
+def ler_csv(caminho):
+    with open(caminho, encoding="utf-8", newline="") as f:
+        return [preparar(l) for l in csv.DictReader(f)]
+
+
+def carregar(conn, linhas):
+    with conn.cursor() as cur:
+        cur.executemany(UPSERT, linhas)
+        cur.execute("UPDATE pontos_estrategicos SET ativo = false WHERE NOT (id_externo = ANY(%s))",
+                    ([l["id_externo"] for l in linhas],))
+        cur.execute(RESUMO)
+        return cur.fetchone()
+
+
+def main():
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        sys.exit("Defina a variavel DATABASE_URL")
+    linhas = ler_csv(ARQ)
+    with psycopg.connect(url) as conn:
+        total, ativos, mei, com_ponto, com_setor = carregar(conn, linhas)
+    print(f"total: {total}  ativos: {ativos}  mei: {mei}  no mapa: {com_ponto}  com setor: {com_setor}")
+
+
+if __name__ == "__main__":
+    main()

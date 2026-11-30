@@ -96,6 +96,7 @@ class DatabaseSchemaTest extends TestCase
     private function insertPontoEstrategico(): void
     {
         DB::table('pontos_estrategicos')->insert([
+            'id_externo' => str_repeat('a', 64),
             'nome' => 'Borracharia Centro',
             'categoria' => 'borracharia',
             'origem' => 'manual',
