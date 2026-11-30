@@ -1,4 +1,4 @@
-import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson'
+import type { FeatureCollection, MultiPolygon, Point, Polygon } from 'geojson'
 
 // Formatos do docs/db/CONTRATO_API.md. Campos em pt-BR porque espelham o JSON da API.
 
@@ -47,4 +47,49 @@ export type Alerta = {
 
 export type SetoresCollection = FeatureCollection<Polygon | MultiPolygon, SetorProps> & {
   data_referencia: string
+}
+
+export type CategoriaPe =
+  | 'borracharia'
+  | 'lava_rapido'
+  | 'pneus'
+  | 'desmanche'
+  | 'sucata_reciclagem'
+  | 'cemiterio'
+  | 'outro'
+
+export type PrecisaoGeo = 'endereco' | 'rua' | 'cep' | 'manual'
+
+export type PontoEstrategicoProps = {
+  id: number
+  nome: string
+  categoria: CategoriaPe
+  cnae: string | null
+  endereco: string | null
+  precisao_geo: PrecisaoGeo
+  origem: string
+  cd_setor: string | null
+  ultima_visita: string | null
+  dias_sem_vistoria: number | null
+  vencido: boolean
+}
+
+export type PontosEstrategicosCollection = FeatureCollection<Point, PontoEstrategicoProps>
+
+export type Urgencia = 'baixa' | 'moderada' | 'alta' | 'critica'
+
+export type SetorDoPlano = {
+  cd_setor: string
+  rotulo: string
+  prioridade: number
+  motivos: string[]
+}
+
+export type PlanoSemana = {
+  data_referencia: string
+  alerta: { nivel: NivelAlerta; tendencia: Tendencia }
+  urgencia: Urgencia
+  equipes: { equipe: number; setores: SetorDoPlano[] }[]
+  pontos_estrategicos_vencidos: { id: number; nome: string; dias_sem_vistoria: number | null }[]
+  denuncias_pendentes: number
 }

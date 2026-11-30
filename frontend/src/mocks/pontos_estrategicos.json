@@ -1,0 +1,6101 @@
+{
+ "type": "FeatureCollection",
+ "data_referencia": "2026-11-29T18:00:00Z",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334316,
+     -21.295193
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "nome": "Loja de pneus (exemplo 1)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Vila Guanabara",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000006",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.33409,
+     -21.294159
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "nome": "Borracharia (exemplo 2)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Vila Guanabara",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000006",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334269,
+     -21.295167
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "nome": "Borracharia (exemplo 3)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Vila Guanabara",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000006",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333028,
+     -21.296366
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "nome": "Reciclagem (exemplo 4)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Noroeste",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000007",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333327,
+     -21.296039
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "nome": "Reciclagem (exemplo 5)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Noroeste",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000007",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.331453,
+     -21.287079
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "nome": "Borracharia (exemplo 6)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Braz Sanches Arriaga",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000015",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.331798,
+     -21.286754
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "nome": "Reciclagem (exemplo 7)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Braz Sanches Arriaga",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000015",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.328915,
+     -21.290288
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "nome": "Borracharia (exemplo 8)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Quinze de Novembro 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000016",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334384,
+     -21.300263
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "nome": "Reciclagem (exemplo 9)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Vila Pontes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000019",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334545,
+     -21.300603
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "nome": "Desmanche (exemplo 10)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Vila Pontes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000019",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 90,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334349,
+     -21.299851
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "nome": "Lava-rápido (exemplo 11)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Vila Pontes",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000019",
+    "ultima_visita": "2026-11-03T12:00:00Z",
+    "dias_sem_vistoria": 26,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34625,
+     -21.301903
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "nome": "Loja de pneus (exemplo 12)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Joao Cortelazzi",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000022",
+    "ultima_visita": "2026-11-19T12:00:00Z",
+    "dias_sem_vistoria": 10,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345667,
+     -21.29525
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "nome": "Lava-rápido (exemplo 13)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Jardim Morumbi",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000024",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.348145,
+     -21.287761
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "nome": "Borracharia (exemplo 14)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Vila Giampietro",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000028",
+    "ultima_visita": "2026-11-04T12:00:00Z",
+    "dias_sem_vistoria": 25,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.348006,
+     -21.287174
+    ]
+   },
+   "properties": {
+    "id": 15,
+    "nome": "Reciclagem (exemplo 15)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Vila Giampietro",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000028",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345384,
+     -21.283285
+    ]
+   },
+   "properties": {
+    "id": 16,
+    "nome": "Desmanche (exemplo 16)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua General Osorio",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000031",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345197,
+     -21.28324
+    ]
+   },
+   "properties": {
+    "id": 17,
+    "nome": "Desmanche (exemplo 17)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua General Osorio",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000031",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 52,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345528,
+     -21.283064
+    ]
+   },
+   "properties": {
+    "id": 18,
+    "nome": "Loja de pneus (exemplo 18)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua General Osorio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000031",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326189,
+     -21.285543
+    ]
+   },
+   "properties": {
+    "id": 19,
+    "nome": "Loja de pneus (exemplo 19)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Doutor Carlos Carvalho Rosa",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000037",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326184,
+     -21.286309
+    ]
+   },
+   "properties": {
+    "id": 20,
+    "nome": "Borracharia (exemplo 20)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Doutor Carlos Carvalho Rosa",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000037",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 37,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326425,
+     -21.286924
+    ]
+   },
+   "properties": {
+    "id": 21,
+    "nome": "Desmanche (exemplo 21)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Braz Sanches Arriaga",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000038",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 86,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324483,
+     -21.293868
+    ]
+   },
+   "properties": {
+    "id": 22,
+    "nome": "Lava-rápido (exemplo 22)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Avenida Cidade Jardim 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000041",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324379,
+     -21.294142
+    ]
+   },
+   "properties": {
+    "id": 23,
+    "nome": "Borracharia (exemplo 23)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Cidade Jardim 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000041",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.32355,
+     -21.293318
+    ]
+   },
+   "properties": {
+    "id": 24,
+    "nome": "Reciclagem (exemplo 24)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Avenida Cidade Jardim 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000041",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 63,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334264,
+     -21.301592
+    ]
+   },
+   "properties": {
+    "id": 25,
+    "nome": "Reciclagem (exemplo 25)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Jardim Sumare",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000046",
+    "ultima_visita": "2026-11-07T12:00:00Z",
+    "dias_sem_vistoria": 22,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.334865,
+     -21.302404
+    ]
+   },
+   "properties": {
+    "id": 26,
+    "nome": "Desmanche (exemplo 26)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Jardim Sumare",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000046",
+    "ultima_visita": "2026-11-22T12:00:00Z",
+    "dias_sem_vistoria": 7,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345813,
+     -21.304417
+    ]
+   },
+   "properties": {
+    "id": 27,
+    "nome": "Borracharia (exemplo 27)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Novo Jardim Toselar",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000049",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.346994,
+     -21.304764
+    ]
+   },
+   "properties": {
+    "id": 28,
+    "nome": "Loja de pneus (exemplo 28)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Novo Jardim Toselar",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000049",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345945,
+     -21.304209
+    ]
+   },
+   "properties": {
+    "id": 29,
+    "nome": "Loja de pneus (exemplo 29)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Novo Jardim Toselar",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000049",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34742,
+     -21.307512
+    ]
+   },
+   "properties": {
+    "id": 30,
+    "nome": "Loja de pneus (exemplo 30)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Antonio Ruic",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000050",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 60,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.357226,
+     -21.299237
+    ]
+   },
+   "properties": {
+    "id": 31,
+    "nome": "Desmanche (exemplo 31)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Sao Francisco",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000053",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324633,
+     -21.283684
+    ]
+   },
+   "properties": {
+    "id": 32,
+    "nome": "Loja de pneus (exemplo 32)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Coriolano Pompeu Paes de Campos",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000062",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324704,
+     -21.283537
+    ]
+   },
+   "properties": {
+    "id": 33,
+    "nome": "Reciclagem (exemplo 33)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Coriolano Pompeu Paes de Campos",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000062",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320545,
+     -21.286514
+    ]
+   },
+   "properties": {
+    "id": 34,
+    "nome": "Lava-rápido (exemplo 34)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Avenida Vitoria Regia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000064",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.321014,
+     -21.286671
+    ]
+   },
+   "properties": {
+    "id": 35,
+    "nome": "Loja de pneus (exemplo 35)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Avenida Vitoria Regia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000064",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.32293,
+     -21.304574
+    ]
+   },
+   "properties": {
+    "id": 36,
+    "nome": "Reciclagem (exemplo 36)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Mantura Antonio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000070",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.322919,
+     -21.30406
+    ]
+   },
+   "properties": {
+    "id": 37,
+    "nome": "Reciclagem (exemplo 37)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Mantura Antonio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000070",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.347581,
+     -21.309965
+    ]
+   },
+   "properties": {
+    "id": 38,
+    "nome": "Lava-rápido (exemplo 38)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Azul",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000076",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34751,
+     -21.309725
+    ]
+   },
+   "properties": {
+    "id": 39,
+    "nome": "Borracharia (exemplo 39)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Azul",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000076",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 51,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.331518,
+     -21.268829
+    ]
+   },
+   "properties": {
+    "id": 40,
+    "nome": "Desmanche (exemplo 40)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Jardim do Lago",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000083",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 60,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.331036,
+     -21.267769
+    ]
+   },
+   "properties": {
+    "id": 41,
+    "nome": "Lava-rápido (exemplo 41)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Jardim do Lago",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000083",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.330524,
+     -21.268539
+    ]
+   },
+   "properties": {
+    "id": 42,
+    "nome": "Borracharia (exemplo 42)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Jardim do Lago",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000083",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324841,
+     -21.276727
+    ]
+   },
+   "properties": {
+    "id": 43,
+    "nome": "Borracharia (exemplo 43)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Jardim Flamengo",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000086",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324933,
+     -21.275806
+    ]
+   },
+   "properties": {
+    "id": 44,
+    "nome": "Borracharia (exemplo 44)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Jardim Flamengo",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000086",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 66,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318892,
+     -21.293411
+    ]
+   },
+   "properties": {
+    "id": 45,
+    "nome": "Lava-rápido (exemplo 45)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Doutor Edson Antonio Romera",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000092",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318886,
+     -21.293839
+    ]
+   },
+   "properties": {
+    "id": 46,
+    "nome": "Reciclagem (exemplo 46)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Doutor Edson Antonio Romera",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000092",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 76,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318553,
+     -21.293451
+    ]
+   },
+   "properties": {
+    "id": 47,
+    "nome": "Borracharia (exemplo 47)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Doutor Edson Antonio Romera",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000092",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3208,
+     -21.298101
+    ]
+   },
+   "properties": {
+    "id": 48,
+    "nome": "Borracharia (exemplo 48)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Jose Buzelli",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000093",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320151,
+     -21.298317
+    ]
+   },
+   "properties": {
+    "id": 49,
+    "nome": "Loja de pneus (exemplo 49)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Buzelli",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000093",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 49,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320159,
+     -21.297336
+    ]
+   },
+   "properties": {
+    "id": 50,
+    "nome": "Desmanche (exemplo 50)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Jose Buzelli",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000093",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 90,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317243,
+     -21.297791
+    ]
+   },
+   "properties": {
+    "id": 51,
+    "nome": "Reciclagem (exemplo 51)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Manoel Soares Hidalgo",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000095",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.329586,
+     -21.264431
+    ]
+   },
+   "properties": {
+    "id": 52,
+    "nome": "Borracharia (exemplo 52)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Joao Fiorin Padovese 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000096",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3304,
+     -21.264564
+    ]
+   },
+   "properties": {
+    "id": 53,
+    "nome": "Reciclagem (exemplo 53)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Joao Fiorin Padovese 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000096",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.329966,
+     -21.263706
+    ]
+   },
+   "properties": {
+    "id": 54,
+    "nome": "Reciclagem (exemplo 54)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Joao Fiorin Padovese 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000096",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.304101,
+     -21.284272
+    ]
+   },
+   "properties": {
+    "id": 55,
+    "nome": "Borracharia (exemplo 55)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Manoel Salgado 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000101",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3044,
+     -21.284126
+    ]
+   },
+   "properties": {
+    "id": 56,
+    "nome": "Desmanche (exemplo 56)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Manoel Salgado 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000101",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.316456,
+     -21.294376
+    ]
+   },
+   "properties": {
+    "id": 57,
+    "nome": "Desmanche (exemplo 57)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Waldemar Vicente",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000107",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.312179,
+     -21.294488
+    ]
+   },
+   "properties": {
+    "id": 58,
+    "nome": "Lava-rápido (exemplo 58)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Custodio",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000109",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.347184,
+     -21.312151
+    ]
+   },
+   "properties": {
+    "id": 59,
+    "nome": "Reciclagem (exemplo 59)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Professora Aurea de Campos Goncalves",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000112",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 47,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.354371,
+     -21.300392
+    ]
+   },
+   "properties": {
+    "id": 60,
+    "nome": "Desmanche (exemplo 60)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Jose Antonio Marin",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000122",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 33,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.354262,
+     -21.300559
+    ]
+   },
+   "properties": {
+    "id": 61,
+    "nome": "Lava-rápido (exemplo 61)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Antonio Marin",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000122",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.359434,
+     -21.302706
+    ]
+   },
+   "properties": {
+    "id": 62,
+    "nome": "Lava-rápido (exemplo 62)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Cortelazzi",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000123",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.358676,
+     -21.302675
+    ]
+   },
+   "properties": {
+    "id": 63,
+    "nome": "Lava-rápido (exemplo 63)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Cortelazzi",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000123",
+    "ultima_visita": "2026-11-01T12:00:00Z",
+    "dias_sem_vistoria": 28,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.35922,
+     -21.302252
+    ]
+   },
+   "properties": {
+    "id": 64,
+    "nome": "Lava-rápido (exemplo 64)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Cortelazzi",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000123",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.379946,
+     -21.30376
+    ]
+   },
+   "properties": {
+    "id": 65,
+    "nome": "Desmanche (exemplo 65)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Antonio Marques",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000126",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 41,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.379778,
+     -21.303783
+    ]
+   },
+   "properties": {
+    "id": 66,
+    "nome": "Loja de pneus (exemplo 66)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Antonio Marques",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000126",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.346952,
+     -21.285379
+    ]
+   },
+   "properties": {
+    "id": 67,
+    "nome": "Loja de pneus (exemplo 67)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Santa Cecilia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000130",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.347426,
+     -21.284942
+    ]
+   },
+   "properties": {
+    "id": 68,
+    "nome": "Borracharia (exemplo 68)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Santa Cecilia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000130",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.336332,
+     -21.303404
+    ]
+   },
+   "properties": {
+    "id": 69,
+    "nome": "Loja de pneus (exemplo 69)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Perdizes Residencial Parque",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000141",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.335873,
+     -21.303246
+    ]
+   },
+   "properties": {
+    "id": 70,
+    "nome": "Lava-rápido (exemplo 70)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Perdizes Residencial Parque",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000141",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.338314,
+     -21.307538
+    ]
+   },
+   "properties": {
+    "id": 71,
+    "nome": "Desmanche (exemplo 71)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Joao Galo",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000142",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.338623,
+     -21.307196
+    ]
+   },
+   "properties": {
+    "id": 72,
+    "nome": "Loja de pneus (exemplo 72)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Joao Galo",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000142",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.375227,
+     -21.302451
+    ]
+   },
+   "properties": {
+    "id": 73,
+    "nome": "Desmanche (exemplo 73)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Avelino Bertaglia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000156",
+    "ultima_visita": "2026-11-04T12:00:00Z",
+    "dias_sem_vistoria": 25,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.376036,
+     -21.303067
+    ]
+   },
+   "properties": {
+    "id": 74,
+    "nome": "Borracharia (exemplo 74)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Avelino Bertaglia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000156",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.375852,
+     -21.302114
+    ]
+   },
+   "properties": {
+    "id": 75,
+    "nome": "Loja de pneus (exemplo 75)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Avelino Bertaglia",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000156",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.343789,
+     -21.293212
+    ]
+   },
+   "properties": {
+    "id": 76,
+    "nome": "Lava-rápido (exemplo 76)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Nilo Pecanha",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000166",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.343796,
+     -21.29362
+    ]
+   },
+   "properties": {
+    "id": 77,
+    "nome": "Borracharia (exemplo 77)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Nilo Pecanha",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000166",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.344315,
+     -21.294161
+    ]
+   },
+   "properties": {
+    "id": 78,
+    "nome": "Lava-rápido (exemplo 78)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Nilo Pecanha",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000166",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 53,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.339188,
+     -21.28388
+    ]
+   },
+   "properties": {
+    "id": 79,
+    "nome": "Borracharia (exemplo 79)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Doutor Luiz Carlos Bertechini",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000169",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.338615,
+     -21.283607
+    ]
+   },
+   "properties": {
+    "id": 80,
+    "nome": "Reciclagem (exemplo 80)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Doutor Luiz Carlos Bertechini",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000169",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.336596,
+     -21.28424
+    ]
+   },
+   "properties": {
+    "id": 81,
+    "nome": "Borracharia (exemplo 81)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Joao Cernach",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000170",
+    "ultima_visita": "2026-11-18T12:00:00Z",
+    "dias_sem_vistoria": 11,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.349977,
+     -21.295519
+    ]
+   },
+   "properties": {
+    "id": 82,
+    "nome": "Reciclagem (exemplo 82)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Jose Fiorotto",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000176",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.349344,
+     -21.291446
+    ]
+   },
+   "properties": {
+    "id": 83,
+    "nome": "Lava-rápido (exemplo 83)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Avenida Nove de Julho",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000178",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 45,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.348404,
+     -21.2915
+    ]
+   },
+   "properties": {
+    "id": 84,
+    "nome": "Desmanche (exemplo 84)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Nove de Julho",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000178",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.348693,
+     -21.292198
+    ]
+   },
+   "properties": {
+    "id": 85,
+    "nome": "Borracharia (exemplo 85)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Nove de Julho",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000178",
+    "ultima_visita": "2026-11-18T12:00:00Z",
+    "dias_sem_vistoria": 11,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.346243,
+     -21.288852
+    ]
+   },
+   "properties": {
+    "id": 86,
+    "nome": "Borracharia (exemplo 86)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Joao Cernach",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000181",
+    "ultima_visita": "2026-11-03T12:00:00Z",
+    "dias_sem_vistoria": 26,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.346457,
+     -21.289603
+    ]
+   },
+   "properties": {
+    "id": 87,
+    "nome": "Reciclagem (exemplo 87)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Avenida Joao Cernach",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000181",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.351189,
+     -21.282522
+    ]
+   },
+   "properties": {
+    "id": 88,
+    "nome": "Lava-rápido (exemplo 88)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Umberto Frederico",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000182",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 50,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3509,
+     -21.281801
+    ]
+   },
+   "properties": {
+    "id": 89,
+    "nome": "Reciclagem (exemplo 89)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Umberto Frederico",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000182",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34244,
+     -21.282041
+    ]
+   },
+   "properties": {
+    "id": 90,
+    "nome": "Lava-rápido (exemplo 90)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Parque das Paineiras",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000183",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.342144,
+     -21.281567
+    ]
+   },
+   "properties": {
+    "id": 91,
+    "nome": "Loja de pneus (exemplo 91)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Parque das Paineiras",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000183",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3388,
+     -21.280884
+    ]
+   },
+   "properties": {
+    "id": 92,
+    "nome": "Loja de pneus (exemplo 92)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Residencial Alphaville",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000185",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.339178,
+     -21.279785
+    ]
+   },
+   "properties": {
+    "id": 93,
+    "nome": "Loja de pneus (exemplo 93)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Residencial Alphaville",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000185",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333692,
+     -21.280904
+    ]
+   },
+   "properties": {
+    "id": 94,
+    "nome": "Reciclagem (exemplo 94)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Duque de Caxias",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000187",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 65,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333567,
+     -21.280639
+    ]
+   },
+   "properties": {
+    "id": 95,
+    "nome": "Reciclagem (exemplo 95)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Duque de Caxias",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000187",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333715,
+     -21.28089
+    ]
+   },
+   "properties": {
+    "id": 96,
+    "nome": "Desmanche (exemplo 96)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Duque de Caxias",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000187",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324228,
+     -21.295935
+    ]
+   },
+   "properties": {
+    "id": 97,
+    "nome": "Reciclagem (exemplo 97)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Avenida Cidade Jardim 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000190",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.32506,
+     -21.296203
+    ]
+   },
+   "properties": {
+    "id": 98,
+    "nome": "Borracharia (exemplo 98)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Avenida Cidade Jardim 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000190",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3264,
+     -21.29787
+    ]
+   },
+   "properties": {
+    "id": 99,
+    "nome": "Desmanche (exemplo 99)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua das Samambaias",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000192",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326605,
+     -21.298537
+    ]
+   },
+   "properties": {
+    "id": 100,
+    "nome": "Desmanche (exemplo 100)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua das Samambaias",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000192",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326446,
+     -21.300452
+    ]
+   },
+   "properties": {
+    "id": 101,
+    "nome": "Reciclagem (exemplo 101)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Sao Sebastiao",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000193",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.358484,
+     -21.294145
+    ]
+   },
+   "properties": {
+    "id": 102,
+    "nome": "Loja de pneus (exemplo 102)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Angelilo 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000198",
+    "ultima_visita": "2026-11-04T12:00:00Z",
+    "dias_sem_vistoria": 25,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.356511,
+     -21.295888
+    ]
+   },
+   "properties": {
+    "id": 103,
+    "nome": "Desmanche (exemplo 103)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Siqueira Campos",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000199",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.356766,
+     -21.295742
+    ]
+   },
+   "properties": {
+    "id": 104,
+    "nome": "Borracharia (exemplo 104)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Siqueira Campos",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000199",
+    "ultima_visita": "2026-11-19T12:00:00Z",
+    "dias_sem_vistoria": 10,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.357221,
+     -21.295088
+    ]
+   },
+   "properties": {
+    "id": 105,
+    "nome": "Lava-rápido (exemplo 105)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Siqueira Campos",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000199",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.357036,
+     -21.286148
+    ]
+   },
+   "properties": {
+    "id": 106,
+    "nome": "Reciclagem (exemplo 106)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Armando Delle 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000201",
+    "ultima_visita": "2026-11-19T12:00:00Z",
+    "dias_sem_vistoria": 10,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.355824,
+     -21.286587
+    ]
+   },
+   "properties": {
+    "id": 107,
+    "nome": "Loja de pneus (exemplo 107)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Acesso A 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000202",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.356075,
+     -21.286794
+    ]
+   },
+   "properties": {
+    "id": 108,
+    "nome": "Loja de pneus (exemplo 108)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Acesso A 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000202",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 75,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.356869,
+     -21.286836
+    ]
+   },
+   "properties": {
+    "id": 109,
+    "nome": "Lava-rápido (exemplo 109)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Armando Delle 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000203",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.353379,
+     -21.293843
+    ]
+   },
+   "properties": {
+    "id": 110,
+    "nome": "Loja de pneus (exemplo 110)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Jardim Stabile",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000206",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.353263,
+     -21.293888
+    ]
+   },
+   "properties": {
+    "id": 111,
+    "nome": "Loja de pneus (exemplo 111)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Jardim Stabile",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000206",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.354193,
+     -21.294375
+    ]
+   },
+   "properties": {
+    "id": 112,
+    "nome": "Reciclagem (exemplo 112)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Jardim Stabile",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000206",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3316,
+     -21.27678
+    ]
+   },
+   "properties": {
+    "id": 113,
+    "nome": "Lava-rápido (exemplo 113)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Ricardo Del Nery",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000209",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 81,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326246,
+     -21.278264
+    ]
+   },
+   "properties": {
+    "id": 114,
+    "nome": "Desmanche (exemplo 114)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Residencial Aero Park",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000211",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326357,
+     -21.278286
+    ]
+   },
+   "properties": {
+    "id": 115,
+    "nome": "Desmanche (exemplo 115)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Residencial Aero Park",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000211",
+    "ultima_visita": "2026-11-22T12:00:00Z",
+    "dias_sem_vistoria": 7,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.326574,
+     -21.278057
+    ]
+   },
+   "properties": {
+    "id": 116,
+    "nome": "Desmanche (exemplo 116)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Residencial Aero Park",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000211",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.325609,
+     -21.281538
+    ]
+   },
+   "properties": {
+    "id": 117,
+    "nome": "Loja de pneus (exemplo 117)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Bahia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000213",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.327774,
+     -21.28335
+    ]
+   },
+   "properties": {
+    "id": 118,
+    "nome": "Borracharia (exemplo 118)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Jardim Sao Genaro II",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000214",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 53,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320936,
+     -21.29273
+    ]
+   },
+   "properties": {
+    "id": 119,
+    "nome": "Borracharia (exemplo 119)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua das Acacias 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000215",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 62,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.321081,
+     -21.293577
+    ]
+   },
+   "properties": {
+    "id": 120,
+    "nome": "Borracharia (exemplo 120)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua das Acacias 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000215",
+    "ultima_visita": "2026-11-07T12:00:00Z",
+    "dias_sem_vistoria": 22,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.321615,
+     -21.293308
+    ]
+   },
+   "properties": {
+    "id": 121,
+    "nome": "Desmanche (exemplo 121)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua das Acacias 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000215",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 81,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.321743,
+     -21.29618
+    ]
+   },
+   "properties": {
+    "id": 122,
+    "nome": "Borracharia (exemplo 122)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua das Acacias 2",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000216",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.322024,
+     -21.295145
+    ]
+   },
+   "properties": {
+    "id": 123,
+    "nome": "Desmanche (exemplo 123)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua das Acacias 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000216",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 33,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319513,
+     -21.303739
+    ]
+   },
+   "properties": {
+    "id": 124,
+    "nome": "Lava-rápido (exemplo 124)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Nelson Furtado de Mendonca",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000219",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 37,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314677,
+     -21.302412
+    ]
+   },
+   "properties": {
+    "id": 125,
+    "nome": "Loja de pneus (exemplo 125)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Antonio Canella",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000220",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314819,
+     -21.305735
+    ]
+   },
+   "properties": {
+    "id": 126,
+    "nome": "Borracharia (exemplo 126)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Domingos Agostinho",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000221",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.315326,
+     -21.304737
+    ]
+   },
+   "properties": {
+    "id": 127,
+    "nome": "Desmanche (exemplo 127)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Domingos Agostinho",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000221",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314933,
+     -21.305532
+    ]
+   },
+   "properties": {
+    "id": 128,
+    "nome": "Desmanche (exemplo 128)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Domingos Agostinho",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000221",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314753,
+     -21.306703
+    ]
+   },
+   "properties": {
+    "id": 129,
+    "nome": "Loja de pneus (exemplo 129)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Heliton Frigerio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000222",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313798,
+     -21.30609
+    ]
+   },
+   "properties": {
+    "id": 130,
+    "nome": "Reciclagem (exemplo 130)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Heliton Frigerio",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000222",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313968,
+     -21.306738
+    ]
+   },
+   "properties": {
+    "id": 131,
+    "nome": "Desmanche (exemplo 131)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Heliton Frigerio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000222",
+    "ultima_visita": "2026-11-22T12:00:00Z",
+    "dias_sem_vistoria": 7,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.333809,
+     -21.309604
+    ]
+   },
+   "properties": {
+    "id": 132,
+    "nome": "Loja de pneus (exemplo 132)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Joao Antonio da Silveira",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000224",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.340805,
+     -21.309382
+    ]
+   },
+   "properties": {
+    "id": 133,
+    "nome": "Lava-rápido (exemplo 133)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Antonio Barbosa",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000225",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.339771,
+     -21.30944
+    ]
+   },
+   "properties": {
+    "id": 134,
+    "nome": "Desmanche (exemplo 134)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Jose Antonio Barbosa",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000225",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 73,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.340405,
+     -21.309542
+    ]
+   },
+   "properties": {
+    "id": 135,
+    "nome": "Lava-rápido (exemplo 135)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Antonio Barbosa",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000225",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.33791,
+     -21.31267
+    ]
+   },
+   "properties": {
+    "id": 136,
+    "nome": "Reciclagem (exemplo 136)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Olinda Troncoso Moure",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000226",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.337058,
+     -21.313517
+    ]
+   },
+   "properties": {
+    "id": 137,
+    "nome": "Desmanche (exemplo 137)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Olinda Troncoso Moure",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000226",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.352205,
+     -21.304857
+    ]
+   },
+   "properties": {
+    "id": 138,
+    "nome": "Reciclagem (exemplo 138)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Angela Castione Cortelazzi",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000229",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 29,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.351532,
+     -21.305425
+    ]
+   },
+   "properties": {
+    "id": 139,
+    "nome": "Lava-rápido (exemplo 139)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Angela Castione Cortelazzi",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000229",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.350856,
+     -21.310892
+    ]
+   },
+   "properties": {
+    "id": 140,
+    "nome": "Loja de pneus (exemplo 140)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Jardim Europa",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000230",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 83,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.351228,
+     -21.310758
+    ]
+   },
+   "properties": {
+    "id": 141,
+    "nome": "Loja de pneus (exemplo 141)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Jardim Europa",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000230",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.351049,
+     -21.309831
+    ]
+   },
+   "properties": {
+    "id": 142,
+    "nome": "Borracharia (exemplo 142)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Jardim Europa",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000230",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.358378,
+     -21.307149
+    ]
+   },
+   "properties": {
+    "id": 143,
+    "nome": "Loja de pneus (exemplo 143)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Joao Scanhuela",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000231",
+    "ultima_visita": "2026-11-18T12:00:00Z",
+    "dias_sem_vistoria": 11,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.359089,
+     -21.306287
+    ]
+   },
+   "properties": {
+    "id": 144,
+    "nome": "Lava-rápido (exemplo 144)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Scanhuela",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000231",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.355448,
+     -21.309098
+    ]
+   },
+   "properties": {
+    "id": 145,
+    "nome": "Borracharia (exemplo 145)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Santo Mamprim 3",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000235",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.355773,
+     -21.309398
+    ]
+   },
+   "properties": {
+    "id": 146,
+    "nome": "Borracharia (exemplo 146)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Santo Mamprim 3",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000235",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.357741,
+     -21.304303
+    ]
+   },
+   "properties": {
+    "id": 147,
+    "nome": "Lava-rápido (exemplo 147)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Vicente Felicio Primo",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000240",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.362354,
+     -21.301145
+    ]
+   },
+   "properties": {
+    "id": 148,
+    "nome": "Loja de pneus (exemplo 148)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Parque Residencial Laluce",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000243",
+    "ultima_visita": "2026-11-18T12:00:00Z",
+    "dias_sem_vistoria": 11,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.362583,
+     -21.299989
+    ]
+   },
+   "properties": {
+    "id": 149,
+    "nome": "Reciclagem (exemplo 149)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Parque Residencial Laluce",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000243",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.364708,
+     -21.301587
+    ]
+   },
+   "properties": {
+    "id": 150,
+    "nome": "Lava-rápido (exemplo 150)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Joao Rodrigues Tortosa",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000244",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.360462,
+     -21.292129
+    ]
+   },
+   "properties": {
+    "id": 151,
+    "nome": "Borracharia (exemplo 151)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Residencial Pedro Marin Berbel",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000246",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.360431,
+     -21.292646
+    ]
+   },
+   "properties": {
+    "id": 152,
+    "nome": "Reciclagem (exemplo 152)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Residencial Pedro Marin Berbel",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000246",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.361039,
+     -21.291859
+    ]
+   },
+   "properties": {
+    "id": 153,
+    "nome": "Reciclagem (exemplo 153)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Residencial Pedro Marin Berbel",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000246",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.332823,
+     -21.26267
+    ]
+   },
+   "properties": {
+    "id": 154,
+    "nome": "Desmanche (exemplo 154)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Jose Urbano Cursino",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000247",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 73,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.332919,
+     -21.263238
+    ]
+   },
+   "properties": {
+    "id": 155,
+    "nome": "Loja de pneus (exemplo 155)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Urbano Cursino",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000247",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317188,
+     -21.286803
+    ]
+   },
+   "properties": {
+    "id": 156,
+    "nome": "Borracharia (exemplo 156)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Cohab III Francisco Sanches Arriaga Tio Paco",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000254",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 55,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318192,
+     -21.287649
+    ]
+   },
+   "properties": {
+    "id": 157,
+    "nome": "Lava-rápido (exemplo 157)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Cohab III Francisco Sanches Arriaga Tio Paco",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000254",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317522,
+     -21.287074
+    ]
+   },
+   "properties": {
+    "id": 158,
+    "nome": "Desmanche (exemplo 158)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Cohab III Francisco Sanches Arriaga Tio Paco",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000254",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.325046,
+     -21.268605
+    ]
+   },
+   "properties": {
+    "id": 159,
+    "nome": "Loja de pneus (exemplo 159)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Santiago Troncoso 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000260",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 55,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.32492,
+     -21.269014
+    ]
+   },
+   "properties": {
+    "id": 160,
+    "nome": "Loja de pneus (exemplo 160)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Santiago Troncoso 2",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000260",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 85,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.310732,
+     -21.27982
+    ]
+   },
+   "properties": {
+    "id": 161,
+    "nome": "Borracharia (exemplo 161)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Professor Oduvaldo Dossi 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000262",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.311149,
+     -21.279776
+    ]
+   },
+   "properties": {
+    "id": 162,
+    "nome": "Desmanche (exemplo 162)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Professor Oduvaldo Dossi 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000262",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.306728,
+     -21.285146
+    ]
+   },
+   "properties": {
+    "id": 163,
+    "nome": "Loja de pneus (exemplo 163)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Avenida Benjamin Lot 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000263",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.304976,
+     -21.286093
+    ]
+   },
+   "properties": {
+    "id": 164,
+    "nome": "Loja de pneus (exemplo 164)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Avenida Antonio Corghi",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000264",
+    "ultima_visita": "2026-11-08T12:00:00Z",
+    "dias_sem_vistoria": 21,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.305843,
+     -21.286639
+    ]
+   },
+   "properties": {
+    "id": 165,
+    "nome": "Loja de pneus (exemplo 165)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Avenida Antonio Corghi",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000264",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309732,
+     -21.287538
+    ]
+   },
+   "properties": {
+    "id": 166,
+    "nome": "Desmanche (exemplo 166)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Etelvino Moimaz 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000268",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 65,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.310817,
+     -21.287398
+    ]
+   },
+   "properties": {
+    "id": 167,
+    "nome": "Desmanche (exemplo 167)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Etelvino Moimaz 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000268",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.311207,
+     -21.291079
+    ]
+   },
+   "properties": {
+    "id": 168,
+    "nome": "Lava-rápido (exemplo 168)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Alcides Fernandes",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000270",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 46,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.312003,
+     -21.290729
+    ]
+   },
+   "properties": {
+    "id": 169,
+    "nome": "Borracharia (exemplo 169)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Alcides Fernandes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000270",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.311461,
+     -21.291054
+    ]
+   },
+   "properties": {
+    "id": 170,
+    "nome": "Desmanche (exemplo 170)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Alcides Fernandes",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000270",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.367431,
+     -21.288911
+    ]
+   },
+   "properties": {
+    "id": 171,
+    "nome": "Loja de pneus (exemplo 171)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Residencial Veneza",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000274",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.368755,
+     -21.293411
+    ]
+   },
+   "properties": {
+    "id": 172,
+    "nome": "Loja de pneus (exemplo 172)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Parque das Arvores",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000275",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319249,
+     -21.244741
+    ]
+   },
+   "properties": {
+    "id": 173,
+    "nome": "Lava-rápido (exemplo 173)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Ernestino Bispo da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000279",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319397,
+     -21.244806
+    ]
+   },
+   "properties": {
+    "id": 174,
+    "nome": "Reciclagem (exemplo 174)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Ernestino Bispo da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000279",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 31,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319437,
+     -21.244959
+    ]
+   },
+   "properties": {
+    "id": 175,
+    "nome": "Loja de pneus (exemplo 175)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Ernestino Bispo da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000279",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313892,
+     -21.246748
+    ]
+   },
+   "properties": {
+    "id": 176,
+    "nome": "Lava-rápido (exemplo 176)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Justino Fernando Calhiari",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000282",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.315704,
+     -21.249414
+    ]
+   },
+   "properties": {
+    "id": 177,
+    "nome": "Loja de pneus (exemplo 177)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Verzegnassi 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000283",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3154,
+     -21.250484
+    ]
+   },
+   "properties": {
+    "id": 178,
+    "nome": "Reciclagem (exemplo 178)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Jose Verzegnassi 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000283",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.316174,
+     -21.249545
+    ]
+   },
+   "properties": {
+    "id": 179,
+    "nome": "Borracharia (exemplo 179)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Jose Verzegnassi 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000283",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309418,
+     -21.25106
+    ]
+   },
+   "properties": {
+    "id": 180,
+    "nome": "Desmanche (exemplo 180)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Fabiano Fani de Nicola",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000284",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309354,
+     -21.250893
+    ]
+   },
+   "properties": {
+    "id": 181,
+    "nome": "Lava-rápido (exemplo 181)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Fabiano Fani de Nicola",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000284",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.310343,
+     -21.250624
+    ]
+   },
+   "properties": {
+    "id": 182,
+    "nome": "Desmanche (exemplo 182)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Fabiano Fani de Nicola",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000284",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313789,
+     -21.2516
+    ]
+   },
+   "properties": {
+    "id": 183,
+    "nome": "Loja de pneus (exemplo 183)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Wanderley Martins Vinhotti 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000285",
+    "ultima_visita": "2026-11-25T12:00:00Z",
+    "dias_sem_vistoria": 4,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324453,
+     -21.264588
+    ]
+   },
+   "properties": {
+    "id": 184,
+    "nome": "Lava-rápido (exemplo 184)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Miguel Locci",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000287",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324358,
+     -21.265148
+    ]
+   },
+   "properties": {
+    "id": 185,
+    "nome": "Borracharia (exemplo 185)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Miguel Locci",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000287",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 57,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324217,
+     -21.264712
+    ]
+   },
+   "properties": {
+    "id": 186,
+    "nome": "Borracharia (exemplo 186)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Miguel Locci",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000287",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313248,
+     -21.266311
+    ]
+   },
+   "properties": {
+    "id": 187,
+    "nome": "Desmanche (exemplo 187)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Eloi Moimaz",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000289",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.323339,
+     -21.272128
+    ]
+   },
+   "properties": {
+    "id": 188,
+    "nome": "Reciclagem (exemplo 188)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Joao Ferreira Filho",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000293",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319324,
+     -21.279542
+    ]
+   },
+   "properties": {
+    "id": 189,
+    "nome": "Desmanche (exemplo 189)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Ivan Giorjao",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000296",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320442,
+     -21.3155
+    ]
+   },
+   "properties": {
+    "id": 190,
+    "nome": "Loja de pneus (exemplo 190)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Leonor da Paz",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000298",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 88,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320065,
+     -21.315277
+    ]
+   },
+   "properties": {
+    "id": 191,
+    "nome": "Lava-rápido (exemplo 191)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Leonor da Paz",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000298",
+    "ultima_visita": "2026-11-22T12:00:00Z",
+    "dias_sem_vistoria": 7,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.365254,
+     -21.307248
+    ]
+   },
+   "properties": {
+    "id": 192,
+    "nome": "Desmanche (exemplo 192)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Andre Mafisolli",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000300",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 36,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.374296,
+     -21.304758
+    ]
+   },
+   "properties": {
+    "id": 193,
+    "nome": "Loja de pneus (exemplo 193)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Alameda Luiz da Silveira 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000302",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.312999,
+     -21.280075
+    ]
+   },
+   "properties": {
+    "id": 194,
+    "nome": "Reciclagem (exemplo 194)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Jeronymo Sabotto",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000303",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309745,
+     -21.284762
+    ]
+   },
+   "properties": {
+    "id": 195,
+    "nome": "Reciclagem (exemplo 195)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Francisco Zambotti 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000305",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.30979,
+     -21.284514
+    ]
+   },
+   "properties": {
+    "id": 196,
+    "nome": "Lava-rápido (exemplo 196)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Francisco Zambotti 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000305",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313387,
+     -21.289741
+    ]
+   },
+   "properties": {
+    "id": 197,
+    "nome": "Loja de pneus (exemplo 197)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Etelvino Moimaz 2",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000306",
+    "ultima_visita": "2026-11-26T12:00:00Z",
+    "dias_sem_vistoria": 3,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.373671,
+     -21.301249
+    ]
+   },
+   "properties": {
+    "id": 198,
+    "nome": "Loja de pneus (exemplo 198)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Lourenco da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000308",
+    "ultima_visita": "2026-11-07T12:00:00Z",
+    "dias_sem_vistoria": 22,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.37278,
+     -21.301884
+    ]
+   },
+   "properties": {
+    "id": 199,
+    "nome": "Lava-rápido (exemplo 199)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Lourenco da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000308",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.373314,
+     -21.301956
+    ]
+   },
+   "properties": {
+    "id": 200,
+    "nome": "Borracharia (exemplo 200)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Jose Lourenco da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000308",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320483,
+     -21.248278
+    ]
+   },
+   "properties": {
+    "id": 201,
+    "nome": "Lava-rápido (exemplo 201)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Athayde Gajardoni 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000310",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.321076,
+     -21.248743
+    ]
+   },
+   "properties": {
+    "id": 202,
+    "nome": "Loja de pneus (exemplo 202)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Athayde Gajardoni 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000310",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320845,
+     -21.248779
+    ]
+   },
+   "properties": {
+    "id": 203,
+    "nome": "Desmanche (exemplo 203)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Athayde Gajardoni 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000310",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318284,
+     -21.250997
+    ]
+   },
+   "properties": {
+    "id": 204,
+    "nome": "Desmanche (exemplo 204)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Felicio Migliorini 1",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000311",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318528,
+     -21.250109
+    ]
+   },
+   "properties": {
+    "id": 205,
+    "nome": "Desmanche (exemplo 205)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Felicio Migliorini 1",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000311",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318242,
+     -21.250897
+    ]
+   },
+   "properties": {
+    "id": 206,
+    "nome": "Lava-rápido (exemplo 206)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Felicio Migliorini 1",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000311",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.315775,
+     -21.252218
+    ]
+   },
+   "properties": {
+    "id": 207,
+    "nome": "Loja de pneus (exemplo 207)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Athayde Gajardoni 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000312",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 71,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.315786,
+     -21.251868
+    ]
+   },
+   "properties": {
+    "id": 208,
+    "nome": "Borracharia (exemplo 208)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Athayde Gajardoni 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000312",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314982,
+     -21.251675
+    ]
+   },
+   "properties": {
+    "id": 209,
+    "nome": "Borracharia (exemplo 209)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Athayde Gajardoni 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000312",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317903,
+     -21.272505
+    ]
+   },
+   "properties": {
+    "id": 210,
+    "nome": "Borracharia (exemplo 210)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Jose Bispo da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000314",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.320553,
+     -21.27372
+    ]
+   },
+   "properties": {
+    "id": 211,
+    "nome": "Lava-rápido (exemplo 211)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Waldemar Paludeto",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000315",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 32,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319899,
+     -21.27396
+    ]
+   },
+   "properties": {
+    "id": 212,
+    "nome": "Lava-rápido (exemplo 212)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Waldemar Paludeto",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000315",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.319823,
+     -21.274363
+    ]
+   },
+   "properties": {
+    "id": 213,
+    "nome": "Lava-rápido (exemplo 213)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Waldemar Paludeto",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000315",
+    "ultima_visita": "2026-11-23T12:00:00Z",
+    "dias_sem_vistoria": 6,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.367872,
+     -21.31341
+    ]
+   },
+   "properties": {
+    "id": 214,
+    "nome": "Lava-rápido (exemplo 214)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Alfredo Zampieri",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000318",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.367735,
+     -21.314229
+    ]
+   },
+   "properties": {
+    "id": 215,
+    "nome": "Reciclagem (exemplo 215)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Alfredo Zampieri",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000318",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.324077,
+     -21.254359
+    ]
+   },
+   "properties": {
+    "id": 216,
+    "nome": "Borracharia (exemplo 216)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Julieta Batista Moimas",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000321",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.316504,
+     -21.259298
+    ]
+   },
+   "properties": {
+    "id": 217,
+    "nome": "Loja de pneus (exemplo 217)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Francisco Tiberio 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000323",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.316789,
+     -21.25892
+    ]
+   },
+   "properties": {
+    "id": 218,
+    "nome": "Borracharia (exemplo 218)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Francisco Tiberio 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000323",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 62,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.316699,
+     -21.259143
+    ]
+   },
+   "properties": {
+    "id": 219,
+    "nome": "Loja de pneus (exemplo 219)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Francisco Tiberio 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000323",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.311943,
+     -21.259657
+    ]
+   },
+   "properties": {
+    "id": 220,
+    "nome": "Loja de pneus (exemplo 220)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Alcides Tiberio Arcio",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000324",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 64,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314268,
+     -21.25928
+    ]
+   },
+   "properties": {
+    "id": 221,
+    "nome": "Desmanche (exemplo 221)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Jose Lima de Abreu",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000325",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314635,
+     -21.259271
+    ]
+   },
+   "properties": {
+    "id": 222,
+    "nome": "Reciclagem (exemplo 222)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Avenida Jose Lima de Abreu",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000325",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.313184,
+     -21.262969
+    ]
+   },
+   "properties": {
+    "id": 223,
+    "nome": "Loja de pneus (exemplo 223)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Aviador Luiz Francisco Feltrim",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000327",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.312375,
+     -21.26316
+    ]
+   },
+   "properties": {
+    "id": 224,
+    "nome": "Desmanche (exemplo 224)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Aviador Luiz Francisco Feltrim",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000327",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 81,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.339113,
+     -21.291477
+    ]
+   },
+   "properties": {
+    "id": 225,
+    "nome": "Reciclagem (exemplo 225)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Ribeiro de Barros",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000331",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.338749,
+     -21.291888
+    ]
+   },
+   "properties": {
+    "id": 226,
+    "nome": "Borracharia (exemplo 226)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Ribeiro de Barros",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000331",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.339017,
+     -21.291718
+    ]
+   },
+   "properties": {
+    "id": 227,
+    "nome": "Loja de pneus (exemplo 227)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Ribeiro de Barros",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000331",
+    "ultima_visita": "2026-11-19T12:00:00Z",
+    "dias_sem_vistoria": 10,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.330081,
+     -21.27349
+    ]
+   },
+   "properties": {
+    "id": 228,
+    "nome": "Lava-rápido (exemplo 228)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Avenida Antonio da Silva Nunes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000333",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.331129,
+     -21.273609
+    ]
+   },
+   "properties": {
+    "id": 229,
+    "nome": "Desmanche (exemplo 229)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Antonio da Silva Nunes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000333",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.330888,
+     -21.273768
+    ]
+   },
+   "properties": {
+    "id": 230,
+    "nome": "Desmanche (exemplo 230)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Avenida Antonio da Silva Nunes",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000333",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.328158,
+     -21.276533
+    ]
+   },
+   "properties": {
+    "id": 231,
+    "nome": "Loja de pneus (exemplo 231)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Sanches Garcia",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000334",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 90,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.328827,
+     -21.276516
+    ]
+   },
+   "properties": {
+    "id": 232,
+    "nome": "Lava-rápido (exemplo 232)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Sanches Garcia",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000334",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.32881,
+     -21.276219
+    ]
+   },
+   "properties": {
+    "id": 233,
+    "nome": "Lava-rápido (exemplo 233)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Jose Sanches Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000334",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.305343,
+     -21.276052
+    ]
+   },
+   "properties": {
+    "id": 234,
+    "nome": "Reciclagem (exemplo 234)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Residencial e Comercial Vitoria",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000353",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.304904,
+     -21.276215
+    ]
+   },
+   "properties": {
+    "id": 235,
+    "nome": "Reciclagem (exemplo 235)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Residencial e Comercial Vitoria",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000353",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.304868,
+     -21.275841
+    ]
+   },
+   "properties": {
+    "id": 236,
+    "nome": "Desmanche (exemplo 236)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Residencial e Comercial Vitoria",
+    "precisao_geo": "rua",
+    "origem": "cnpj",
+    "cd_setor": "350650805000353",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309888,
+     -21.291362
+    ]
+   },
+   "properties": {
+    "id": 237,
+    "nome": "Desmanche (exemplo 237)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Augusto Pereira",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000355",
+    "ultima_visita": "2026-11-03T12:00:00Z",
+    "dias_sem_vistoria": 26,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309696,
+     -21.291658
+    ]
+   },
+   "properties": {
+    "id": 238,
+    "nome": "Lava-rápido (exemplo 238)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Augusto Pereira",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000355",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309276,
+     -21.291457
+    ]
+   },
+   "properties": {
+    "id": 239,
+    "nome": "Borracharia (exemplo 239)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Augusto Pereira",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000355",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 50,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.364068,
+     -21.289233
+    ]
+   },
+   "properties": {
+    "id": 240,
+    "nome": "Loja de pneus (exemplo 240)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Jose Nicolau Peres",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000359",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.362025,
+     -21.288635
+    ]
+   },
+   "properties": {
+    "id": 241,
+    "nome": "Lava-rápido (exemplo 241)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Benedito de Souza Guimaraes",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000360",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.338014,
+     -21.287893
+    ]
+   },
+   "properties": {
+    "id": 242,
+    "nome": "Lava-rápido (exemplo 242)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Fundadores",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000364",
+    "ultima_visita": "2026-11-22T12:00:00Z",
+    "dias_sem_vistoria": 7,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.342063,
+     -21.288751
+    ]
+   },
+   "properties": {
+    "id": 243,
+    "nome": "Desmanche (exemplo 243)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Saudades",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000366",
+    "ultima_visita": "2026-11-21T12:00:00Z",
+    "dias_sem_vistoria": 8,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34279,
+     -21.288526
+    ]
+   },
+   "properties": {
+    "id": 244,
+    "nome": "Desmanche (exemplo 244)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Saudades",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000366",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317422,
+     -21.279874
+    ]
+   },
+   "properties": {
+    "id": 245,
+    "nome": "Desmanche (exemplo 245)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Ademir Braga de Souza 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000372",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317354,
+     -21.279886
+    ]
+   },
+   "properties": {
+    "id": 246,
+    "nome": "Borracharia (exemplo 246)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Ademir Braga de Souza 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000372",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317934,
+     -21.279308
+    ]
+   },
+   "properties": {
+    "id": 247,
+    "nome": "Borracharia (exemplo 247)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Ademir Braga de Souza 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000372",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.369654,
+     -21.313743
+    ]
+   },
+   "properties": {
+    "id": 248,
+    "nome": "Borracharia (exemplo 248)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Onze",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000373",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.368565,
+     -21.31413
+    ]
+   },
+   "properties": {
+    "id": 249,
+    "nome": "Lava-rápido (exemplo 249)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Onze",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000373",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.369414,
+     -21.314527
+    ]
+   },
+   "properties": {
+    "id": 250,
+    "nome": "Desmanche (exemplo 250)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Onze",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000373",
+    "ultima_visita": "2026-11-27T12:00:00Z",
+    "dias_sem_vistoria": 2,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.36516,
+     -21.307687
+    ]
+   },
+   "properties": {
+    "id": 251,
+    "nome": "Borracharia (exemplo 251)",
+    "categoria": "borracharia",
+    "cnae": "4520006",
+    "endereco": "Rua Manoel Rodrigues da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000375",
+    "ultima_visita": "2026-11-02T12:00:00Z",
+    "dias_sem_vistoria": 27,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.365224,
+     -21.307821
+    ]
+   },
+   "properties": {
+    "id": 252,
+    "nome": "Loja de pneus (exemplo 252)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Manoel Rodrigues da Silva",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000375",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 56,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.317871,
+     -21.253533
+    ]
+   },
+   "properties": {
+    "id": 253,
+    "nome": "Loja de pneus (exemplo 253)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Valerio Anhe Ribalta",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000376",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.318159,
+     -21.253629
+    ]
+   },
+   "properties": {
+    "id": 254,
+    "nome": "Reciclagem (exemplo 254)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Valerio Anhe Ribalta",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000376",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314405,
+     -21.253195
+    ]
+   },
+   "properties": {
+    "id": 255,
+    "nome": "Desmanche (exemplo 255)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Felicio Migliorini 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000377",
+    "ultima_visita": "2026-11-28T12:00:00Z",
+    "dias_sem_vistoria": 1,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314871,
+     -21.253443
+    ]
+   },
+   "properties": {
+    "id": 256,
+    "nome": "Desmanche (exemplo 256)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Felicio Migliorini 2",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000377",
+    "ultima_visita": "2026-11-17T12:00:00Z",
+    "dias_sem_vistoria": 12,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.314584,
+     -21.253599
+    ]
+   },
+   "properties": {
+    "id": 257,
+    "nome": "Reciclagem (exemplo 257)",
+    "categoria": "sucata_reciclagem",
+    "cnae": "4687703",
+    "endereco": "Rua Felicio Migliorini 2",
+    "precisao_geo": "cep",
+    "origem": "cnpj",
+    "cd_setor": "350650805000377",
+    "ultima_visita": "2026-11-15T12:00:00Z",
+    "dias_sem_vistoria": 14,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.309414,
+     -21.247006
+    ]
+   },
+   "properties": {
+    "id": 258,
+    "nome": "Lava-rápido (exemplo 258)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Conjunto Habitacional Portal do Parque III",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000378",
+    "ultima_visita": "2026-11-24T12:00:00Z",
+    "dias_sem_vistoria": 5,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.345524,
+     -21.266894
+    ]
+   },
+   "properties": {
+    "id": 259,
+    "nome": "Loja de pneus (exemplo 259)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Estrada Municipal Domingos Vendrame Bgi 070",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000383",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.34542,
+     -21.267659
+    ]
+   },
+   "properties": {
+    "id": 260,
+    "nome": "Desmanche (exemplo 260)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Estrada Municipal Domingos Vendrame Bgi 070",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000383",
+    "ultima_visita": "2026-10-15T12:00:00Z",
+    "dias_sem_vistoria": 60,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.329078,
+     -21.242151
+    ]
+   },
+   "properties": {
+    "id": 261,
+    "nome": "Lava-rápido (exemplo 261)",
+    "categoria": "lava_rapido",
+    "cnae": "4520005",
+    "endereco": "Rua Waldemar Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000384",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.328021,
+     -21.242241
+    ]
+   },
+   "properties": {
+    "id": 262,
+    "nome": "Desmanche (exemplo 262)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Waldemar Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000384",
+    "ultima_visita": "2026-11-16T12:00:00Z",
+    "dias_sem_vistoria": 13,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.361649,
+     -21.294797
+    ]
+   },
+   "properties": {
+    "id": 263,
+    "nome": "Loja de pneus (exemplo 263)",
+    "categoria": "pneus",
+    "cnae": "4530705",
+    "endereco": "Rua Romao Luiz Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000391",
+    "ultima_visita": null,
+    "dias_sem_vistoria": null,
+    "vencido": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.3621,
+     -21.295023
+    ]
+   },
+   "properties": {
+    "id": 264,
+    "nome": "Desmanche (exemplo 264)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Romao Luiz Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000391",
+    "ultima_visita": "2026-11-18T12:00:00Z",
+    "dias_sem_vistoria": 11,
+    "vencido": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -50.361529,
+     -21.294815
+    ]
+   },
+   "properties": {
+    "id": 265,
+    "nome": "Desmanche (exemplo 265)",
+    "categoria": "desmanche",
+    "cnae": "4530704",
+    "endereco": "Rua Romao Luiz Garcia",
+    "precisao_geo": "endereco",
+    "origem": "cnpj",
+    "cd_setor": "350650805000391",
+    "ultima_visita": "2026-11-20T12:00:00Z",
+    "dias_sem_vistoria": 9,
+    "vencido": false
+   }
+  }
+ ]
+}

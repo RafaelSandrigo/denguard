@@ -1,14 +1,13 @@
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import type { HttpClient } from './api/httpClient'
-import { fetchAlerta, fetchPontosCegos, fetchRanking, fetchSetores } from './api/painelApi'
+import { fetchAlerta, fetchSetores } from './api/painelApi'
 import type { SetoresCollection, SetorProps } from './api/types'
-import { DetalheSetor } from './painel/DetalheSetor'
+import { Carregando } from './painel/Carregando'
 import { FaixaAlerta } from './painel/FaixaAlerta'
+import { Lateral } from './painel/Lateral'
 import { MapaSetores } from './painel/MapaSetores'
-import { PontosCegos } from './painel/PontosCegos'
-import { Ranking } from './painel/Ranking'
 import { Rodape } from './painel/Rodape'
-import { type EstadoRecurso, useRecurso } from './painel/useRecurso'
+import { useRecurso } from './painel/useRecurso'
 
 type AppProps = { http: HttpClient }
 
@@ -16,10 +15,7 @@ type AppProps = { http: HttpClient }
 function App({ http }: AppProps) {
   const alerta = useRecurso(fetchAlerta, http)
   const setores = useRecurso(fetchSetores, http)
-  const ranking = useRecurso(fetchRanking, http)
-  const pontosCegos = useRecurso(fetchPontosCegos, http)
   const [selecionado, setSelecionado] = useState<string | null>(null)
-  const setor = encontrarSetor(setores.dados, selecionado)
 
   return (
     <main className="painel">
@@ -37,18 +33,11 @@ function App({ http }: AppProps) {
           )}
         </Carregando>
         <aside className="lateral">
-          {setor ? (
-            <DetalheSetor setor={setor} aoFechar={() => setSelecionado(null)} />
-          ) : (
-            <>
-              <Carregando estado={ranking} nome="o ranking">
-                {(dados) => <Ranking setores={dados} aoSelecionar={setSelecionado} />}
-              </Carregando>
-              <Carregando estado={pontosCegos} nome="os pontos cegos">
-                {(dados) => <PontosCegos setores={dados} aoSelecionar={setSelecionado} />}
-              </Carregando>
-            </>
-          )}
+          <Lateral
+            http={http}
+            setor={encontrarSetor(setores.dados, selecionado)}
+            aoSelecionar={setSelecionado}
+          />
         </aside>
       </div>
       <Rodape dataReferencia={setores.dados?.data_referencia ?? null} />
@@ -64,23 +53,6 @@ function encontrarSetor(
   return (
     setores.features.find(({ properties }) => properties.cd_setor === cdSetor)?.properties ?? null
   )
-}
-
-type CarregandoProps<T> = {
-  estado: EstadoRecurso<T>
-  nome: string
-  children: (dados: T) => ReactNode
-}
-
-function Carregando<T>({ estado, nome, children }: CarregandoProps<T>) {
-  if (estado.erro)
-    return (
-      <p className="painel__aviso">
-        Falha ao carregar {nome}: {estado.erro}
-      </p>
-    )
-  if (!estado.dados) return <p className="painel__aviso">Carregando {nome}…</p>
-  return children(estado.dados)
 }
 
 export default App

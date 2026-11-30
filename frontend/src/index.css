@@ -426,3 +426,161 @@ body {
   border: 1px solid #e6c84d;
   border-radius: 999px;
 }
+
+.abas {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #e4e7eb;
+  border-radius: 8px;
+}
+
+.aba {
+  flex: 1;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #59636e;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.aba--ativa {
+  color: #1f2328;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+
+.plano__campos {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #59636e;
+}
+
+.campo input {
+  width: 110px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 16px;
+  color: #1f2328;
+  border: 1px solid #c9ced4;
+  border-radius: 6px;
+}
+
+.urgencia {
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.urgencia--baixa {
+  background: #e3f4e8;
+}
+
+.urgencia--moderada {
+  background: #fdf3c4;
+}
+
+.urgencia--alta {
+  background: #fde2c8;
+}
+
+.urgencia--critica {
+  color: #fff;
+  background: #d62828;
+}
+
+.plano__equipe h3 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+
+.plano__equipe ol,
+.plano__equipe ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.plano__setor {
+  display: block;
+  width: 100%;
+  padding: 2px 4px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.plano__setor:hover {
+  background: #f6f7f9;
+}
+
+.plano__linha {
+  display: flex;
+  gap: 8px;
+}
+
+.plano__linha strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plano__linha span {
+  margin-left: auto;
+  color: #bd0026;
+  font-weight: 600;
+}
+
+.plano__setor small {
+  display: block;
+  color: #59636e;
+}
+
+/* Telas de notebook (1366×768): faixa e lateral mais compactas para sobrar altura ao mapa. */
+@media (max-height: 820px) {
+  .painel {
+    gap: 8px;
+    padding: 8px 12px 10px;
+  }
+
+  .faixa__nivel,
+  .faixa__cartao {
+    padding: 8px 12px;
+  }
+
+  .faixa__destaque {
+    font-size: 22px;
+  }
+
+  .faixa__cartao svg {
+    height: 36px;
+  }
+
+  .lateral__bloco {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 1500px) {
+  .painel__corpo {
+    grid-template-columns: 1fr 420px;
+  }
+}

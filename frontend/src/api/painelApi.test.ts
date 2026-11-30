@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { fetchAlerta, fetchPontosCegos, fetchRanking, fetchSetores } from './painelApi'
+import {
+  fetchAlerta,
+  fetchPlanoSemana,
+  fetchPontosCegos,
+  fetchPontosEstrategicos,
+  fetchRanking,
+  fetchSetores,
+} from './painelApi'
 import type { Alerta, SetoresCollection, SetorProps } from './types'
 import { FakeHttpClient } from '../test/FakeHttpClient'
 
@@ -81,5 +88,24 @@ describe('fetchAlerta', () => {
 
     await expect(fetchAlerta(http)).resolves.toEqual(expected)
     expect(http.requestedPaths).toEqual(['/api/v1/alerta'])
+  })
+})
+
+describe('fetchPlanoSemana', () => {
+  it('repassa equipes e setores por equipe na query', async () => {
+    const path = '/api/v1/plano-semana?equipes=4&setores_por_equipe=3'
+    const http = new FakeHttpClient({ [path]: { equipes: [] } })
+
+    await expect(fetchPlanoSemana(http, 4, 3)).resolves.toEqual({ equipes: [] })
+    expect(http.requestedPaths).toEqual([path])
+  })
+})
+
+describe('fetchPontosEstrategicos', () => {
+  it('lê os pontos em /api/v1/pontos-estrategicos', async () => {
+    const vazio = { type: 'FeatureCollection', features: [] }
+    const http = new FakeHttpClient({ '/api/v1/pontos-estrategicos': vazio })
+
+    await expect(fetchPontosEstrategicos(http)).resolves.toEqual(vazio)
   })
 })

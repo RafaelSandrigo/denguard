@@ -1,5 +1,35 @@
 import type { HttpClient } from './httpClient'
-import type { Alerta, SetoresCollection, SetorProps } from './types'
+import type {
+  Alerta,
+  PlanoSemana,
+  PontosEstrategicosCollection,
+  SetoresCollection,
+  SetorProps,
+} from './types'
+
+/**
+ * Plano da semana gerado pela API a partir da view: setores por equipe, com os motivos.
+ *
+ * Exemplo: `const plano = await fetchPlanoSemana(new FetchHttpClient(), 4, 3)`
+ */
+export function fetchPlanoSemana(
+  http: HttpClient,
+  equipes: number,
+  setoresPorEquipe: number,
+): Promise<PlanoSemana> {
+  return http.getJson<PlanoSemana>(
+    `/api/v1/plano-semana?equipes=${equipes}&setores_por_equipe=${setoresPorEquipe}`,
+  )
+}
+
+/**
+ * Pontos estratégicos (borracharias, ferros-velhos...) em GeoJSON, com a situação da vistoria.
+ *
+ * Exemplo: `const pontos = await fetchPontosEstrategicos(new FetchHttpClient())`
+ */
+export function fetchPontosEstrategicos(http: HttpClient): Promise<PontosEstrategicosCollection> {
+  return http.getJson<PontosEstrategicosCollection>('/api/v1/pontos-estrategicos')
+}
 
 /**
  * Os setores mais prioritários, sem geometria, em ordem de ranking.
