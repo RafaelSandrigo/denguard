@@ -85,7 +85,9 @@ quantidade de linhas, mesmo no meio de um empate de `ranking`.
 
 ## GET /pontos-cegos
 
-Mesmas `properties`, filtrado por `ponto_cego = true`, ordenado por `risco_estrutural` desc.
+Mesmas `properties`, filtrado por `ponto_cego = true`, ordenado por `risco_estrutural` desc (empate:
+`cd_setor`). Mesmo envelope de `/ranking` (`{ "data_referencia": "...", "setores": [...] }`), sem `limite`:
+vêm todos os pontos cegos.
 
 ## GET /pontos-estrategicos?vencidos=true
 

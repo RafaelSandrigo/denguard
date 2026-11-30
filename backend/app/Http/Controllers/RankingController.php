@@ -3,14 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\RankingRequest;
-use App\Http\Resources\SetorPropertiesResource;
+use App\Http\Resources\SetorListEnvelope;
 use App\Models\PrioridadeSetor;
-use App\Queries\DataReferenciaQuery;
 use Illuminate\Http\JsonResponse;
 
 class RankingController extends Controller
 {
-    public function __construct(private readonly DataReferenciaQuery $dataReferencia) {}
+    public function __construct(private readonly SetorListEnvelope $envelope) {}
 
     /**
      * Lista os setores mais prioritários, sem geometria, em ordem de ranking; corta pelo limite mesmo num empate.
@@ -21,9 +20,6 @@ class RankingController extends Controller
     {
         $setores = PrioridadeSetor::query()->orderedByRanking()->limit($request->limite())->get();
 
-        return $this->contractJson([
-            'data_referencia' => $this->dataReferencia->current()->toIso8601ZuluString(),
-            'setores' => SetorPropertiesResource::collection($setores)->resolve($request),
-        ]);
+        return $this->contractJson($this->envelope->wrap($setores, $request));
     }
 }

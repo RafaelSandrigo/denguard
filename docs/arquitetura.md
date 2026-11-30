@@ -108,5 +108,6 @@ A configuração chega aos containers por variáveis de ambiente (`env_file`); o
 | GET | `/api/v1/user` | Usuário autenticado (Sanctum). |
 | GET | `/api/v1/setores` | Setores em GeoJSON com as colunas da view `prioridade_setor`. |
 | GET | `/api/v1/ranking` | Setores mais prioritários, sem geometria (`?limite=`, padrão 10). |
+| GET | `/api/v1/pontos-cegos` | Setores com risco alto e pouca cobertura, do maior risco ao menor. |
 
 Os endpoints de domínio a implementar estão em [docs/db/CONTRATO_API.md](db/CONTRATO_API.md).

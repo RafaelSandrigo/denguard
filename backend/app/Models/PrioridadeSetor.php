@@ -71,4 +71,17 @@ class PrioridadeSetor extends Model
     {
         $query->orderBy('prioridade_setor.ranking')->orderBy('prioridade_setor.cd_setor');
     }
+
+    /**
+     * Filtra os pontos cegos e ordena do maior risco estrutural ao menor; no empate, pelo código do setor.
+     *
+     * Exemplo: PrioridadeSetor::query()->blindSpots()->get()
+     */
+    #[Scope]
+    protected function blindSpots(Builder $query): void
+    {
+        $query->where('prioridade_setor.ponto_cego', true)
+            ->orderByDesc('prioridade_setor.risco_estrutural')
+            ->orderBy('prioridade_setor.cd_setor');
+    }
 }
