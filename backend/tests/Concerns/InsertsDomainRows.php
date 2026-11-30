@@ -68,6 +68,17 @@ trait InsertsDomainRows
         ]);
     }
 
+    protected function insertDenuncia(string $cdSetor, string $status): int
+    {
+        return DB::table('denuncias')->insertGetId([
+            'cd_setor' => $cdSetor,
+            'geom' => $this->point(-50.3450, -21.2950),
+            'descricao' => 'Água parada no quintal',
+            'status' => $status,
+            'origem' => 'cidadao',
+        ]);
+    }
+
     protected function point(float $lon, float $lat): Expression
     {
         return DB::raw(sprintf('ST_SetSRID(ST_MakePoint(%F, %F), 4326)', $lon, $lat));

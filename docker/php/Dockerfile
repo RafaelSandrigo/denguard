@@ -9,9 +9,12 @@ FROM php:8.5.12-fpm-alpine AS base
 ARG CONFIG_DIR
 
 # O opcache já vem embutido no PHP 8.5.
-RUN apk add --no-cache icu-libs libpq libzip \
+# gd recodifica as fotos enviadas (descarta EXIF e GPS); exif lê a orientação antes do descarte.
+RUN apk add --no-cache icu-libs libpq libzip libjpeg-turbo libpng libwebp \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev postgresql-dev libzip-dev linux-headers \
-    && docker-php-ext-install -j"$(nproc)" intl pdo_pgsql pcntl zip bcmath \
+        libjpeg-turbo-dev libpng-dev libwebp-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" intl pdo_pgsql pcntl zip bcmath gd exif \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && apk del .build-deps \

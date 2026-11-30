@@ -33,6 +33,8 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M18 | Os scripts da F2 usam `print` em vez de log estruturado. | Trocar por log em JSON, no padrão de `docs/convencoes.md`. | `etl/f2-cnpj/` |
 | M19 | Parâmetro vazio (`?vencidos=`, `?limite=`) gera a mensagem `inválido: empty`: o Laravel escreve `empty` fixo no `:input` de valor nulo. | Tratar o valor nulo no `ContractErrorRenderer` ou numa regra própria, escrevendo `vazio`. | `app/Http/Requests/` |
 | M20 | `.env.example` e `.env.local.example` definem `APP_TIMEZONE=America/Sao_Paulo`, mas `config/app.php` fixa `UTC`; a variável não tem efeito e confunde. | Remover `APP_TIMEZONE` dos exemplos (a API trabalha em UTC; o fuso do município fica em `DENGUARD_TIMEZONE`). | `config/app.php` |
+| M21 | As fotos dos focos ficam no disco `public` (`storage/app/public/focos`), mas nada as serve: o nginx manda `/storage` para a SPA e não há `storage:link`. | Quando o painel for exibir fotos, servir `/storage` no nginx (local e produção) a partir do volume `storage`, ou criar um endpoint. | `docker/web/`, `config/filesystems.php` |
+| M22 | Requisição acima de 20 MB (nginx e `post_max_size`) volta `413` fora do formato de erro do contrato (HTML do nginx ou `PostTooLargeException`). | Renderizar `PostTooLargeException` como `{erro, mensagem}` e, no nginx, uma página de erro JSON para `/api`. | `bootstrap/app.php`, `docker/web/` |
 
 ## Concluídas
 

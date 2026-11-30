@@ -181,6 +181,25 @@ Resposta `201`:
 { "id": 42, "cd_setor": "350650805000001", "setor": { "ranking": 2, "prioridade": 0.61 } }
 ```
 
+`setor` vem da view `prioridade_setor` depois de gravar, então o `ranking` e a `prioridade` já contam esta visita.
+
+- Booleano (`tem_foco`): `true`, `false`, `1` ou `0`.
+- `lat` entre -90 e 90 e `lon` entre -180 e 180. Fora dos setores, o erro sai em `lat` e em `lon`:
+  `"fora dos setores carregados: lat -21.4, lon -50.5; esperado ponto dentro de um setor"`.
+- `agente`: até 100 caracteres. `focos[i][quantidade]`: inteiro de 1 a 999.
+- Até 3 focos por visita (cabe no limite de 20 MB por requisição do nginx e do PHP).
+- Coerência, tudo `422`:
+  - `focos` é obrigatório com `tem_foco = true` e proibido com `tem_foco = false`;
+  - `tem_foco = true` só com `situacao = trabalhado`;
+  - `ponto_estrategico_id` só com `tipo_imovel = ponto_estrategico`, e o ponto precisa estar ativo e não ser MEI.
+    O `cd_setor` da visita vem da localização, mesmo que o ponto esteja em outro setor;
+  - `denuncia_id` precisa ser de uma denúncia `pendente`; a visita marca `status = vistoriada` e grava
+    `denuncias.visita_id`.
+- Foto: validada pelo conteúdo (não pela extensão), até 8000 px de lado. É recodificada no servidor, o que
+  descarta EXIF e GPS do celular; a orientação do EXIF é aplicada antes. Fica no disco `public` do Laravel em
+  `focos/<uuid>.<ext>`, e `focos.foto_path` guarda esse caminho. Nenhum endpoint devolve a foto por enquanto.
+- Tudo numa transação: se a gravação falhar, nada fica no banco e as fotos já salvas são apagadas.
+
 ## POST /denuncias
 
 `multipart/form-data`: `lat`, `lon`, `descricao` (até 500 caracteres), `foto` (opcional, mesmas regras). Limite: 5 por minuto por IP. Resposta `201` com `id` e `cd_setor`.
@@ -218,6 +237,12 @@ motivos.
 ```
 
 `422` validação, `404` não encontrado (`erro: "nao_encontrado"`, sem `campos`), `429` limite de taxa, `500` interno.
+
+No `429`, com o cabeçalho `Retry-After` (segundos):
+
+```json
+{ "erro": "limite_taxa", "mensagem": "Limite de requisições excedido; tente de novo em 60 segundos." }
+```
 
 No `422`, `erro` é `validacao`, `mensagem` lista os campos com problema e cada mensagem de `campos` traz o
 valor recebido e o formato esperado:

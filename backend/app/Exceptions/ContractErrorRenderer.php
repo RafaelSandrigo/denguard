@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 
@@ -31,5 +32,21 @@ class ContractErrorRenderer
     public function notFound(string $mensagem): JsonResponse
     {
         return response()->json(['erro' => 'nao_encontrado', 'mensagem' => $mensagem], 404);
+    }
+
+    /**
+     * Responde 429 no formato do contrato, mantendo os cabeçalhos Retry-After e X-RateLimit-*.
+     *
+     * Exemplo: $renderer->tooManyRequests($exception) -> {"erro":"limite_taxa","mensagem":"Limite de requisições excedido; ..."}
+     */
+    public function tooManyRequests(ThrottleRequestsException $exception): JsonResponse
+    {
+        $headers = $exception->getHeaders();
+        $retryAfter = $headers['Retry-After'] ?? 60;
+
+        return response()->json([
+            'erro' => 'limite_taxa',
+            'mensagem' => "Limite de requisições excedido; tente de novo em {$retryAfter} segundos.",
+        ], 429, $headers);
     }
 }

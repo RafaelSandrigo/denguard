@@ -111,5 +111,6 @@ A configuração chega aos containers por variáveis de ambiente (`env_file`); o
 | GET | `/api/v1/pontos-cegos` | Setores com risco alto e pouca cobertura, do maior risco ao menor. |
 | GET | `/api/v1/pontos-estrategicos` | Pontos estratégicos sem MEI em GeoJSON, com a situação de vistoria (`?vencidos=`). |
 | GET | `/api/v1/alerta` | Alerta InfoDengue mais recente de Birigui, histórico de 12 semanas e previsão do tempo. |
+| POST | `/api/v1/visitas` | Registra visita de campo com focos e fotos (sem EXIF); devolve ranking e prioridade do setor. |
 
 Os endpoints de domínio a implementar estão em [docs/db/CONTRATO_API.md](db/CONTRATO_API.md).
