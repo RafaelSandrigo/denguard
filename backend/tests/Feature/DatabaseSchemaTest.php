@@ -2,13 +2,14 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Concerns\InsertsDomainRows;
 use Tests\TestCase;
 
 class DatabaseSchemaTest extends TestCase
 {
+    use InsertsDomainRows;
     use RefreshDatabase;
 
     private const VERIFICATION_SQL_PATH = '../docs/db/03_testes.sql';
@@ -78,21 +79,6 @@ class DatabaseSchemaTest extends TestCase
         $this->insertSetor('350650805000003', 'Setor Jardim', -50.3300, 4, '0.2000');
     }
 
-    private function insertSetor(string $cdSetor, string $rotulo, float $westLon, int $domicilios, string $risco): void
-    {
-        DB::table('setores')->insert([
-            'cd_setor' => $cdSetor,
-            'rotulo' => $rotulo,
-            'geom' => DB::raw(sprintf('ST_Multi(ST_MakeEnvelope(%F, -21.3000, %F, -21.2900, 4326))', $westLon, $westLon + 0.01)),
-            'domicilios' => $domicilios,
-            'area_km2' => '1.1500',
-            'pct_agua_inadequada' => '0.1000',
-            'pct_lixo_sem_coleta' => '0.0500',
-            'densidade_hab_km2' => '350.00',
-            'risco_estrutural' => $risco,
-        ]);
-    }
-
     private function insertPontoEstrategico(): void
     {
         DB::table('pontos_estrategicos')->insert([
@@ -139,10 +125,5 @@ class DatabaseSchemaTest extends TestCase
             'casos_est' => '12.50',
             'rt' => '1.2000',
         ]);
-    }
-
-    private function point(float $lon, float $lat): Expression
-    {
-        return DB::raw(sprintf('ST_SetSRID(ST_MakePoint(%F, %F), 4326)', $lon, $lat));
     }
 }

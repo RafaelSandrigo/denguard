@@ -34,7 +34,10 @@ Base: `/api/v1`. JSON em `snake_case`. Datas em ISO 8601 UTC. Coordenadas em WGS
 
 ## GET /setores
 
-GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `prioridade_setor`.
+GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `prioridade_setor`, exceto
+`data_referencia`, que vem uma vez só no topo da coleção. Coordenadas da geometria com 6 casas decimais
+(~10 cm). Features em ordem de `ranking` (empate: `cd_setor`). Números decimais saem sempre como número
+(`0.0`, não `"0.0000"`); `indice_foco_30d` é `null` quando não houve imóvel trabalhado em 30 dias.
 
 ```json
 {
