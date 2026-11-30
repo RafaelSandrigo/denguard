@@ -22,4 +22,14 @@ class ContractErrorRenderer
             'campos' => $campos,
         ], 422);
     }
+
+    /**
+     * Responde 404 no formato do contrato, sem campos: {erro: "nao_encontrado", mensagem}.
+     *
+     * Exemplo: $renderer->notFound('Nenhum alerta carregado para o município 3506508.')
+     */
+    public function notFound(string $mensagem): JsonResponse
+    {
+        return response()->json(['erro' => 'nao_encontrado', 'mensagem' => $mensagem], 404);
+    }
 }

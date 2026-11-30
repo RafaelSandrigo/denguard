@@ -32,6 +32,17 @@ Base: `/api/v1`. JSON em `snake_case`. Datas em ISO 8601 UTC. Coordenadas em WGS
 
 `tendencia`: `subindo` se `rt > 1` nas 2 últimas semanas, `caindo` se `rt < 1` nas 2 últimas, senão `estavel`. Histórico das últimas 12 semanas. `nivel`: 1 verde, 2 amarelo, 3 laranja, 4 vermelho.
 
+- Município fixo, sem parâmetro: Birigui (`3506508`), configurado em `config/denguard.php`.
+- `historico`: as 12 semanas **anteriores** à atual (a atual não entra), da mais recente para a mais antiga;
+  menos itens se houver menos semanas carregadas.
+- `previsao`: de hoje em diante (hoje no fuso do município, `America/Sao_Paulo`), em ordem de `data`.
+- `casos_est`, `rt`, `temp_min`, `temp_max` e `precip_mm` podem ser `null`.
+- Sem nenhum alerta carregado para o município: `404`.
+
+```json
+{ "erro": "nao_encontrado", "mensagem": "Nenhum alerta carregado para o município 3506508." }
+```
+
 ## GET /setores
 
 GeoJSON `FeatureCollection`. Cada `properties` traz todas as colunas da view `prioridade_setor`, exceto
@@ -185,7 +196,7 @@ Gerado por template a partir da view. Sem IA.
 { "erro": "validacao", "mensagem": "texto legível", "campos": { "lat": ["obrigatório"] } }
 ```
 
-`422` validação, `429` limite de taxa, `500` interno.
+`422` validação, `404` não encontrado (`erro: "nao_encontrado"`, sem `campos`), `429` limite de taxa, `500` interno.
 
 No `422`, `erro` é `validacao`, `mensagem` lista os campos com problema e cada mensagem de `campos` traz o
 valor recebido e o formato esperado:

@@ -32,6 +32,7 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M17 | O `geocodificar.py` chama o Nominatim direto e não dá para testar sem rede. | Isolar o cliente atrás de uma interface e usar um fake nos testes, como na F3. | `etl/f2-cnpj/geocodificar.py` |
 | M18 | Os scripts da F2 usam `print` em vez de log estruturado. | Trocar por log em JSON, no padrão de `docs/convencoes.md`. | `etl/f2-cnpj/` |
 | M19 | Parâmetro vazio (`?vencidos=`, `?limite=`) gera a mensagem `inválido: empty`: o Laravel escreve `empty` fixo no `:input` de valor nulo. | Tratar o valor nulo no `ContractErrorRenderer` ou numa regra própria, escrevendo `vazio`. | `app/Http/Requests/` |
+| M20 | `.env.example` e `.env.local.example` definem `APP_TIMEZONE=America/Sao_Paulo`, mas `config/app.php` fixa `UTC`; a variável não tem efeito e confunde. | Remover `APP_TIMEZONE` dos exemplos (a API trabalha em UTC; o fuso do município fica em `DENGUARD_TIMEZONE`). | `config/app.php` |
 
 ## Concluídas
 
