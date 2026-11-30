@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AlertaController;
+use App\Http\Controllers\DenunciaController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PlanoSemanaController;
 use App\Http\Controllers\PontoCegoController;
@@ -20,6 +21,8 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/alerta', AlertaController::class);
     Route::get('/plano-semana', PlanoSemanaController::class);
     Route::post('/visitas', VisitaController::class)->middleware('throttle:visitas');
+    Route::get('/denuncias', [DenunciaController::class, 'index']);
+    Route::post('/denuncias', [DenunciaController::class, 'store'])->middleware('throttle:denuncias');
 
     Route::get('/user', fn (Request $request) => $request->user())->middleware('auth:sanctum');
 });

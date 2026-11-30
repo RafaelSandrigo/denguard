@@ -202,7 +202,62 @@ Resposta `201`:
 
 ## POST /denuncias
 
-`multipart/form-data`: `lat`, `lon`, `descricao` (até 500 caracteres), `foto` (opcional, mesmas regras). Limite: 5 por minuto por IP. Resposta `201` com `id` e `cd_setor`.
+Rota pública, sem login, para o cidadão. `multipart/form-data`. Limite por IP: 5 por minuto e 30 por hora
+(`config/denguard.php`); acima disso, `429`.
+
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| `lat`, `lon` | número | sim |
+| `descricao` | texto, 1 a 500 caracteres | sim |
+| `foto` | arquivo | não |
+
+Resposta `201`:
+
+```json
+{ "id": 49, "cd_setor": "350650805000001" }
+```
+
+- `lat`/`lon`: mesmas regras e mesmos erros de `POST /visitas`. `cd_setor` é calculado com `ST_Contains`; fora dos
+  setores carregados, `422` em `lat` e em `lon`.
+- `descricao`: só com espaços conta como ausente (`obrigatório`). Acima de 500 caracteres:
+  `"inválido: texto com mais de 500 caracteres; esperado até 500"`. Texto fora de UTF-8 (ex.: Latin-1):
+  `"inválido: texto com codificação inválida; esperado UTF-8"`.
+- O servidor define `status = pendente`, `origem = cidadao` e `criado_em = now()`; nada disso vem do cliente.
+- **Privacidade:** a API não pede nem guarda nome, telefone ou e-mail. Telefones e e-mails escritos na `descricao`
+  são trocados por `[telefone removido]` e `[e-mail removido]` antes de gravar.
+- Foto: mesmas regras da foto de foco em `POST /visitas` (conteúdo `jpeg`, `png` ou `webp`, até 5 MB e 8000 px de
+  lado, recodificada sem EXIF nem GPS). Fica no disco `public` em `denuncias/<uuid>.<ext>`; `denuncias.foto_path`
+  guarda o caminho. Se a gravação falhar, a foto é apagada.
+- A denúncia vira `vistoriada` só por `POST /visitas` com `denuncia_id`.
+
+## GET /denuncias?status=pendente
+
+GeoJSON `FeatureCollection` de pontos, em ordem de `id`, coordenadas com 6 casas decimais. Serve ao painel e ao app
+de campo, que precisa do `id` para informar `denuncia_id` em `POST /visitas`.
+
+```json
+{
+  "type": "FeatureCollection",
+  "features": [{
+    "type": "Feature",
+    "geometry": { "type": "Point", "coordinates": [-50.345, -21.295] },
+    "properties": {
+      "id": 49,
+      "cd_setor": "350650805000001",
+      "descricao": "Pneu com água parada no terreno",
+      "status": "pendente",
+      "criado_em": "2026-11-29T18:30:00Z",
+      "tem_foto": true
+    }
+  }]
+}
+```
+
+- `status=pendente` ou `status=vistoriada` filtra; sem o parâmetro, vêm todas. Outro valor: `422`
+  (`"inválido: aberta; esperado pendente ou vistoriada"`).
+- A foto não sai (só `tem_foto`): nenhum endpoint serve fotos por enquanto. `origem`, `visita_id` e `foto_path`
+  não saem.
+- `cd_setor` pode ser `null` (denúncia fora dos setores carregados, só possível na carga de dados).
 
 ## GET /plano-semana?equipes=4&setores_por_equipe=4
 

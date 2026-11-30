@@ -11,30 +11,29 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
-class FocoPhotoStore
+class PhotoStore
 {
     public function __construct(
         private readonly PhotoSanitizer $sanitizer,
         private readonly FilesystemFactory $filesystems,
         #[Config('denguard.fotos.disco')] private readonly string $diskName,
-        #[Config('denguard.fotos.pasta')] private readonly string $folder,
     ) {}
 
     /**
-     * Grava as fotos sem metadados e devolve o caminho de cada uma (null onde não houve foto).
+     * Grava as fotos sem metadados na pasta pedida e devolve o caminho de cada uma (null onde não houve foto).
      * Se uma falhar, apaga as já gravadas antes de repassar o erro.
      *
-     * Exemplo: $store->storeAll([$foto, null]) // ['focos/0b6e...-4f2a.jpg', null]
+     * Exemplo: $store->storeAll([$foto, null], 'focos') // ['focos/0b6e...-4f2a.jpg', null]
      *
      * @param  list<UploadedFile|null>  $fotos
      * @return list<string|null>
      */
-    public function storeAll(array $fotos): array
+    public function storeAll(array $fotos, string $folder): array
     {
         $paths = [];
         try {
             foreach ($fotos as $foto) {
-                $paths[] = $foto === null ? null : $this->store($foto);
+                $paths[] = $foto === null ? null : $this->store($foto, $folder);
             }
         } catch (Throwable $exception) {
             $this->delete($paths);
@@ -56,9 +55,9 @@ class FocoPhotoStore
         $this->disk()->delete(array_values(array_filter($paths)));
     }
 
-    private function store(UploadedFile $foto): string
+    private function store(UploadedFile $foto, string $folder): string
     {
-        $path = "{$this->folder}/".Str::uuid().'.'.$foto->extension();
+        $path = "{$folder}/".Str::uuid().'.'.$foto->extension();
 
         if (! $this->disk()->put($path, $this->sanitizer->sanitize($foto))) {
             throw new RuntimeException("Falha ao gravar a foto em {$this->diskName}:{$path}; esperado disco gravável.");

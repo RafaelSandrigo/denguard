@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Concerns\BuildsPhotos;
 use Tests\Concerns\InsertsDomainRows;
 use Tests\TestCase;
 
 class VisitaStoreTest extends TestCase
 {
+    use BuildsPhotos;
     use InsertsDomainRows;
     use RefreshDatabase;
 
@@ -261,18 +263,5 @@ class VisitaStoreTest extends TestCase
     private function onlyVisitaId(): int
     {
         return (int) DB::table('visitas')->sole()->id;
-    }
-
-    private function jpegWithExif(int $width, int $height, int $orientation): string
-    {
-        ob_start();
-        imagejpeg(imagecreatetruecolor($width, $height));
-        $jpeg = (string) ob_get_clean();
-
-        $tiff = 'II'.pack('vV', 42, 8).pack('v', 1).pack('vvV', 0x0112, 3, 1).pack('vv', $orientation, 0).pack('V', 0);
-        $payload = "Exif\0\0".$tiff.'GPS-SECRETO';
-        $app1 = "\xFF\xE1".pack('n', strlen($payload) + 2).$payload;
-
-        return substr($jpeg, 0, 2).$app1.substr($jpeg, 2);
     }
 }

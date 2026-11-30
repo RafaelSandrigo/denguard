@@ -2,16 +2,20 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\LocatesInSetor;
+use App\Http\Requests\Concerns\ValidatesPhoto;
 use App\Queries\SetorAtPointQuery;
 use Illuminate\Container\Attributes\Config;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use LogicException;
 
 class VisitaStoreRequest extends FormRequest
 {
+    use LocatesInSetor;
+    use ValidatesPhoto;
+
     private const TIPOS_IMOVEL = ['residencia', 'comercio', 'terreno_baldio', 'ponto_estrategico', 'outro'];
 
     private const SITUACOES = ['trabalhado', 'fechado', 'recusado'];
@@ -24,21 +28,17 @@ class VisitaStoreRequest extends FormRequest
 
     private const MAX_QUANTIDADE = 999;
 
-    private ?string $cdSetor = null;
-
     /**
      * Regras do POST /visitas (contrato e coerência entre campos); a foto é validada pelo conteúdo, não pelo nome.
      *
      * Exemplo: POST /api/v1/visitas com lat, lon, tipo_imovel, situacao, tem_foco, agente e focos[0][tipo_deposito]
      *
-     * @param  array{max_kb: int, max_px: int}  $fotos
      * @return array<string, list<mixed>>
      */
-    public function rules(#[Config('denguard.visitas.max_focos')] int $maxFocos, #[Config('denguard.fotos')] array $fotos): array
+    public function rules(#[Config('denguard.visitas.max_focos')] int $maxFocos): array
     {
         return [
-            'lat' => ['bail', 'required', 'numeric', 'between:-90,90'],
-            'lon' => ['bail', 'required', 'numeric', 'between:-180,180'],
+            ...$this->locationRules(),
             'tipo_imovel' => ['required', Rule::in(self::TIPOS_IMOVEL)],
             'situacao' => ['required', Rule::in(self::SITUACOES)],
             'tem_foco' => ['bail', 'required', Rule::in([...self::VERDADEIROS, 'false', '0']), 'declined_if:situacao,fechado,recusado'],
@@ -50,10 +50,7 @@ class VisitaStoreRequest extends FormRequest
             'focos' => ['bail', 'required_if:tem_foco,true,1', 'prohibited_unless:tem_foco,true,1', 'list', "max:{$maxFocos}"],
             'focos.*.tipo_deposito' => ['required', Rule::in(self::TIPOS_DEPOSITO)],
             'focos.*.quantidade' => ['nullable', 'integer', 'between:1,'.self::MAX_QUANTIDADE],
-            'focos.*.foto' => [
-                'bail', 'file', 'mimes:jpg,jpeg,png,webp', "max:{$fotos['max_kb']}",
-                "dimensions:max_width={$fotos['max_px']},max_height={$fotos['max_px']}",
-            ],
+            'focos.*.foto' => $this->photoRules(),
             'denuncia_id' => ['bail', 'integer', Rule::exists('denuncias', 'id')->where('status', 'pendente')],
         ];
     }
@@ -67,19 +64,12 @@ class VisitaStoreRequest extends FormRequest
      */
     public function messages(): array
     {
-        $maxMb = intdiv((int) config('denguard.fotos.max_kb'), 1024);
-        $maxPx = (int) config('denguard.fotos.max_px');
-        $foto = "esperado jpeg, png ou webp de até {$maxMb} MB";
-        $lat = 'inválido: :input; esperado número entre -90 e 90';
-        $lon = 'inválido: :input; esperado número entre -180 e 180';
         $quantidade = 'inválido: :input; esperado inteiro entre 1 e '.self::MAX_QUANTIDADE;
 
         return [
             'required' => 'obrigatório',
-            'lat.numeric' => $lat,
-            'lat.between' => $lat,
-            'lon.numeric' => $lon,
-            'lon.between' => $lon,
+            ...$this->locationMessages(),
+            ...$this->photoMessages('focos.*.foto'),
             'tipo_imovel.in' => 'inválido: :input; esperado residencia, comercio, terreno_baldio, ponto_estrategico ou outro',
             'situacao.in' => 'inválido: :input; esperado trabalhado, fechado ou recusado',
             'tem_foco.in' => 'inválido: :input; esperado true ou false',
@@ -97,11 +87,6 @@ class VisitaStoreRequest extends FormRequest
             'focos.*.tipo_deposito.in' => 'inválido: :input; esperado A1, A2, B, C, D1, D2 ou E',
             'focos.*.quantidade.integer' => $quantidade,
             'focos.*.quantidade.between' => $quantidade,
-            'focos.*.foto.uploaded' => "inválido: o envio do arquivo falhou; {$foto}",
-            'focos.*.foto.file' => "inválido: não é arquivo; {$foto}",
-            'focos.*.foto.mimes' => "inválido: arquivo não é jpeg, png ou webp; {$foto}",
-            'focos.*.foto.max' => "inválido: arquivo maior que {$maxMb} MB; {$foto}",
-            'focos.*.foto.dimensions' => "inválido: imagem com mais de {$maxPx} px de lado; esperado até {$maxPx} px",
             'denuncia_id.integer' => 'inválido: :input; esperado número inteiro',
             'denuncia_id.exists' => 'inválido: :input; esperado id de denúncia pendente',
         ];
@@ -116,29 +101,7 @@ class VisitaStoreRequest extends FormRequest
      */
     public function after(SetorAtPointQuery $setores): array
     {
-        return [function (Validator $validator) use ($setores): void {
-            if ($validator->errors()->hasAny(['lat', 'lon'])) {
-                return;
-            }
-
-            $this->cdSetor = $setores->find($this->float('lat'), $this->float('lon'));
-            if ($this->cdSetor !== null) {
-                return;
-            }
-
-            $mensagem = "fora dos setores carregados: lat {$this->input('lat')}, lon {$this->input('lon')}; esperado ponto dentro de um setor";
-            $validator->errors()->add('lat', $mensagem)->add('lon', $mensagem);
-        }];
-    }
-
-    /**
-     * Setor que contém a visita, calculado na validação.
-     *
-     * Exemplo: $request->cdSetor() // "350650805000001"
-     */
-    public function cdSetor(): string
-    {
-        return $this->cdSetor ?? throw new LogicException('cdSetor() chamado antes da validação; esperado request validado.');
+        return [$this->ensureInsideSetor($setores)];
     }
 
     /**

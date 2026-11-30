@@ -21,9 +21,19 @@ return [
         'max_focos' => 3,
     ],
 
+    // Rota pública, sem login: o limite por minuto é o do contrato; o por hora barra o spam lento do mesmo IP.
+    'denuncias' => [
+        'limite_por_minuto' => 5,
+        'limite_por_hora' => 30,
+        'max_descricao' => 500,
+    ],
+
     'fotos' => [
         'disco' => 'public',
-        'pasta' => 'focos',
+        'pastas' => [
+            'focos' => 'focos',
+            'denuncias' => 'denuncias',
+        ],
         'max_kb' => 5120,
         'max_px' => 8000,
         'qualidade' => 85,

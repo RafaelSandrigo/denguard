@@ -32,5 +32,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('visitas', fn (Request $request): Limit => Limit::perMinute(
             (int) config('denguard.visitas.limite_por_minuto'),
         )->by((string) $request->ip()));
+
+        // Dois limites na mesma rota precisam de chaves distintas, senão dividem o mesmo contador.
+        RateLimiter::for('denuncias', fn (Request $request): array => [
+            Limit::perMinute((int) config('denguard.denuncias.limite_por_minuto'))->by('minuto:'.$request->ip()),
+            Limit::perHour((int) config('denguard.denuncias.limite_por_hora'))->by('hora:'.$request->ip()),
+        ]);
     }
 }

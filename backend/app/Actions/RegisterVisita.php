@@ -5,15 +5,20 @@ namespace App\Actions;
 use App\Http\Requests\VisitaStoreRequest;
 use App\Models\Denuncia;
 use App\Models\Visita;
-use App\Services\FocoPhotoStore;
+use App\Queries\PointExpression;
+use App\Services\PhotoStore;
 use Carbon\CarbonImmutable;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Database\ConnectionInterface;
-use Illuminate\Database\Query\Expression;
 use Throwable;
 
 class RegisterVisita
 {
-    public function __construct(private readonly ConnectionInterface $database, private readonly FocoPhotoStore $photos) {}
+    public function __construct(
+        private readonly ConnectionInterface $database,
+        private readonly PhotoStore $photos,
+        #[Config('denguard.fotos.pastas.focos')] private readonly string $fotoFolder,
+    ) {}
 
     /**
      * Grava a visita de campo (hora do servidor), os focos com as fotos e, se houver, atende a denúncia.
@@ -24,7 +29,7 @@ class RegisterVisita
     public function handle(VisitaStoreRequest $request): Visita
     {
         $focos = $request->focos();
-        $fotoPaths = $this->photos->storeAll(array_column($focos, 'foto'));
+        $fotoPaths = $this->photos->storeAll(array_column($focos, 'foto'), $this->fotoFolder);
 
         try {
             $visita = $this->database->transaction(fn (): Visita => $this->insert($request, $focos, $fotoPaths));
@@ -40,7 +45,7 @@ class RegisterVisita
     {
         $visita = Visita::query()->create([
             ...$request->visitaAttributes(),
-            'geom' => $this->point($request->float('lat'), $request->float('lon')),
+            'geom' => PointExpression::fromLatLon($request->float('lat'), $request->float('lon')),
             'visitado_em' => CarbonImmutable::now(),
             'origem' => 'campo',
         ]);
@@ -63,10 +68,5 @@ class RegisterVisita
         }
 
         Denuncia::query()->pendente()->whereKey($denunciaId)->update(['status' => 'vistoriada', 'visita_id' => $visita->id]);
-    }
-
-    private function point(float $lat, float $lon): Expression
-    {
-        return new Expression(sprintf('ST_SetSRID(ST_MakePoint(%.8F, %.8F), 4326)', $lon, $lat));
     }
 }
