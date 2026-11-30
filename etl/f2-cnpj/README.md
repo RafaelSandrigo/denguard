@@ -36,7 +36,7 @@ O que cada um faz:
 
 - `filtrar.py`: lê os ZIPs e separa as empresas ativas de Birigui com CNAE da lista.
 - `geocodificar.py`: transforma o endereço em latitude e longitude usando o Nominatim (OpenStreetMap). Faz 1 consulta por segundo, que é a regra do serviço, e guarda as respostas em cache para não repetir.
-- `montar_csv.py`: calcula o setor de cada ponto com os setores da F1 (`etl/f1-ibge/saida/setores_birigui.geojson`), troca o CNPJ pelo `id_externo`, tira endereço e coordenada dos MEIs, junta os pontos do `manuais.csv` e gera o CSV final.
+- `montar_csv.py`: calcula o setor de cada ponto com os setores da F1 (`etl/f1-ibge/saida/setores_birigui.geojson`), marca `ativo = false` quem fica fora dos setores, troca o CNPJ pelo `id_externo`, tira endereço e coordenada dos MEIs, junta os pontos do `manuais.csv` e gera o CSV final.
 - `carregar.py`: grava no banco.
 
 Os arquivos intermediários ficam em `saida/` e não vão para o Git, porque têm CNPJ e endereço de MEI.
@@ -82,10 +82,13 @@ Os arquivos intermediários ficam em `saida/` e não vão para o Git, porque tê
 
 | No banco | Quantidade |
 |---|---|
-| No mapa (empresas e cemitérios) | 68 |
-| MEI, só na contagem do setor | 261 |
-| Com setor | 323 |
-| Sem setor (zona rural, fora dos setores da F1) | 6 |
+| Ativos (com setor) | 323 |
+| No mapa (empresas e cemitérios ativos) | 65 |
+| MEI ativos, só na contagem do setor | 258 |
+| Inativos: sem setor (zona rural, fora dos setores da F1) | 6 (3 empresas e 3 MEI) |
+
+Ponto sem setor sai com `ativo = false` no `montar_csv.py`: fica no banco, mas não aparece no mapa nem conta
+no ranking. O `carregar.py` imprime `ativos: 323`, `mei: 261` (inclui os 3 inativos) e `no mapa: 65`.
 
 Por categoria: lava_rapido 107, desmanche 72, pneus 43, borracharia 39, sucata_reciclagem 36, outro 27, cemiterio 5.
 

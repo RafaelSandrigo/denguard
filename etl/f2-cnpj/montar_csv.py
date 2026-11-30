@@ -55,8 +55,13 @@ def setor_de(setores, lat, lon):
     return next((cd for cd, poligono in setores if poligono.covers(ponto)), "")
 
 
+def ativo_pelo_setor(cd_setor):
+    return "true" if cd_setor else "false"
+
+
 def ponto_cnpj(l, lat, lon, precisao, chave, setores):
     mei = l["natureza_juridica"] == NATUREZA_MEI
+    cd_setor = setor_de(setores, lat, lon)
     return {
         "id_externo": gerar_id(chave, l["cnpj"]),
         "nome": l["cnae_descricao"] if mei else (l["nome_fantasia"] or l["cnae_descricao"]),
@@ -67,15 +72,16 @@ def ponto_cnpj(l, lat, lon, precisao, chave, setores):
         "lat": "" if mei else f"{float(lat):.6f}",
         "lon": "" if mei else f"{float(lon):.6f}",
         "precisao_geo": precisao,
-        "cd_setor": setor_de(setores, lat, lon),
+        "cd_setor": cd_setor,
         "mei": "true" if mei else "false",
-        "ativo": "true",
+        "ativo": ativo_pelo_setor(cd_setor),
     }
 
 
 def ponto_manual(m, chave, setores):
     if m["categoria"] not in CATEGORIAS or not m["nome"].strip() or not dentro(m["lat"], m["lon"]):
         sys.exit(f"Linha manual inválida: {m}")
+    cd_setor = setor_de(setores, m["lat"], m["lon"])
     return {
         "id_externo": gerar_id(chave, "manual:" + m["nome"].strip()),
         "nome": m["nome"].strip(),
@@ -86,9 +92,9 @@ def ponto_manual(m, chave, setores):
         "lat": f"{float(m['lat']):.6f}",
         "lon": f"{float(m['lon']):.6f}",
         "precisao_geo": "manual",
-        "cd_setor": setor_de(setores, m["lat"], m["lon"]),
+        "cd_setor": cd_setor,
         "mei": "false",
-        "ativo": "true",
+        "ativo": ativo_pelo_setor(cd_setor),
     }
 
 
@@ -129,7 +135,7 @@ def main():
 
     print(f"pontos: {len(pontos)}  sem geocodigo: {len(pendentes)}")
     print(f"mei (fora do mapa): {sum(p['mei'] == 'true' for p in pontos)}")
-    print(f"sem setor: {sum(not p['cd_setor'] for p in pontos)}")
+    print(f"sem setor (inativos): {sum(not p['cd_setor'] for p in pontos)}")
     for campo in ("categoria", "precisao_geo", "origem"):
         print(campo, dict(Counter(p[campo] for p in pontos)))
 
