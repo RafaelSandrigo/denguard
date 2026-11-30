@@ -2,20 +2,26 @@
 
 namespace App\Http\Requests\Concerns;
 
+use App\Rules\MaxPhotoMegapixels;
+
 /**
  * Regras e mensagens da foto enviada pelo celular (foco, denúncia): validada pelo conteúdo, não pela extensão.
  */
 trait ValidatesPhoto
 {
     /**
-     * @return list<string>
+     * @return list<string|MaxPhotoMegapixels>
      */
     protected function photoRules(): array
     {
         $maxKb = (int) config('denguard.fotos.max_kb');
         $maxPx = (int) config('denguard.fotos.max_px');
+        $maxMegapixels = (int) config('denguard.fotos.max_megapixels');
 
-        return ['bail', 'file', 'mimes:jpg,jpeg,png,webp', "max:{$maxKb}", "dimensions:max_width={$maxPx},max_height={$maxPx}"];
+        return [
+            'bail', 'file', 'mimes:jpg,jpeg,png,webp', "max:{$maxKb}", "dimensions:max_width={$maxPx},max_height={$maxPx}",
+            new MaxPhotoMegapixels($maxMegapixels),
+        ];
     }
 
     /**

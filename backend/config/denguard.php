@@ -36,6 +36,9 @@ return [
         ],
         'max_kb' => 5120,
         'max_px' => 8000,
+        // O GD abre a foto inteira na memória (4 bytes por pixel, x2 ao girar): 16 MP cabem folgados nos 256 MB
+        // do PHP e cobrem a foto padrão de celular (12 MP). Acima disso, 422 em vez de estourar a memória.
+        'max_megapixels' => 16,
         'qualidade' => 85,
     ],
 
