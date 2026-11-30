@@ -113,7 +113,17 @@ GeoJSON `FeatureCollection` de pontos.
 }
 ```
 
-`vencido`: sem visita ou última visita há mais de 15 dias da `data_referencia`.
+`vencido`: sem visita ou última visita há mais de 15 dias da `data_referencia` (a mesma regra de `pe_vencidos`
+na view).
+
+- Coleção: `{ "type": "FeatureCollection", "data_referencia": "2026-11-29T18:00:00Z", "features": [...] }`,
+  em ordem de `id`, coordenadas com 6 casas decimais.
+- Só pontos com `ativo = true` e `mei = false`. MEI não tem endereço nem coordenada (privacidade) e só conta
+  em `pe_total`/`pe_vencidos` do setor. `id_externo` e `mei` nunca saem na API.
+- `vencidos=true`: só os vencidos; `vencidos=false`: só os em dia; sem o parâmetro: todos. Outro valor: `422`.
+- `ultima_visita`: ISO 8601 UTC ou `null`. `dias_sem_vistoria`: dias inteiros (arredondados para baixo) entre
+  `ultima_visita` e `data_referencia`; `null` se nunca houve visita.
+- Ponto fora dos setores carregados: `cd_setor: null`.
 
 ## POST /visitas
 

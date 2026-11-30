@@ -36,6 +36,38 @@ trait InsertsDomainRows
         ]);
     }
 
+    /**
+     * @param  array<string, string|bool|Expression|null>  $overrides
+     */
+    protected function insertPontoEstrategicoWith(array $overrides): int
+    {
+        return DB::table('pontos_estrategicos')->insertGetId([
+            'id_externo' => hash('sha256', uniqid('pe', true)),
+            'nome' => 'Borracharia Teste',
+            'categoria' => 'borracharia',
+            'cnae' => '4520006',
+            'origem' => 'cnpj',
+            'endereco' => 'Rua Teste, 123',
+            'geom' => $this->point(-50.3450, -21.2950),
+            'precisao_geo' => 'endereco',
+            ...$overrides,
+        ]);
+    }
+
+    protected function insertVisitaPontoEstrategico(int $pontoEstrategicoId, string $cdSetor, string $visitadoEm): void
+    {
+        DB::table('visitas')->insert([
+            'cd_setor' => $cdSetor,
+            'ponto_estrategico_id' => $pontoEstrategicoId,
+            'tipo_imovel' => 'ponto_estrategico',
+            'situacao' => 'trabalhado',
+            'agente' => 'Agente Teste',
+            'geom' => $this->point(-50.3450, -21.2950),
+            'visitado_em' => $visitadoEm,
+            'origem' => 'campo',
+        ]);
+    }
+
     protected function point(float $lon, float $lat): Expression
     {
         return DB::raw(sprintf('ST_SetSRID(ST_MakePoint(%F, %F), 4326)', $lon, $lat));
