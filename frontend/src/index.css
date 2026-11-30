@@ -189,7 +189,23 @@ body {
   list-style: none;
 }
 
+.ranking__item,
+.cego {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+}
+
+.ranking__item:hover,
+.cego:hover {
+  background: #f6f7f9;
+}
+
 .ranking__item {
+  width: 100%;
+  border: 0;
   display: grid;
   grid-template-columns: 32px 1fr 64px;
   align-items: center;
@@ -284,21 +300,110 @@ body {
   border-radius: 6px;
 }
 
-.cego dl {
+.cego__dados {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0 8px;
-  margin: 6px 0 0;
+  margin-top: 6px;
 }
 
-.cego dt {
+.cego__dados span {
   color: #59636e;
 }
 
-.cego dd {
-  margin: 0;
-  font-weight: 600;
+.cego__dados b {
   text-align: right;
+}
+
+.detalhe__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.botao-fechar {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  background: #eef0f2;
+  border: 0;
+  border-radius: 6px;
+}
+
+.detalhe__resumo {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 2px 12px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+}
+
+.detalhe__resumo dt {
+  grid-row: 1;
+  color: #59636e;
+}
+
+.detalhe__resumo dd {
+  grid-row: 2;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.componentes {
+  display: grid;
+  gap: 8px;
+}
+
+.componente {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  font-size: 13px;
+}
+
+.componente small {
+  color: #59636e;
+}
+
+.componente .selo {
+  margin-left: 6px;
+}
+
+.componente__trilho {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: #eef0f2;
+  border-radius: 4px;
+}
+
+.componente__trilho i {
+  display: block;
+  height: 100%;
+  background: #bd0026;
+  border-radius: 4px;
+}
+
+.detalhe__lista h3 {
+  margin: 14px 0 4px;
+  font-size: 14px;
+}
+
+.detalhe__lista ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.detalhe__lista--acao {
+  margin-top: 12px;
+  padding: 2px 12px 10px;
+  background: #e8f0fe;
+  border-left: 4px solid #0b57d0;
+  border-radius: 6px;
 }
 
 .rodape {

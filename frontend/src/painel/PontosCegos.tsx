@@ -3,13 +3,15 @@ import { formatarIndice, formatarPercentual, separarRotulo } from './setor'
 
 const CARDS_VISIVEIS = 4
 
+type PontosCegosProps = { setores: SetorProps[]; aoSelecionar: (cdSetor: string) => void }
+
 /**
  * Cards dos pontos cegos: setores de risco estrutural alto onde quase ninguém foi vistoriar.
  * É o achado que o cadastro manual da prefeitura não mostra.
  *
- * Exemplo: `<PontosCegos setores={await fetchPontosCegos(http)} />`
+ * Exemplo: `<PontosCegos setores={await fetchPontosCegos(http)} aoSelecionar={setSelecionado} />`
  */
-export function PontosCegos({ setores }: { setores: SetorProps[] }) {
+export function PontosCegos({ setores, aoSelecionar }: PontosCegosProps) {
   const restantes = setores.length - CARDS_VISIVEIS
   return (
     <section className="lateral__bloco" aria-label="Pontos cegos">
@@ -21,7 +23,7 @@ export function PontosCegos({ setores }: { setores: SetorProps[] }) {
       </p>
       <div className="cegos">
         {setores.slice(0, CARDS_VISIVEIS).map((setor) => (
-          <CardPontoCego key={setor.cd_setor} setor={setor} />
+          <CardPontoCego key={setor.cd_setor} setor={setor} aoSelecionar={aoSelecionar} />
         ))}
       </div>
       {restantes > 0 && (
@@ -31,20 +33,26 @@ export function PontosCegos({ setores }: { setores: SetorProps[] }) {
   )
 }
 
-function CardPontoCego({ setor }: { setor: SetorProps }) {
+function CardPontoCego({
+  setor,
+  aoSelecionar,
+}: {
+  setor: SetorProps
+  aoSelecionar: (cdSetor: string) => void
+}) {
   const { titulo, complemento } = separarRotulo(setor.rotulo)
   return (
-    <article className="cego">
+    <button type="button" className="cego" onClick={() => aoSelecionar(setor.cd_setor)}>
       <strong>{titulo}</strong>
       {complemento && <small>{complemento}</small>}
-      <dl>
-        <dt>Risco</dt>
-        <dd>{formatarIndice(setor.risco_estrutural)}</dd>
-        <dt>Vistoriados</dt>
-        <dd>{formatarPercentual(setor.cobertura_30d)}</dd>
-        <dt>Domicílios</dt>
-        <dd>{setor.domicilios.toLocaleString('pt-BR')}</dd>
-      </dl>
-    </article>
+      <span className="cego__dados">
+        <span>Risco</span>
+        <b>{formatarIndice(setor.risco_estrutural)}</b>
+        <span>Vistoriados</span>
+        <b>{formatarPercentual(setor.cobertura_30d)}</b>
+        <span>Domicílios</span>
+        <b>{setor.domicilios.toLocaleString('pt-BR')}</b>
+      </span>
+    </button>
   )
 }

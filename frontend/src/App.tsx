@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { HttpClient } from './api/httpClient'
 import { fetchAlerta, fetchPontosCegos, fetchRanking, fetchSetores } from './api/painelApi'
+import type { SetoresCollection, SetorProps } from './api/types'
+import { DetalheSetor } from './painel/DetalheSetor'
 import { FaixaAlerta } from './painel/FaixaAlerta'
 import { MapaSetores } from './painel/MapaSetores'
 import { PontosCegos } from './painel/PontosCegos'
@@ -16,6 +18,8 @@ function App({ http }: AppProps) {
   const setores = useRecurso(fetchSetores, http)
   const ranking = useRecurso(fetchRanking, http)
   const pontosCegos = useRecurso(fetchPontosCegos, http)
+  const [selecionado, setSelecionado] = useState<string | null>(null)
+  const setor = encontrarSetor(setores.dados, selecionado)
 
   return (
     <main className="painel">
@@ -28,19 +32,37 @@ function App({ http }: AppProps) {
       </Carregando>
       <div className="painel__corpo">
         <Carregando estado={setores} nome="os setores">
-          {(dados) => <MapaSetores setores={dados} />}
+          {(dados) => (
+            <MapaSetores setores={dados} selecionado={selecionado} aoSelecionar={setSelecionado} />
+          )}
         </Carregando>
         <aside className="lateral">
-          <Carregando estado={ranking} nome="o ranking">
-            {(dados) => <Ranking setores={dados} />}
-          </Carregando>
-          <Carregando estado={pontosCegos} nome="os pontos cegos">
-            {(dados) => <PontosCegos setores={dados} />}
-          </Carregando>
+          {setor ? (
+            <DetalheSetor setor={setor} aoFechar={() => setSelecionado(null)} />
+          ) : (
+            <>
+              <Carregando estado={ranking} nome="o ranking">
+                {(dados) => <Ranking setores={dados} aoSelecionar={setSelecionado} />}
+              </Carregando>
+              <Carregando estado={pontosCegos} nome="os pontos cegos">
+                {(dados) => <PontosCegos setores={dados} aoSelecionar={setSelecionado} />}
+              </Carregando>
+            </>
+          )}
         </aside>
       </div>
       <Rodape dataReferencia={setores.dados?.data_referencia ?? null} />
     </main>
+  )
+}
+
+function encontrarSetor(
+  setores: SetoresCollection | null,
+  cdSetor: string | null,
+): SetorProps | null {
+  if (!setores || !cdSetor) return null
+  return (
+    setores.features.find(({ properties }) => properties.cd_setor === cdSetor)?.properties ?? null
   )
 }
 
