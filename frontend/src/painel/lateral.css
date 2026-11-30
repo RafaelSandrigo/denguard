@@ -335,9 +335,18 @@
   background: #d62828;
 }
 
+.urgencia--sem-alerta {
+  background: #eef0f2;
+}
+
 .plano__equipe h3 {
   margin: 10px 0 4px;
   font-size: 14px;
+}
+
+.plano__equipe h3 small {
+  font-weight: 400;
+  color: #59636e;
 }
 
 .plano__equipe ol,

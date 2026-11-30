@@ -31,9 +31,8 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M16 | Os scripts da F2 não têm anotações de tipo. | Adicionar type hints e checagem com mypy. | `etl/f2-cnpj/` |
 | M17 | O `geocodificar.py` chama o Nominatim direto e não dá para testar sem rede. | Isolar o cliente atrás de uma interface e usar um fake nos testes, como na F3. | `etl/f2-cnpj/geocodificar.py` |
 | M18 | Os scripts da F2 usam `print` em vez de log estruturado. | Trocar por log em JSON, no padrão de `docs/convencoes.md`. | `etl/f2-cnpj/` |
-| M24 | O `/plano-semana` distribui os setores em round-robin pelo ranking, e a mesma equipe vai de uma ponta a outra da cidade no dia. | Cada equipe pega o setor livre mais prioritário como âncora e completa com os candidatos mais próximos (centro via `ST_PointOnSurface`), entre os top `equipes × setores × 2`. | `docs/db/CONTRATO_API.md` (GET /plano-semana) |
-| M25 | O mapa usa os tiles oficiais do OpenStreetMap, que o `00_PLANO.md` desaconselha para a demo; a Carto, sugerida no plano, passou a exigir chave. | Avaliar um provedor com plano gratuito liberado por domínio (ex.: Stadia) e, com o provedor definido, fechar o `img-src` da CSP (M3). | `frontend/src/painel/MapaSetores.tsx` |
-| M26 | O `ClienteHibrido` e os mocks seguem no build de produção; com `?mock`, o POST /visitas calcula o ranking sobre setores falsos. | Quando a F5 tiver todos os endpoints, usar só o `FetchHttpClient` em `main.tsx` e carregar o `MockHttpClient` apenas em desenvolvimento. | `frontend/src/main.tsx` |
+| M29 | O mapa usa os tiles oficiais do OpenStreetMap, que o `00_PLANO.md` desaconselha para a demo; a Carto, sugerida no plano, passou a exigir chave. | Avaliar um provedor com plano gratuito liberado por domínio (ex.: Stadia) e, com o provedor definido, fechar o `img-src` da CSP (M3). | `frontend/src/painel/MapaSetores.tsx` |
+| M30 | A view `prioridade_setor` conta os pontos estratégicos de MEI em `pe_total`/`pe_vencidos`, mas a API esconde os MEI em `/pontos-estrategicos` e no `/plano-semana`: o painel diz "4 PEs vencidos" num setor e nenhum aparece no mapa nem no plano. | Filtrar `NOT p.mei` também na view (o MEI fica de fora por privacidade, então não deveria pesar na prioridade), com migration recriando a view. | `docs/db/02_view_prioridade_setor.sql` |
 
 ## Concluídas
 
@@ -41,4 +40,6 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 |---|---|---|
 | M10 | Migrations do schema e da view a partir de `docs/db/`, com teste das verificações de `03_testes.sql`. | este commit |
 | M11 | `doc/db/` movido para `docs/db/`. | este commit |
-| M27 | O frontend recalculava os motivos do setor; agora exibe a coluna `motivos` da view, que a F5 repassa (`e22a0ca`). | este commit |
+| M31 | O frontend recalculava os motivos do setor; agora exibe a coluna `motivos` da view, que a F5 repassa (`e22a0ca`). | `3483685` |
+| M32 | O `/plano-semana` mandava a mesma equipe de uma ponta a outra da cidade (round-robin); agora divide os setores por proximidade. | `dc3db08` (`feat/f5-api`) |
+| M33 | O front usava o `ClienteHibrido` (API em parte, mock no resto); com todos os endpoints na F5, fala só com a API, e o mock fica para o `?mock`. | este commit |

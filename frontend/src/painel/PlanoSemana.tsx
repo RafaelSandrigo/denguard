@@ -1,29 +1,28 @@
 import { useCallback, useState } from 'react'
 import type { HttpClient } from '../api/httpClient'
 import { fetchPlanoSemana } from '../api/painelApi'
-import type { PlanoSemana as Plano, SetorDoPlano, Urgencia } from '../api/types'
+import type { PlanoSemana as Plano, SetorDoPlano } from '../api/types'
+import { classeUrgencia, resumoPlano } from './plano'
 import { formatarIndice } from './setor'
 import { useRecurso } from './useRecurso'
 
-const URGENCIAS: Record<Urgencia, string> = {
-  baixa: 'Urgência baixa',
-  moderada: 'Urgência moderada',
-  alta: 'Urgência alta',
-  critica: 'Urgência crítica',
-}
 const PES_VISIVEIS = 6
+// Limites e padrões do GET /plano-semana (CONTRATO_API.md): 1 a 10 cada, 4 × 4 sem parâmetro.
+const MAXIMO_PARAMETRO = 10
+const PADRAO_PARAMETRO = 4
 
 type PlanoSemanaProps = { http: HttpClient; aoSelecionar: (cdSetor: string) => void }
 
 /**
  * Plano da semana: o gestor informa quantas equipes tem e recebe os setores de cada uma,
- * com os motivos, mais os pontos estratégicos vencidos. Gerado por template na API, sem IA.
+ * vizinhos entre si, com os motivos, mais os pontos estratégicos vencidos desses setores.
+ * Gerado por template na API, sem IA.
  *
  * Exemplo: `<PlanoSemana http={http} aoSelecionar={setSelecionado} />`
  */
 export function PlanoSemana({ http, aoSelecionar }: PlanoSemanaProps) {
-  const [equipes, setEquipes] = useState(4)
-  const [setoresPorEquipe, setSetoresPorEquipe] = useState(3)
+  const [equipes, setEquipes] = useState(PADRAO_PARAMETRO)
+  const [setoresPorEquipe, setSetoresPorEquipe] = useState(PADRAO_PARAMETRO)
   const buscar = useCallback(
     (cliente: HttpClient) => fetchPlanoSemana(cliente, equipes, setoresPorEquipe),
     [equipes, setoresPorEquipe],
@@ -34,11 +33,16 @@ export function PlanoSemana({ http, aoSelecionar }: PlanoSemanaProps) {
     <section className="lateral__bloco plano" aria-label="Plano da semana">
       <h2>Plano da semana</h2>
       <div className="plano__campos">
-        <CampoNumero rotulo="Equipes" valor={equipes} maximo={10} aoMudar={setEquipes} />
+        <CampoNumero
+          rotulo="Equipes"
+          valor={equipes}
+          maximo={MAXIMO_PARAMETRO}
+          aoMudar={setEquipes}
+        />
         <CampoNumero
           rotulo="Setores por equipe"
           valor={setoresPorEquipe}
-          maximo={6}
+          maximo={MAXIMO_PARAMETRO}
           aoMudar={setSetoresPorEquipe}
         />
       </div>
@@ -81,14 +85,12 @@ function ConteudoPlano({
 }) {
   return (
     <>
-      <p className={`urgencia urgencia--${plano.urgencia}`}>
-        {URGENCIAS[plano.urgencia]} · alerta nível {plano.alerta.nivel}, tendência{' '}
-        {plano.alerta.tendencia}
-        {plano.denuncias_pendentes > 0 && ` · ${plano.denuncias_pendentes} denúncias pendentes`}
-      </p>
+      <p className={classeUrgencia(plano)}>{resumoPlano(plano)}</p>
       {plano.equipes.map(({ equipe, setores }) => (
         <div key={equipe} className="plano__equipe">
-          <h3>Equipe {equipe}</h3>
+          <h3>
+            Equipe {equipe} <small>· {plano.agentes_por_equipe} agentes</small>
+          </h3>
           <ol>
             {setores.map((setor) => (
               <ItemPlano key={setor.cd_setor} setor={setor} aoSelecionar={aoSelecionar} />

@@ -32,55 +32,80 @@ const setor = (ranking: number, extra: Partial<SetorProps> = {}): SetorProps => 
   ...extra,
 })
 
+// Quadrado pequeno em torno de uma longitude: os setores 1 e 4 ficam vizinhos, assim como 2 e 3.
+const LONGITUDE_POR_RANKING: Record<number, number> = {
+  1: -50.3,
+  2: -50.4,
+  3: -50.39,
+  4: -50.31,
+  5: -50.5,
+}
+
+const quadrado = (lon: number) => ({
+  type: 'Polygon' as const,
+  coordinates: [
+    [
+      [lon, -21.3],
+      [lon + 0.002, -21.3],
+      [lon + 0.002, -21.298],
+      [lon, -21.298],
+      [lon, -21.3],
+    ],
+  ],
+})
+
+const PENDENCIAS: Record<number, number> = { 1: 2, 5: 9 }
+
 const SETORES: SetoresCollection = {
   type: 'FeatureCollection',
   data_referencia: '2026-11-29T18:00:00Z',
   features: [5, 2, 4, 1, 3].map((ranking) => ({
     type: 'Feature',
-    geometry: { type: 'Polygon', coordinates: [] },
-    properties: setor(ranking, { denuncias_pendentes: ranking === 1 ? 2 : 0 }),
+    geometry: quadrado(LONGITUDE_POR_RANKING[ranking]),
+    properties: setor(ranking, { denuncias_pendentes: PENDENCIAS[ranking] ?? 0 }),
   })),
 }
 
-const ALERTA = { nivel: 3, tendencia: 'subindo' } as Alerta
+const ALERTA = { nivel: 3, tendencia: 'subindo', se: 202646 } as Alerta
+
+const ponto = (id: number, ranking: number, dias: number | null) => ({
+  type: 'Feature' as const,
+  geometry: { type: 'Point' as const, coordinates: [-50.34, -21.29] },
+  properties: {
+    id,
+    nome: `Borracharia (exemplo ${id})`,
+    categoria: 'borracharia' as const,
+    cnae: '4520006',
+    endereco: null,
+    precisao_geo: 'endereco' as const,
+    origem: 'cnpj',
+    cd_setor: `35065080500000${ranking}`,
+    ultima_visita: null,
+    dias_sem_vistoria: dias,
+    vencido: true,
+  },
+})
 
 const PONTOS: PontosEstrategicosCollection = {
   type: 'FeatureCollection',
-  features: [true, false].map((vencido, indice) => ({
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [-50.34, -21.29] },
-    properties: {
-      id: indice + 1,
-      nome: `Borracharia (exemplo ${indice + 1})`,
-      categoria: 'borracharia',
-      cnae: '4520006',
-      endereco: null,
-      precisao_geo: 'endereco',
-      origem: 'cnpj',
-      cd_setor: null,
-      ultima_visita: null,
-      dias_sem_vistoria: null,
-      vencido,
-    },
-  })),
+  features: [ponto(3, 4, 20), ponto(2, 5, null), ponto(1, 1, null)],
 }
 
 describe('montarPlanoSemana', () => {
   const plano = montarPlanoSemana({ setores: SETORES, alerta: ALERTA, pontos: PONTOS }, 2, 2)
 
-  it('distribui os setores em round-robin pela ordem do ranking', () => {
+  it('divide os primeiros do ranking por proximidade, a partir do melhor setor livre', () => {
     expect(plano.equipes.map(({ setores }) => setores.map(({ rotulo }) => rotulo))).toEqual([
-      ['Setor 1', 'Setor 3'],
-      ['Setor 2', 'Setor 4'],
+      ['Setor 1', 'Setor 4'],
+      ['Setor 2', 'Setor 3'],
     ])
   })
 
-  it('traduz o nível do alerta em urgência e soma as pendências', () => {
+  it('traz urgência, semana e as pendências só dos setores escolhidos', () => {
     expect(plano.urgencia).toBe('alta')
+    expect(plano.semana).toBe(202646)
     expect(plano.denuncias_pendentes).toBe(2)
-    expect(plano.pontos_estrategicos_vencidos).toEqual([
-      { id: 1, nome: 'Borracharia (exemplo 1)', dias_sem_vistoria: null },
-    ])
+    expect(plano.pontos_estrategicos_vencidos.map(({ id }) => id)).toEqual([1, 3])
   })
 
   it('repassa os motivos da view sem recalcular', () => {

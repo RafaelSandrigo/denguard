@@ -97,8 +97,11 @@ export type SetorDoPlano = {
 
 export type PlanoSemana = {
   data_referencia: string
-  alerta: { nivel: NivelAlerta; tendencia: Tendencia }
-  urgencia: Urgencia
+  // SE do alerta atual; alerta, urgência e semana vêm null quando não há alerta carregado.
+  semana: number | null
+  agentes_por_equipe: number
+  alerta: { nivel: NivelAlerta; tendencia: Tendencia } | null
+  urgencia: Urgencia | null
   equipes: { equipe: number; setores: SetorDoPlano[] }[]
   pontos_estrategicos_vencidos: { id: number; nome: string; dias_sem_vistoria: number | null }[]
   denuncias_pendentes: number

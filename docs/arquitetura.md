@@ -84,14 +84,15 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap) com a camada de pontos estratégicos, que liga e desliga, e funções puras de cor e formato. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
-| `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` enquanto a API não existe. |
+| `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia` ou painel). |
 | `src/App.tsx` | Componente raiz do painel. |
 
-Enquanto nem todos os endpoints do backend existem, `main.tsx` injeta o `ClienteHibrido`: as rotas listadas em
-`ROTAS_DA_API` vão para a API (`FetchHttpClient`) e o resto sai do `MockHttpClient` (`?mock` na URL força tudo do
-mock). Quando todos existirem, fica só o `FetchHttpClient`. Nenhum componente muda, porque todos implementam o
-mesmo `HttpClient`. Os motivos de cada setor vêm prontos da view (`motivos`); o front só exibe.
+`main.tsx` injeta o `FetchHttpClient`, que fala com a API em `/api/v1`. Com `?mock` na URL, injeta o
+`MockHttpClient`, que responde com os dados de `src/mocks/` no mesmo formato: é o plano B para a gravação se a API
+cair. Os JSONs do mock são carregados sob demanda, então sem `?mock` nem são baixados. Nenhum componente muda,
+porque os dois implementam o mesmo `HttpClient`. Os motivos de cada setor vêm prontos da view (`motivos`); o front
+só exibe.
 
 Componentes não chamam `fetch` direto: recebem um `HttpClient` e usam as funções de `src/api/`.
 Testes ficam ao lado do arquivo testado (`healthApi.test.ts`).
