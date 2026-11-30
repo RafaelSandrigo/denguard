@@ -20,7 +20,7 @@ ON CONFLICT (id_externo) DO UPDATE SET
 """
 
 RESUMO = """
-SELECT count(*), count(*) FILTER (WHERE ativo), count(*) FILTER (WHERE mei), count(geom), count(cd_setor)
+SELECT count(*), count(*) FILTER (WHERE ativo), count(*) FILTER (WHERE mei), count(geom) FILTER (WHERE ativo), count(cd_setor)
 FROM pontos_estrategicos
 """
 

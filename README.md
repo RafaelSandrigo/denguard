@@ -11,7 +11,9 @@ denguard/
 ├── docker/
 │   ├── php/                  # imagem PHP (targets dev e prod)
 │   ├── web/                  # nginx: templates/ (produção) e local/ (proxy para o Vite)
+│   ├── etl/                  # imagem Python enxuta da carga de dados (make dados-carregar)
 │   └── postgres/init/        # papel da aplicação, bancos e extensão PostGIS
+├── etl/                      # ETL F1-F4: gera e carrega setores, pontos, alertas e simulação
 ├── docker-compose.yml        # PRODUÇÃO (Traefik, projeto "denguard")
 ├── docker-compose.local.yml  # LOCAL (portas no localhost, projeto "denguard-local")
 └── Makefile                  # make help
@@ -46,6 +48,7 @@ make artisan c="make:model Visita -m"    # artisan
 make composer c="require pacote"         # composer
 make npm c="install leaflet"             # npm (frontend)
 make migrate                             # migrations
+make dados-carregar                      # carrega os dados do ETL (F1 → F4) no banco local
 make fresh                               # recria o banco local com seeders (apaga os dados locais)
 make test                                # testes do backend (PHPUnit) e do frontend (Vitest)
 make check                               # lint + testes (antes de cada commit)
@@ -72,9 +75,13 @@ interna sem saída para a internet.
 Primeira instalação:
 
 ```bash
-make prod-env       # cria o .env com APP_KEY e senhas aleatórias (revise o e-mail)
-make prod-release   # imagens do commit atual, migrations e stack no ar
+make prod-env              # cria o .env com APP_KEY e senhas aleatórias (revise o e-mail)
+make prod-release          # imagens do commit atual, migrations e stack no ar
+make prod-dados-carregar   # carrega os dados do ETL (F1 → F4) do commit no ar
 ```
+
+Depois de um release que muda os dados em `etl/*/saida`, rode de novo o `make prod-dados-carregar`
+([docs/arquitetura.md](docs/arquitetura.md#carga-de-dados-etl)).
 
 Deploy de uma nova versão: faça commit e rode `make prod-release` (ou `make prod-release REF=origin/main`).
 As imagens são geradas de um `git archive` do commit, então alterações sem commit nunca vão para produção.

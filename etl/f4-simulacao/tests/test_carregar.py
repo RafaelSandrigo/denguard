@@ -9,7 +9,7 @@ def test_apaga_somente_linhas_simuladas() -> None:
 
 
 @pytest.mark.parametrize("url", ["postgresql://u:s@127.0.0.1:5433/denguard", "postgresql://u:s@postgres:5432/denguard"])
-def test_database_url_aceita_o_postgres_local(monkeypatch: pytest.MonkeyPatch, url: str) -> None:
+def test_database_url_aceita_o_postgres_do_compose(monkeypatch: pytest.MonkeyPatch, url: str) -> None:
     monkeypatch.setenv("DATABASE_URL", url)
 
     assert carregar.database_url() == url
@@ -18,7 +18,7 @@ def test_database_url_aceita_o_postgres_local(monkeypatch: pytest.MonkeyPatch, u
 def test_database_url_recusa_host_remoto(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", "postgresql://u:s@db.exemplo.com.br:5432/denguard")
 
-    with pytest.raises(SystemExit, match="Compose local"):
+    with pytest.raises(SystemExit, match="Compose local ou de produção"):
         carregar.database_url()
 
 

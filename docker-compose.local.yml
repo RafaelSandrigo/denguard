@@ -83,6 +83,19 @@ services:
       timeout: 5s
       retries: 10
 
+  # Carga dos dados versionados do ETL, F1 -> F4 (make dados-carregar). Perfil "ops": fora do "make up".
+  etl:
+    logging: *logging
+    image: denguard-etl:dev
+    build:
+      context: .
+      dockerfile: docker/etl/Dockerfile
+    profiles: [ops]
+    environment:
+      DATABASE_URL: postgresql://${DB_USERNAME:-denguard}:${DB_PASSWORD:-denguard}@postgres:5432/${DB_DATABASE:-denguard}
+    depends_on:
+      postgres: { condition: service_healthy }
+
   redis:
     logging: *logging
     image: redis:8.2-alpine
