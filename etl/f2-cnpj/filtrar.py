@@ -1,11 +1,15 @@
-import csv, io, re, sys, unicodedata, zipfile
-from pathlib import Path
+import csv
+import io
+import re
+import sys
+import unicodedata
+import zipfile
 from collections import Counter
+from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 BRUTOS = BASE / "brutos"
 SAIDA = BASE / "saida"
-SAIDA.mkdir(exist_ok=True)
 
 COD_MUN = "6229"
 UF = "SP"
@@ -26,10 +30,9 @@ CATEGORIAS = {
     "3832700": "sucata_reciclagem",
     "3839499": "sucata_reciclagem",
     "9603301": "cemiterio",
+    "3811400": "outro",
+    "3821100": "outro",
 }
-INCLUIR_EXTRAS_OUTRO = True
-if INCLUIR_EXTRAS_OUTRO:
-    CATEGORIAS.update({"3811400": "outro", "3821100": "outro"})
 
 PALAVRAS_DO_RAMO = ["PNEU", "BORRACH", "RECAP", "RECAUCH", "LAVA", "JATO", "LAVAGEM", "ESTETICA AUTO",
                     "POSTO", "COMBUSTIV", "SUCATA", "FERRO VELHO", "RECICL", "RESIDUO", "DESMONT",
@@ -64,81 +67,124 @@ def so_nome_do_dono(fantasia, razao):
     return bool(fantasia) and normalizar(fantasia) == base and not do_ramo(fantasia)
 
 
-arquivos_estab = sorted(BRUTOS.glob("Estabelecimentos*.zip"))
-arquivos_emp = sorted(BRUTOS.glob("Empresas*.zip"))
-if len(arquivos_estab) != 10 or len(arquivos_emp) != 10:
-    sys.exit(f"Esperava 10 Estabelecimentos e 10 Empresas, achei {len(arquivos_estab)} e {len(arquivos_emp)}")
+def escolher_cnae(principal, secundarios):
+    codigos = [principal] + [x for x in secundarios.split(",") if x]
+    cnae = next((x for x in codigos if x in CATEGORIAS), None)
+    if not cnae:
+        return None
+    return cnae, "principal" if cnae == principal else "secundaria"
 
-desc = {l[0]: l[1] for l in ler_zip(BRUTOS / "Cnaes.zip")}
-faltando = [c for c in CATEGORIAS if c not in desc]
-if faltando:
-    sys.exit(f"CNAE inexistente na tabela da Receita: {faltando}")
-for c in sorted(CATEGORIAS):
-    print(f"{c}  {CATEGORIAS[c]:<18} {desc[c]}")
 
-candidatos = []
-for z in arquivos_estab:
-    for c in ler_zip(z):
-        if c[19] != UF or c[20] != COD_MUN:
+def classificar(principal, secundarios, natureza, razao, fantasia):
+    escolha = escolher_cnae(principal, secundarios)
+    if not escolha:
+        return None
+    cnae, via = escolha
+    pessoa_fisica = natureza in ("", NATUREZA_EMPRESARIO_INDIVIDUAL) or tem_cpf(razao) or tem_cpf(fantasia)
+    if via == "secundaria" and not pessoa_fisica and not do_ramo(razao, fantasia):
+        return None
+    return {
+        "cnae": cnae,
+        "categoria": CATEGORIAS[cnae],
+        "via": via,
+        "mei": natureza == NATUREZA_EMPRESARIO_INDIVIDUAL,
+        "pessoa_fisica": pessoa_fisica,
+    }
+
+
+def ler_candidatos(arquivos):
+    candidatos = []
+    for z in arquivos:
+        for c in ler_zip(z):
+            if c[19] != UF or c[20] != COD_MUN:
+                continue
+            if c[5].strip().lstrip("0") != "2":
+                continue
+            if not escolher_cnae(c[11], c[12]):
+                continue
+            candidatos.append({
+                "cnpj": c[0].zfill(8) + c[1].zfill(4) + c[2].zfill(2),
+                "cnpj_basico": c[0].zfill(8),
+                "nome_fantasia": c[4].strip(),
+                "cnae_principal": c[11],
+                "cnaes_secundarios": c[12],
+                "tipo_logradouro": c[13].strip(),
+                "logradouro": c[14].strip(),
+                "numero": c[15].strip(),
+                "bairro": c[17].strip(),
+                "cep": c[18].strip(),
+                "uf": c[19],
+            })
+        print("ok:", z.name)
+    return candidatos
+
+
+def ler_empresas(arquivos, alvo):
+    empresas = {}
+    for z in arquivos:
+        for c in ler_zip(z):
+            chave = c[0].zfill(8)
+            if chave in alvo:
+                empresas[chave] = (c[1].strip(), c[2].strip())
+        print("ok:", z.name)
+    return empresas
+
+
+def montar_linhas(candidatos, empresas, descricoes):
+    linhas = []
+    descartados = Counter()
+    for cand in candidatos:
+        razao, natureza = empresas.get(cand["cnpj_basico"], ("", ""))
+        resultado = classificar(cand["cnae_principal"], cand["cnaes_secundarios"], natureza, razao,
+                                cand["nome_fantasia"])
+        if not resultado:
+            cnae, _ = escolher_cnae(cand["cnae_principal"], cand["cnaes_secundarios"])
+            descartados[CATEGORIAS[cnae]] += 1
             continue
-        if c[5].strip().lstrip("0") != "2":
-            continue
-        codigos = [c[11]] + [x for x in c[12].split(",") if x]
-        cnae = next((x for x in codigos if x in CATEGORIAS), None)
-        if not cnae:
-            continue
-        candidatos.append({
-            "cnpj": c[0].zfill(8) + c[1].zfill(4) + c[2].zfill(2),
-            "cnpj_basico": c[0].zfill(8),
-            "nome_fantasia": c[4].strip(),
-            "via": "principal" if cnae == c[11] else "secundaria",
-            "cnae": cnae,
-            "cnae_descricao": desc[cnae],
-            "categoria": CATEGORIAS[cnae],
-            "tipo_logradouro": c[13].strip(),
-            "logradouro": c[14].strip(),
-            "numero": c[15].strip(),
-            "bairro": c[17].strip(),
-            "cep": c[18].strip(),
-            "uf": c[19],
+        esconder_nome = resultado["pessoa_fisica"] or so_nome_do_dono(cand["nome_fantasia"], razao)
+        linhas.append({
+            **cand,
+            "nome_fantasia": "" if esconder_nome else cand["nome_fantasia"],
+            "natureza_juridica": natureza,
+            "pessoa_fisica": int(resultado["pessoa_fisica"]),
+            "via": resultado["via"],
+            "cnae": resultado["cnae"],
+            "cnae_descricao": descricoes[resultado["cnae"]],
+            "categoria": resultado["categoria"],
         })
-    print("ok:", z.name)
+    return linhas, descartados
 
-alvo = {l["cnpj_basico"] for l in candidatos}
-empresas = {}
-for z in arquivos_emp:
-    for c in ler_zip(z):
-        chave = c[0].zfill(8)
-        if chave in alvo:
-            empresas[chave] = (c[1].strip(), c[2].strip())
-    print("ok:", z.name)
 
-linhas = []
-descartados = Counter()
-for l in candidatos:
-    razao, natureza = empresas.get(l["cnpj_basico"], ("", ""))
-    pf = natureza in ("", NATUREZA_EMPRESARIO_INDIVIDUAL) or tem_cpf(razao) or tem_cpf(l["nome_fantasia"])
-    if l["via"] == "secundaria" and not pf and not do_ramo(razao, l["nome_fantasia"]):
-        descartados[l["categoria"]] += 1
-        continue
-    if pf or so_nome_do_dono(l["nome_fantasia"], razao):
-        l["nome_fantasia"] = ""
-    l["natureza_juridica"] = natureza
-    l["pessoa_fisica"] = int(pf)
-    linhas.append(l)
+def main():
+    arquivos_estab = sorted(BRUTOS.glob("Estabelecimentos*.zip"))
+    arquivos_emp = sorted(BRUTOS.glob("Empresas*.zip"))
+    if len(arquivos_estab) != 10 or len(arquivos_emp) != 10:
+        sys.exit(f"Esperava 10 Estabelecimentos e 10 Empresas, achei {len(arquivos_estab)} e {len(arquivos_emp)}")
 
-with open(SAIDA / "estabelecimentos_birigui.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=COLUNAS)
-    w.writeheader()
-    w.writerows(linhas)
+    descricoes = {l[0]: l[1] for l in ler_zip(BRUTOS / "Cnaes.zip")}
+    faltando = [c for c in CATEGORIAS if c not in descricoes]
+    if faltando:
+        sys.exit(f"CNAE inexistente na tabela da Receita: {faltando}")
 
-print("\nMANTIDOS")
-for cat, n in Counter(l["categoria"] for l in linhas).most_common():
-    print(f"{n:4d}  {cat}")
-print("por via:", dict(Counter(l["via"] for l in linhas)))
-print("\nDESCARTADOS (empresa com CNAE secundario sem palavra do ramo)")
-for cat, n in descartados.most_common():
-    print(f"{n:4d}  {cat}")
-print(f"\nTOTAL: {len(linhas)}  (candidatos: {len(candidatos)})")
-print(f"pessoa fisica: {sum(l['pessoa_fisica'] for l in linhas)}")
-print(f"com nome fantasia: {sum(bool(l['nome_fantasia']) for l in linhas)}")
+    candidatos = ler_candidatos(arquivos_estab)
+    empresas = ler_empresas(arquivos_emp, {c["cnpj_basico"] for c in candidatos})
+    linhas, descartados = montar_linhas(candidatos, empresas, descricoes)
+
+    SAIDA.mkdir(exist_ok=True)
+    with open(SAIDA / "estabelecimentos_birigui.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUNAS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(linhas)
+
+    print("\nMANTIDOS")
+    for cat, n in Counter(l["categoria"] for l in linhas).most_common():
+        print(f"{n:4d}  {cat}")
+    print("\nDESCARTADOS (empresa com CNAE secundario sem palavra do ramo)")
+    for cat, n in descartados.most_common():
+        print(f"{n:4d}  {cat}")
+    print(f"\nTOTAL: {len(linhas)}  (candidatos: {len(candidatos)})")
+    print(f"mei: {sum(l['natureza_juridica'] == NATUREZA_EMPRESARIO_INDIVIDUAL for l in linhas)}")
+
+
+if __name__ == "__main__":
+    main()

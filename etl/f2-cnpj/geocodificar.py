@@ -106,25 +106,29 @@ def formatar_endereco(l):
         partes.append(f"{cep[:5]}-{cep[5:]}")
     return " - ".join(p for p in partes if p)
 
+def main():
+    with open(ENTRADA, encoding="utf-8", newline="") as f:
+        linhas = list(csv.DictReader(f))
 
-with open(ENTRADA, encoding="utf-8", newline="") as f:
-    linhas = list(csv.DictReader(f))
+    contagem = Counter()
+    try:
+        for i, l in enumerate(linhas, 1):
+            l["lat"], l["lon"], l["precisao_geo"] = geocodificar(l)
+            l["endereco"] = formatar_endereco(l)
+            contagem[l["precisao_geo"] or "sem_geocodigo"] += 1
+            print(f"{i}/{len(linhas)} {l['precisao_geo'] or '-':<9} {l['endereco']}")
+    finally:
+        salvar_cache()
 
-contagem = Counter()
-try:
-    for i, l in enumerate(linhas, 1):
-        l["lat"], l["lon"], l["precisao_geo"] = geocodificar(l)
-        l["endereco"] = formatar_endereco(l)
-        contagem[l["precisao_geo"] or "sem_geocodigo"] += 1
-        print(f"{i}/{len(linhas)} {l['precisao_geo'] or '-':<9} {l['endereco']}")
-finally:
-    salvar_cache()
+    with open(DESTINO, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(linhas[0].keys()))
+        w.writeheader()
+        w.writerows(linhas)
 
-with open(DESTINO, "w", encoding="utf-8", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(linhas[0].keys()))
-    w.writeheader()
-    w.writerows(linhas)
+    print()
+    for k, n in contagem.most_common():
+        print(f"{n:4d}  {k}")
 
-print()
-for k, n in contagem.most_common():
-    print(f"{n:4d}  {k}")
+
+if __name__ == "__main__":
+    main()

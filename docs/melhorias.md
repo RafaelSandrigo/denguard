@@ -28,6 +28,9 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M13 | As migrations repetem o SQL de `docs/db/`; os dois podem divergir sem que nada avise. | Teste que compara o schema migrado (`pg_dump --schema-only`) com o resultado de aplicar `docs/db/`. | `database/migrations` |
 | M14 | No Windows, `docker/postgres/init/20-denguard.sh` vem com CRLF; o init do Postgres local falha (`/bin/sh^M: bad interpreter`) e o usuário `denguard` não é criado. | Adicionar `.gitattributes` com `*.sh text eol=lf`. | `docker/postgres/init/20-denguard.sh` |
 | M15 | A maioria dos pontos estratégicos tem precisão de rua (Nominatim); em avenida longa o ponto pode cair no setor censitário vizinho. | Geocodificar pelo CNEFE 2022 do IBGE, que traz coordenada por endereço. | `etl/f2-cnpj/geocodificar.py` |
+| M16 | Os scripts da F2 não têm anotações de tipo. | Adicionar type hints e checagem com mypy. | `etl/f2-cnpj/` |
+| M17 | O `geocodificar.py` chama o Nominatim direto e não dá para testar sem rede. | Isolar o cliente atrás de uma interface e usar um fake nos testes, como na F3. | `etl/f2-cnpj/geocodificar.py` |
+| M18 | Os scripts da F2 usam `print` em vez de log estruturado. | Trocar por log em JSON, no padrão de `docs/convencoes.md`. | `etl/f2-cnpj/` |
 
 ## Concluídas
 
