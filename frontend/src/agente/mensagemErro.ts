@@ -24,7 +24,20 @@ const REGRAS: Regra[] = [
     aceita: (campo) => campo === 'lat' || campo === 'lon',
     mensagem: (detalhes) => (detalhes.includes('obrigatório') ? SEM_LOCALIZACAO : FORA_DA_AREA),
   },
+  {
+    aceita: (campo) => campo === 'tem_foco' || campo === 'focos',
+    mensagem: () =>
+      'Foco só pode ser registrado em imóvel trabalhado. Mude a situação para "Trabalhado" ou responda "Não" em "Encontrou foco?".',
+  },
   { aceita: (campo) => campo.endsWith('foto'), mensagem: () => FOTO_RECUSADA },
+  {
+    aceita: (campo) => /^focos\.\d+\.tipo_deposito$/.test(campo),
+    mensagem: () => 'Escolha o tipo de depósito do foco.',
+  },
+  {
+    aceita: (campo) => /^focos\.\d+\.quantidade$/.test(campo),
+    mensagem: () => 'Confira a quantidade de depósitos com foco (de 1 a 999).',
+  },
   {
     aceita: (campo) => campo === 'descricao',
     mensagem: () => 'Conte o que você viu, em até 500 caracteres.',

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { SetorProps } from '../api/types'
 import {
+  comFoco,
   comPosicaoAtualizada,
+  comSituacao,
   montarFormVisita,
   validarVisita,
   VISITA_VAZIA,
@@ -37,8 +39,13 @@ describe('validarVisita', () => {
       'Informe seu código de agente.',
       'Escolha o tipo de imóvel.',
       'Escolha a situação da visita.',
-      'Diga se encontrou foco.',
     ])
+  })
+
+  it('pergunta do foco só quando o imóvel foi trabalhado', () => {
+    const trabalhado: Visita = { ...COMPLETA, tem_foco: null }
+    expect(validarVisita(trabalhado)).toEqual(['Diga se encontrou foco.'])
+    expect(validarVisita({ ...trabalhado, situacao: 'fechado' })).toEqual([])
   })
 
   it('exige o ponto estratégico e o tipo de depósito quando se aplicam', () => {
@@ -83,5 +90,37 @@ describe('montarFormVisita', () => {
     expect(form.has('ponto_estrategico_id')).toBe(false)
     expect(form.has('focos[0][tipo_deposito]')).toBe(false)
     expect(form.get('tem_foco')).toBe('0')
+  })
+
+  // Regressão: fechado + "Sim" chegava à API e voltava 422 em tem_foco.
+  it('nunca manda foco em imóvel fechado ou recusado', () => {
+    const fechadoComFoco: Visita = { ...COMPLETA, situacao: 'fechado', tem_foco: true }
+    const form = montarFormVisita(fechadoComFoco, { lat: -21.29, lon: -50.34 })
+    expect(form.get('tem_foco')).toBe('0')
+    expect(form.has('focos[0][tipo_deposito]')).toBe(false)
+  })
+})
+
+describe('comSituacao', () => {
+  it('fechado ou recusado responde "Não" ao foco sozinho', () => {
+    expect(comSituacao(COMPLETA, 'fechado')).toMatchObject({ situacao: 'fechado', tem_foco: false })
+    expect(comSituacao(COMPLETA, 'recusado').tem_foco).toBe(false)
+  })
+
+  it('voltar para trabalhado pede a resposta de novo', () => {
+    const fechado = comSituacao(COMPLETA, 'fechado')
+    expect(comSituacao(fechado, 'trabalhado').tem_foco).toBeNull()
+  })
+
+  it('mantém a resposta quando continua trabalhado', () => {
+    expect(comSituacao(COMPLETA, 'trabalhado')).toBe(COMPLETA)
+  })
+})
+
+describe('comFoco', () => {
+  it('só registra foco em imóvel trabalhado com "Sim"', () => {
+    expect(comFoco(COMPLETA)).toBe(true)
+    expect(comFoco({ ...COMPLETA, situacao: 'recusado' })).toBe(false)
+    expect(comFoco({ ...COMPLETA, tem_foco: false })).toBe(false)
   })
 })

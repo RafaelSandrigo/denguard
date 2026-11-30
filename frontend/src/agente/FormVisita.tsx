@@ -3,6 +3,8 @@ import { CampoFoto } from './CampoFoto'
 import { Escolha, type Opcao } from './Escolha'
 import type { PontoProximo } from './geo'
 import {
+  comFoco,
+  comSituacao,
   type Foco,
   type Situacao,
   type TipoDeposito,
@@ -58,6 +60,7 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
   // Atualização funcional: a foto chega depois da compressão e não pode apagar o que mudou nesse meio-tempo.
   const mudarFoco = (parcial: Partial<Foco>) =>
     setVisita((atual) => ({ ...atual, foco: { ...atual.foco, ...parcial } }))
+  const mudarSituacao = (situacao: Situacao) => setVisita((atual) => comSituacao(atual, situacao))
 
   const enviar = (evento: FormEvent) => {
     evento.preventDefault()
@@ -70,8 +73,13 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
 
   return (
     <form className="form-visita" onSubmit={enviar} noValidate>
-      <CamposVisita visita={visita} proximos={proximos} aoMudar={mudar} />
-      {visita.tem_foco && <CamposFoco foco={visita.foco} aoMudar={mudarFoco} />}
+      <CamposVisita
+        visita={visita}
+        proximos={proximos}
+        aoMudar={mudar}
+        aoMudarSituacao={mudarSituacao}
+      />
+      {comFoco(visita) && <CamposFoco foco={visita.foco} aoMudar={mudarFoco} />}
       <ListaFaltas faltas={faltas} />
       <button type="submit" className="botao-principal" disabled={enviando}>
         {enviando ? 'Enviando…' : 'Registrar visita'}
@@ -84,9 +92,10 @@ type CamposVisitaProps = {
   visita: Visita
   proximos: PontoProximo[]
   aoMudar: (parcial: Partial<Visita>) => void
+  aoMudarSituacao: (situacao: Situacao) => void
 }
 
-function CamposVisita({ visita, proximos, aoMudar: mudar }: CamposVisitaProps) {
+function CamposVisita({ visita, proximos, aoMudar: mudar, aoMudarSituacao }: CamposVisitaProps) {
   return (
     <>
       <label className="campo-texto">
@@ -114,14 +123,17 @@ function CamposVisita({ visita, proximos, aoMudar: mudar }: CamposVisitaProps) {
         rotulo="Situação"
         opcoes={SITUACOES}
         valor={visita.situacao}
-        aoEscolher={(situacao) => mudar({ situacao })}
+        aoEscolher={aoMudarSituacao}
       />
-      <Escolha
-        rotulo="Encontrou foco?"
-        opcoes={SIM_NAO}
-        valor={visita.tem_foco}
-        aoEscolher={(tem_foco) => mudar({ tem_foco })}
-      />
+      {/* Fechado ou recusado não foi vistoriado por dentro: a pergunta do foco nem aparece. */}
+      {visita.situacao === 'trabalhado' && (
+        <Escolha
+          rotulo="Encontrou foco?"
+          opcoes={SIM_NAO}
+          valor={visita.tem_foco}
+          aoEscolher={(tem_foco) => mudar({ tem_foco })}
+        />
+      )}
     </>
   )
 }

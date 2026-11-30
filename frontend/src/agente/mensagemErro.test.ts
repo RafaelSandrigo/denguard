@@ -33,6 +33,15 @@ describe('mensagemParaUsuario', () => {
     expect(mensagemParaUsuario(varios)).toBe(`${FORA_DA_AREA} ${FOTO_RECUSADA}`)
   })
 
+  it('explica a regra do foco em vez de "Dados inválidos: tem_foco."', () => {
+    const fechadoComFoco = erro422({
+      tem_foco: ['inválido: true; esperado false quando situacao é fechado'],
+    })
+    expect(mensagemParaUsuario(fechadoComFoco)).toMatch(
+      /^Foco só pode ser registrado em imóvel trabalhado/,
+    )
+  })
+
   it('pede para conferir o formulário quando o campo não tem aviso próprio', () => {
     expect(mensagemParaUsuario(erro422({ situacao: ['inválido: aberto'] }))).toBe(
       'Confira as respostas do formulário e tente de novo.',
