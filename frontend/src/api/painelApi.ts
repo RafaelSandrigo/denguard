@@ -1,6 +1,7 @@
 import type { HttpClient } from './httpClient'
 import type {
   Alerta,
+  ListaSetores,
   PlanoSemana,
   PontosEstrategicosCollection,
   SetoresCollection,
@@ -37,7 +38,9 @@ export function fetchPontosEstrategicos(http: HttpClient): Promise<PontosEstrate
  * Exemplo: `const top10 = await fetchRanking(new FetchHttpClient())`
  */
 export function fetchRanking(http: HttpClient, limite = 10): Promise<SetorProps[]> {
-  return http.getJson<SetorProps[]>(`/api/v1/ranking?limite=${limite}`)
+  return http
+    .getJson<ListaSetores>(`/api/v1/ranking?limite=${limite}`)
+    .then(({ setores }) => setores)
 }
 
 /**
@@ -46,7 +49,7 @@ export function fetchRanking(http: HttpClient, limite = 10): Promise<SetorProps[
  * Exemplo: `const cegos = await fetchPontosCegos(new FetchHttpClient())`
  */
 export function fetchPontosCegos(http: HttpClient): Promise<SetorProps[]> {
-  return http.getJson<SetorProps[]>('/api/v1/pontos-cegos')
+  return http.getJson<ListaSetores>('/api/v1/pontos-cegos').then(({ setores }) => setores)
 }
 
 /**

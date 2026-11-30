@@ -1,4 +1,4 @@
-import type { DiaPrevisao, NivelAlerta, Tendencia } from '../api/types'
+import type { Alerta, DiaPrevisao, NivelAlerta, SemanaHistorico, Tendencia } from '../api/types'
 
 export type InfoNivel = { cor: string; texto: string; nome: string; descricao: string }
 
@@ -58,19 +58,56 @@ export function formatarSemana(se: number): string {
  * Exemplo: `somarChuva(previsao, 7)` devolve o total da próxima semana
  */
 export function somarChuva(previsao: DiaPrevisao[], dias: number): number {
-  const total = previsao.slice(0, dias).reduce((soma, { precip_mm }) => soma + precip_mm, 0)
+  const total = previsao.slice(0, dias).reduce((soma, { precip_mm }) => soma + (precip_mm ?? 0), 0)
   return Math.round(total * 10) / 10
 }
 
 /**
- * Altura de cada barra de um minigráfico, proporcional ao maior valor.
+ * Altura de cada barra de um minigráfico, proporcional ao maior valor. Sem dado (null) vira 0.
  *
- * Exemplo: `alturasBarras([10, 20], 40)` devolve `[20, 40]`
+ * Exemplo: `alturasBarras([10, 20, null], 40)` devolve `[20, 40, 0]`
  */
-export function alturasBarras(valores: number[], alturaMaxima: number): number[] {
-  const maior = Math.max(...valores, 0)
-  if (maior === 0) return valores.map(() => 0)
-  return valores.map((valor) => (valor / maior) * alturaMaxima)
+export function alturasBarras(valores: (number | null)[], alturaMaxima: number): number[] {
+  const numeros = valores.map((valor) => valor ?? 0)
+  const maior = Math.max(...numeros, 0)
+  if (maior === 0) return numeros.map(() => 0)
+  return numeros.map((valor) => (valor / maior) * alturaMaxima)
+}
+
+/**
+ * Semanas do gráfico em ordem cronológica, terminando na semana atual. A API manda o histórico
+ * sem a semana atual e da mais recente para a mais antiga (CONTRATO_API.md, GET /alerta).
+ *
+ * Exemplo: `serieSemanas(alerta).at(-1).se === alerta.se`
+ */
+export function serieSemanas(alerta: Alerta): SemanaHistorico[] {
+  const anteriores = alerta.historico.filter(({ se }) => se < alerta.se).sort((a, b) => a.se - b.se)
+  return [...anteriores, { se: alerta.se, casos_est: alerta.casos_est, nivel: alerta.nivel }]
+}
+
+/**
+ * Dia com mais chuva prevista, ignorando dias sem dado; null se nenhum dia tiver chuva informada.
+ *
+ * Exemplo: `diaMaisChuvoso(previsao)?.data` devolve `'2026-12-06'`
+ */
+export function diaMaisChuvoso(previsao: DiaPrevisao[]): DiaPrevisao | null {
+  return previsao.reduce<DiaPrevisao | null>((maior, dia) => {
+    if (dia.precip_mm === null) return maior
+    return !maior || dia.precip_mm > (maior.precip_mm ?? 0) ? dia : maior
+  }, null)
+}
+
+/**
+ * Número no formato brasileiro, ou "sem dado" quando a API manda null.
+ *
+ * Exemplo: `formatarNumero(1.3872, 2)` devolve `'1,39'`
+ */
+export function formatarNumero(valor: number | null, casas = 0): string {
+  if (valor === null) return 'sem dado'
+  return valor.toLocaleString('pt-BR', {
+    minimumFractionDigits: casas,
+    maximumFractionDigits: casas,
+  })
 }
 
 /**

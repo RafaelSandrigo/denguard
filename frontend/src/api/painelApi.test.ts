@@ -34,15 +34,19 @@ const SETOR: SetorProps = {
 }
 
 describe('fetchRanking', () => {
-  it('pede os 10 primeiros por padrão', async () => {
-    const http = new FakeHttpClient({ '/api/v1/ranking?limite=10': [SETOR] })
+  it('pede os 10 primeiros por padrão e tira a lista do envelope', async () => {
+    const http = new FakeHttpClient({
+      '/api/v1/ranking?limite=10': { data_referencia: '2026-11-29T18:00:00Z', setores: [SETOR] },
+    })
 
     await expect(fetchRanking(http)).resolves.toEqual([SETOR])
     expect(http.requestedPaths).toEqual(['/api/v1/ranking?limite=10'])
   })
 
   it('repassa o limite pedido', async () => {
-    const http = new FakeHttpClient({ '/api/v1/ranking?limite=3': [] })
+    const http = new FakeHttpClient({
+      '/api/v1/ranking?limite=3': { data_referencia: '2026-11-29T18:00:00Z', setores: [] },
+    })
 
     await expect(fetchRanking(http, 3)).resolves.toEqual([])
   })
@@ -50,7 +54,9 @@ describe('fetchRanking', () => {
 
 describe('fetchPontosCegos', () => {
   it('lê os pontos cegos em /api/v1/pontos-cegos', async () => {
-    const http = new FakeHttpClient({ '/api/v1/pontos-cegos': [SETOR] })
+    const http = new FakeHttpClient({
+      '/api/v1/pontos-cegos': { data_referencia: '2026-11-29T18:00:00Z', setores: [SETOR] },
+    })
 
     await expect(fetchPontosCegos(http)).resolves.toEqual([SETOR])
   })

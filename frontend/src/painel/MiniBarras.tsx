@@ -1,7 +1,7 @@
 import { alturasBarras } from './alerta'
 
 type MiniBarrasProps = {
-  valores: number[]
+  valores: (number | null)[]
   cores: string[]
   rotulo: string
   largura?: number
@@ -43,7 +43,7 @@ export function MiniBarras({
           rx={2}
           fill={cores[indice] ?? cores[cores.length - 1]}
         >
-          <title>{valores[indice].toLocaleString('pt-BR')}</title>
+          <title>{valores[indice]?.toLocaleString('pt-BR') ?? 'sem dado'}</title>
         </rect>
       ))}
     </svg>

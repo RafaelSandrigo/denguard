@@ -28,9 +28,14 @@ export type SetorProps = {
 export type NivelAlerta = 1 | 2 | 3 | 4
 export type Tendencia = 'subindo' | 'caindo' | 'estavel'
 
-export type SemanaHistorico = { se: number; casos_est: number; nivel: NivelAlerta }
+export type SemanaHistorico = { se: number; casos_est: number | null; nivel: NivelAlerta }
 
-export type DiaPrevisao = { data: string; temp_min: number; temp_max: number; precip_mm: number }
+export type DiaPrevisao = {
+  data: string
+  temp_min: number | null
+  temp_max: number | null
+  precip_mm: number | null
+}
 
 export type Alerta = {
   geocode: string
@@ -38,12 +43,15 @@ export type Alerta = {
   se: number
   data_ini_se: string
   nivel: NivelAlerta
-  casos_est: number
-  rt: number
+  casos_est: number | null
+  rt: number | null
   tendencia: Tendencia
   historico: SemanaHistorico[]
   previsao: DiaPrevisao[]
 }
+
+// Envelope de /ranking e /pontos-cegos: a data de referência vem uma vez só, fora da lista.
+export type ListaSetores = { data_referencia: string; setores: SetorProps[] }
 
 export type SetoresCollection = FeatureCollection<Polygon | MultiPolygon, SetorProps> & {
   data_referencia: string

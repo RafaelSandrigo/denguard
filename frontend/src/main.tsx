@@ -4,13 +4,32 @@ import './index.css'
 import App from './App.tsx'
 import { AgenteApp } from './agente/AgenteApp'
 import { LocalizadorNavegador } from './agente/localizador'
+import { ClienteHibrido } from './api/ClienteHibrido'
+import { FetchHttpClient, type HttpClient } from './api/httpClient'
 import { MockHttpClient } from './api/MockHttpClient'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento #root não encontrado em index.html')
 
+// Endpoints que o backend já implementa (branch feat/f5-api). O resto (POST /visitas,
+// /plano-semana) sai do mock até existir; quando tudo existir, use só o FetchHttpClient.
+const ROTAS_DA_API = [
+  '/api/v1/setores',
+  '/api/v1/ranking',
+  '/api/v1/pontos-cegos',
+  '/api/v1/pontos-estrategicos',
+  '/api/v1/alerta',
+]
+
+// ?mock na URL força tudo do mock: plano B para a gravação se a API cair.
+function criarHttp(): HttpClient {
+  const mock = new MockHttpClient()
+  if (new URLSearchParams(window.location.search).has('mock')) return mock
+  return new ClienteHibrido(new FetchHttpClient(), mock, ROTAS_DA_API)
+}
+
 // Composição: as dependências concretas são criadas aqui e injetadas nos componentes.
-const http = new MockHttpClient()
+const http = criarHttp()
 
 // Duas telas, sem biblioteca de rotas: o nginx devolve o index.html para qualquer caminho.
 const tela = window.location.pathname.startsWith('/agente') ? (

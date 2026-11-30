@@ -9,48 +9,8 @@
   "tendencia": "subindo",
   "historico": [
     {
-      "se": 202635,
-      "casos_est": 29.0,
-      "nivel": 1
-    },
-    {
-      "se": 202636,
-      "casos_est": 30.0,
-      "nivel": 1
-    },
-    {
-      "se": 202637,
-      "casos_est": 24.0,
-      "nivel": 1
-    },
-    {
-      "se": 202638,
-      "casos_est": 42.0,
-      "nivel": 1
-    },
-    {
-      "se": 202639,
-      "casos_est": 58.0,
-      "nivel": 1
-    },
-    {
-      "se": 202640,
-      "casos_est": 35.0,
-      "nivel": 1
-    },
-    {
-      "se": 202641,
-      "casos_est": 44.0,
-      "nivel": 1
-    },
-    {
-      "se": 202642,
-      "casos_est": 56.0,
-      "nivel": 1
-    },
-    {
-      "se": 202643,
-      "casos_est": 57.0,
+      "se": 202645,
+      "casos_est": 60.0,
       "nivel": 1
     },
     {
@@ -59,13 +19,53 @@
       "nivel": 1
     },
     {
-      "se": 202645,
-      "casos_est": 60.0,
+      "se": 202643,
+      "casos_est": 57.0,
       "nivel": 1
     },
     {
-      "se": 202646,
-      "casos_est": 76.0,
+      "se": 202642,
+      "casos_est": 56.0,
+      "nivel": 1
+    },
+    {
+      "se": 202641,
+      "casos_est": 44.0,
+      "nivel": 1
+    },
+    {
+      "se": 202640,
+      "casos_est": 35.0,
+      "nivel": 1
+    },
+    {
+      "se": 202639,
+      "casos_est": 58.0,
+      "nivel": 1
+    },
+    {
+      "se": 202638,
+      "casos_est": 42.0,
+      "nivel": 1
+    },
+    {
+      "se": 202637,
+      "casos_est": 24.0,
+      "nivel": 1
+    },
+    {
+      "se": 202636,
+      "casos_est": 30.0,
+      "nivel": 1
+    },
+    {
+      "se": 202635,
+      "casos_est": 29.0,
+      "nivel": 1
+    },
+    {
+      "se": 202634,
+      "casos_est": 25.0,
       "nivel": 1
     }
   ],

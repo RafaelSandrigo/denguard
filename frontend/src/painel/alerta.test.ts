@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import type { DiaPrevisao } from '../api/types'
+import type { Alerta, DiaPrevisao } from '../api/types'
 import {
   alturasBarras,
+  diaMaisChuvoso,
   formatarDiaMes,
+  formatarNumero,
   formatarSemana,
   infoNivel,
   infoTendencia,
+  serieSemanas,
   somarChuva,
 } from './alerta'
 
@@ -64,6 +67,10 @@ describe('alturasBarras', () => {
     expect(alturasBarras([10, 20, 40], 40)).toEqual([10, 20, 40])
   })
 
+  it('trata sem dado como zero', () => {
+    expect(alturasBarras([10, null, 20], 40)).toEqual([20, 0, 40])
+  })
+
   it('não divide por zero quando tudo é zero', () => {
     expect(alturasBarras([0, 0], 40)).toEqual([0, 0])
   })
@@ -76,5 +83,54 @@ describe('formatarDiaMes', () => {
 
   it('recusa data fora do formato', () => {
     expect(() => formatarDiaMes('06/12')).toThrow('data "06/12" fora do esperado (AAAA-MM-DD)')
+  })
+})
+
+describe('serieSemanas', () => {
+  it('põe o histórico da API em ordem cronológica e termina na semana atual', () => {
+    const alerta = {
+      se: 202646,
+      casos_est: 76,
+      nivel: 1,
+      historico: [
+        { se: 202645, casos_est: 60, nivel: 1 },
+        { se: 202644, casos_est: 48, nivel: 1 },
+      ],
+    } as Alerta
+    expect(serieSemanas(alerta).map(({ se }) => se)).toEqual([202644, 202645, 202646])
+  })
+
+  it('não repete a semana atual se ela vier no histórico', () => {
+    const alerta = {
+      se: 202646,
+      casos_est: 76,
+      nivel: 1,
+      historico: [{ se: 202646, casos_est: 76, nivel: 1 }],
+    } as Alerta
+    expect(serieSemanas(alerta)).toHaveLength(1)
+  })
+})
+
+describe('diaMaisChuvoso', () => {
+  const dia = (data: string, precip_mm: number | null): DiaPrevisao => ({
+    data,
+    temp_min: null,
+    temp_max: null,
+    precip_mm,
+  })
+
+  it('ignora dias sem dado', () => {
+    expect(diaMaisChuvoso([dia('2026-12-01', null), dia('2026-12-02', 3)])?.data).toBe('2026-12-02')
+  })
+
+  it('devolve null quando nenhum dia tem chuva informada', () => {
+    expect(diaMaisChuvoso([dia('2026-12-01', null)])).toBeNull()
+  })
+})
+
+describe('formatarNumero', () => {
+  it('usa vírgula e escreve sem dado para null', () => {
+    expect(formatarNumero(1.3872, 2)).toBe('1,39')
+    expect(formatarNumero(null)).toBe('sem dado')
   })
 })
