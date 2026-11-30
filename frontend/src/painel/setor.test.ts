@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatarIndice, formatarPercentual, separarRotulo } from './setor'
+import { escaparHtml, formatarIndice, formatarPercentual, separarRotulo } from './setor'
 
 describe('separarRotulo', () => {
   it('separa o bairro da rua principal', () => {
@@ -27,5 +27,13 @@ describe('formatarPercentual', () => {
 describe('formatarIndice', () => {
   it('usa vírgula e duas casas', () => {
     expect(formatarIndice(0.9667)).toBe('0,97')
+  })
+})
+
+describe('escaparHtml', () => {
+  it('neutraliza tags e aspas', () => {
+    expect(escaparHtml(`Rua <img src=x onerror="alert(1)"> & 'Cia'`)).toBe(
+      'Rua &lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;Cia&#39;',
+    )
   })
 })

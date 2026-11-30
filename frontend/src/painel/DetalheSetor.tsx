@@ -1,5 +1,5 @@
 import type { SetorProps } from '../api/types'
-import { acoesSugeridas, COMPONENTES, motivos } from './diagnostico'
+import { acoesSugeridas, COMPONENTES, motivosDoSetor } from './diagnostico'
 import { formatarIndice, formatarPercentual, separarRotulo } from './setor'
 
 type DetalheSetorProps = { setor: SetorProps; aoFechar: () => void }
@@ -31,7 +31,7 @@ export function DetalheSetor({ setor, aoFechar }: DetalheSetorProps) {
       <BarrasComponentes setor={setor} />
       <Lista
         titulo="Por que este setor"
-        itens={motivos(setor)}
+        itens={motivosDoSetor(setor)}
         vazio="Nenhum componente acima de 0,6."
       />
       <Lista titulo="Ação sugerida" itens={acoesSugeridas(setor)} destaque />

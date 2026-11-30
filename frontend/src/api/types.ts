@@ -23,6 +23,8 @@ export type SetorProps = {
   prioridade: number
   ponto_cego: boolean
   ranking: number
+  // Vem da view desde ff364fb; opcional enquanto a API da F5 ainda não repassa o campo.
+  motivos?: string[]
 }
 
 export type NivelAlerta = 1 | 2 | 3 | 4

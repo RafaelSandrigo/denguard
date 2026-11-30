@@ -83,9 +83,7 @@ describe('montarPlanoSemana', () => {
   })
 
   it('inclui os motivos de cada setor', () => {
-    expect(plano.equipes[0].setores[0].motivos).toEqual([
-      'só 10% dos imóveis vistoriados em 30 dias',
-    ])
+    expect(plano.equipes[0].setores[0].motivos).toEqual(['cobertura baixa (10 de 100 domicílios)'])
   })
 
   it('recusa zero equipes', () => {

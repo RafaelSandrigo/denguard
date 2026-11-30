@@ -55,7 +55,9 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
   const [visita, setVisita] = useState<Visita>({ ...VISITA_VAZIA, agente: lerAgente() })
   const [faltas, setFaltas] = useState<string[]>([])
   const mudar = (parcial: Partial<Visita>) => setVisita((atual) => ({ ...atual, ...parcial }))
-  const mudarFoco = (parcial: Partial<Foco>) => mudar({ foco: { ...visita.foco, ...parcial } })
+  // Atualização funcional: a foto chega depois da compressão e não pode apagar o que mudou nesse meio-tempo.
+  const mudarFoco = (parcial: Partial<Foco>) =>
+    setVisita((atual) => ({ ...atual, foco: { ...atual.foco, ...parcial } }))
 
   const enviar = (evento: FormEvent) => {
     evento.preventDefault()
@@ -68,6 +70,25 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
 
   return (
     <form className="form-visita" onSubmit={enviar} noValidate>
+      <CamposVisita visita={visita} proximos={proximos} aoMudar={mudar} />
+      {visita.tem_foco && <CamposFoco foco={visita.foco} aoMudar={mudarFoco} />}
+      <ListaFaltas faltas={faltas} />
+      <button type="submit" className="botao-principal" disabled={enviando}>
+        {enviando ? 'Enviando…' : 'Registrar visita'}
+      </button>
+    </form>
+  )
+}
+
+type CamposVisitaProps = {
+  visita: Visita
+  proximos: PontoProximo[]
+  aoMudar: (parcial: Partial<Visita>) => void
+}
+
+function CamposVisita({ visita, proximos, aoMudar: mudar }: CamposVisitaProps) {
+  return (
+    <>
       <label className="campo-texto">
         Seu código de agente
         <input
@@ -101,18 +122,18 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
         valor={visita.tem_foco}
         aoEscolher={(tem_foco) => mudar({ tem_foco })}
       />
-      {visita.tem_foco && <CamposFoco foco={visita.foco} aoMudar={mudarFoco} />}
-      {faltas.length > 0 && (
-        <ul className="form-visita__faltas" role="alert">
-          {faltas.map((falta) => (
-            <li key={falta}>{falta}</li>
-          ))}
-        </ul>
-      )}
-      <button type="submit" className="botao-principal" disabled={enviando}>
-        {enviando ? 'Enviando…' : 'Registrar visita'}
-      </button>
-    </form>
+    </>
+  )
+}
+
+function ListaFaltas({ faltas }: { faltas: string[] }) {
+  if (faltas.length === 0) return null
+  return (
+    <ul className="form-visita__faltas" role="alert">
+      {faltas.map((falta) => (
+        <li key={falta}>{falta}</li>
+      ))}
+    </ul>
   )
 }
 
@@ -143,10 +164,15 @@ function EscolhaPonto({ proximos, valor, aoEscolher }: EscolhaPontoProps) {
 
 function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<Foco>) => void }) {
   const [comprimindo, setComprimindo] = useState(false)
-  const escolherFoto = async (arquivo: File | undefined) => {
+  const [erroFoto, setErroFoto] = useState<string | null>(null)
+  const escolherFoto = (arquivo: File | undefined) => {
     if (!arquivo) return
     setComprimindo(true)
-    aoMudar({ foto: await comprimirFoto(arquivo).finally(() => setComprimindo(false)) })
+    setErroFoto(null)
+    comprimirFoto(arquivo)
+      .then((foto) => aoMudar({ foto }))
+      .catch(() => setErroFoto('Não deu para usar essa foto. Tire outra ou envie sem foto.'))
+      .finally(() => setComprimindo(false))
   }
   return (
     <>
@@ -179,6 +205,7 @@ function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<
           onChange={(e) => escolherFoto(e.target.files?.[0])}
         />
       </label>
+      {erroFoto && <p className="aviso aviso--erro">{erroFoto}</p>}
     </>
   )
 }

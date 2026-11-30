@@ -1,0 +1,181 @@
+/* Painel da vigilância (1920×1080, com ajuste para notebook 1366×768 no fim do arquivo). */
+.painel {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100vh;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.painel__marca {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.painel__marca h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.painel__marca span,
+.painel__aviso {
+  color: #59636e;
+}
+
+.faixa {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr;
+  gap: 12px;
+}
+
+.faixa__nivel,
+.faixa__cartao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.faixa__cartao {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.faixa__rotulo {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.faixa__destaque {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.faixa__tendencia {
+  font-weight: 600;
+}
+
+.faixa__tendencia--subindo {
+  color: #c62828;
+}
+
+.faixa__tendencia--caindo {
+  color: #2e7d32;
+}
+
+.faixa__tendencia--estavel {
+  color: #59636e;
+}
+
+.faixa__cartao svg {
+  width: 100%;
+}
+
+.faixa__eixo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #59636e;
+}
+
+.mapa {
+  position: relative;
+  min-height: 0;
+}
+
+.mapa__leaflet {
+  height: 100%;
+  border-radius: 8px;
+}
+
+/* Fundo em tons de cinza: as cores do mapa ficam só para a prioridade dos setores. */
+.mapa .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.9) brightness(1.05);
+}
+
+.mapa__legenda {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  z-index: 1000;
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.mapa__legenda i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  border: 1px solid #999;
+}
+
+.mapa__legenda .mapa__legenda-ponto-cego {
+  background: transparent;
+  border: 2px dashed #1f2328;
+  box-sizing: border-box;
+}
+
+.painel__corpo {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 12px;
+  min-height: 0;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: #59636e;
+}
+
+.rodape span:last-child {
+  margin-left: auto;
+}
+
+.rodape__selo {
+  padding: 3px 10px;
+  font-weight: 600;
+  color: #5c4400;
+  background: #fff3c4;
+  border: 1px solid #e6c84d;
+  border-radius: 999px;
+}
+
+/* Telas de notebook (1366×768): faixa e lateral mais compactas para sobrar altura ao mapa. */
+@media (max-height: 820px) {
+  .painel {
+    gap: 8px;
+    padding: 8px 12px 10px;
+  }
+
+  .faixa__nivel,
+  .faixa__cartao {
+    padding: 8px 12px;
+  }
+
+  .faixa__destaque {
+    font-size: 22px;
+  }
+
+  .faixa__cartao svg {
+    height: 36px;
+  }
+}
+
+@media (max-width: 1500px) {
+  .painel__corpo {
+    grid-template-columns: 1fr 420px;
+  }
+}

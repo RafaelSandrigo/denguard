@@ -31,6 +31,10 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M16 | Os scripts da F2 não têm anotações de tipo. | Adicionar type hints e checagem com mypy. | `etl/f2-cnpj/` |
 | M17 | O `geocodificar.py` chama o Nominatim direto e não dá para testar sem rede. | Isolar o cliente atrás de uma interface e usar um fake nos testes, como na F3. | `etl/f2-cnpj/geocodificar.py` |
 | M18 | Os scripts da F2 usam `print` em vez de log estruturado. | Trocar por log em JSON, no padrão de `docs/convencoes.md`. | `etl/f2-cnpj/` |
+| M21 | O `/plano-semana` distribui os setores em round-robin pelo ranking, e a mesma equipe vai de uma ponta a outra da cidade no dia. | Cada equipe pega o setor livre mais prioritário como âncora e completa com os candidatos mais próximos (centro via `ST_PointOnSurface`), entre os top `equipes × setores × 2`. | `docs/db/CONTRATO_API.md` (GET /plano-semana) |
+| M22 | O mapa usa os tiles oficiais do OpenStreetMap, que o `00_PLANO.md` desaconselha para a demo; a Carto, sugerida no plano, passou a exigir chave. | Avaliar um provedor com plano gratuito liberado por domínio (ex.: Stadia) e, com o provedor definido, fechar o `img-src` da CSP (M3). | `frontend/src/painel/MapaSetores.tsx` |
+| M23 | O `ClienteHibrido` e os mocks seguem no build de produção, e o POST /visitas do mock calcula o ranking sobre setores falsos. | Quando a F5 tiver todos os endpoints, usar só o `FetchHttpClient` em `main.tsx` e carregar o `MockHttpClient` apenas em desenvolvimento. | `frontend/src/main.tsx` |
+| M24 | O frontend recalcula os motivos do setor (`motivos()`), duplicando a coluna `motivos` da view; a API da F5 ainda não repassa o campo. | Repassar `motivos` em `SetorPropertiesResource` e, depois, apagar o cálculo do frontend. | `frontend/src/painel/diagnostico.ts` |
 
 ## Concluídas
 

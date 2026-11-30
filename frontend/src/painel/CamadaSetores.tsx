@@ -4,6 +4,7 @@ import { type RefObject, useCallback, useEffect, useRef } from 'react'
 import { GeoJSON, useMap } from 'react-leaflet'
 import type { SetorProps, SetoresCollection } from '../api/types'
 import { corPrioridade, type FaixaPrioridade } from './cores'
+import { escaparHtml, formatarIndice } from './setor'
 
 type SetorFeature = Feature<Geometry, SetorProps>
 type PoligonoSetor = Polygon & { feature?: SetorFeature }
@@ -119,7 +120,8 @@ function interacaoSetor(feature: SetorFeature, layer: Layer, interacao: Interaca
   caminho.on('click', () => aoSelecionar.current(feature.properties.cd_setor))
 }
 
+// O Leaflet põe o tooltip como HTML: o rótulo vem dos dados e por isso é escapado.
 function textoTooltip({ rotulo, prioridade, ranking, ponto_cego }: SetorProps): string {
   const alerta = ponto_cego ? '<br><em>Ponto cego: risco alto e sem vistoria</em>' : ''
-  return `<strong>${rotulo}</strong><br>Prioridade ${prioridade.toFixed(2)} · ${ranking}º${alerta}<br><small>Clique para ver o detalhe</small>`
+  return `<strong>${escaparHtml(rotulo)}</strong><br>Prioridade ${formatarIndice(prioridade)} · ${ranking}º${alerta}<br><small>Clique para ver o detalhe</small>`
 }

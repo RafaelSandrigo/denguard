@@ -6,6 +6,7 @@ import { Carregando } from './painel/Carregando'
 import { FaixaAlerta } from './painel/FaixaAlerta'
 import { Lateral } from './painel/Lateral'
 import { MapaSetores } from './painel/MapaSetores'
+import './painel/painel.css'
 import { Rodape } from './painel/Rodape'
 import { useRecurso } from './painel/useRecurso'
 

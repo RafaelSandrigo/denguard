@@ -14,10 +14,16 @@ export function useRecurso<T>(
 ): EstadoRecurso<T> {
   const [estado, setEstado] = useState<EstadoRecurso<T>>({ dados: null, erro: null })
 
+  // Quando `buscar` muda (ex.: outro número de equipes no plano), a resposta da busca anterior
+  // pode chegar depois da nova; o cleanup marca a anterior como obsoleta para ela não sobrescrever.
   useEffect(() => {
+    let obsoleta = false
     buscar(http)
-      .then((dados) => setEstado({ dados, erro: null }))
-      .catch((reason: Error) => setEstado({ dados: null, erro: reason.message }))
+      .then((dados) => !obsoleta && setEstado({ dados, erro: null }))
+      .catch((reason: Error) => !obsoleta && setEstado({ dados: null, erro: reason.message }))
+    return () => {
+      obsoleta = true
+    }
   }, [buscar, http])
 
   return estado

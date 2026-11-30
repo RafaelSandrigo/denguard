@@ -25,3 +25,20 @@ export function formatarPercentual(fracao: number): string {
 export function formatarIndice(valor: number): string {
   return valor.toFixed(2).replace('.', ',')
 }
+
+const ENTIDADES: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}
+
+/**
+ * Escapa texto vindo dos dados (nomes de rua do OSM, por exemplo) antes de entrar em HTML do Leaflet.
+ *
+ * Exemplo: `escaparHtml('Rua <A>')` devolve `'Rua &lt;A&gt;'`
+ */
+export function escaparHtml(texto: string): string {
+  return texto.replace(/[&<>"']/g, (caractere) => ENTIDADES[caractere])
+}

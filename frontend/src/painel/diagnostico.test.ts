@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SetorProps } from '../api/types'
-import { acoesSugeridas, motivos } from './diagnostico'
+import { acoesSugeridas, motivos, motivosDoSetor } from './diagnostico'
 
 const SEM_VISITA: SetorProps = {
   cd_setor: '350650805000002',
@@ -32,6 +32,7 @@ const VISITADO_COM_FOCO: SetorProps = {
   cobertura_30d: 0.2,
   indice_foco_30d: 0.1,
   foco_estimado: false,
+  risco_estrutural: 0.3,
   c_risco: 0.3,
   c_sem_cobertura: 0.6,
   c_foco: 1,
@@ -41,20 +42,43 @@ const VISITADO_COM_FOCO: SetorProps = {
 }
 
 describe('motivos', () => {
-  it('repete as frases do exemplo do contrato para um setor sem visita', () => {
+  it('repete o exemplo do contrato e não dá motivo de foco quando ele é estimado', () => {
     expect(motivos(SEM_VISITA)).toEqual([
       'risco estrutural alto (0,90)',
       'sem vistoria nos últimos 30 dias',
-      'foco estimado alto (sem visita, usa o risco estrutural)',
       'ponto cego',
     ])
   })
 
-  it('usa o índice real de foco e conta os pontos estratégicos vencidos', () => {
+  it('usa o índice com uma casa a partir de 20 imóveis vistoriados', () => {
     expect(motivos(VISITADO_COM_FOCO)).toEqual([
-      'índice de foco alto (10% dos imóveis)',
+      'índice de foco alto (10,0%)',
       '1 ponto estratégico vencido',
     ])
+  })
+
+  it('troca a porcentagem pela contagem abaixo de 20 imóveis vistoriados', () => {
+    const amostraPequena = {
+      ...VISITADO_COM_FOCO,
+      imoveis_trabalhados_30d: 9,
+      imoveis_com_foco_30d: 1,
+      c_sem_cobertura: 0.9,
+      pe_vencidos: 0,
+    }
+    expect(motivos(amostraPequena)).toEqual([
+      'cobertura baixa (9 de 300 domicílios)',
+      'foco em 1 de 9 imóveis vistoriados',
+    ])
+  })
+})
+
+describe('motivosDoSetor', () => {
+  it('prefere os motivos que vêm da API', () => {
+    expect(motivosDoSetor({ ...SEM_VISITA, motivos: ['da view'] })).toEqual(['da view'])
+  })
+
+  it('calcula quando a API ainda não manda o campo', () => {
+    expect(motivosDoSetor(SEM_VISITA)).toHaveLength(3)
   })
 })
 
