@@ -7,6 +7,7 @@ import { LocalizadorNavegador } from './agente/localizador'
 import { ClienteHibrido } from './api/ClienteHibrido'
 import { FetchHttpClient, type HttpClient } from './api/httpClient'
 import { MockHttpClient } from './api/MockHttpClient'
+import { DenunciaApp } from './denuncia/DenunciaApp'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento #root não encontrado em index.html')
@@ -32,11 +33,15 @@ function criarHttp(): HttpClient {
 // Composição: as dependências concretas são criadas aqui e injetadas nos componentes.
 const http = criarHttp()
 
-// Duas telas, sem biblioteca de rotas: o nginx devolve o index.html para qualquer caminho.
-const tela = window.location.pathname.startsWith('/agente') ? (
-  <AgenteApp http={http} localizador={new LocalizadorNavegador()} />
-) : (
-  <App http={http} />
-)
+// Três telas, sem biblioteca de rotas: o nginx devolve o index.html para qualquer caminho.
+function escolherTela(caminho: string) {
+  if (caminho.startsWith('/agente')) {
+    return <AgenteApp http={http} localizador={new LocalizadorNavegador()} />
+  }
+  if (caminho.startsWith('/denuncia')) {
+    return <DenunciaApp http={http} localizador={new LocalizadorNavegador()} />
+  }
+  return <App http={http} />
+}
 
-createRoot(rootElement).render(<StrictMode>{tela}</StrictMode>)
+createRoot(rootElement).render(<StrictMode>{escolherTela(window.location.pathname)}</StrictMode>)

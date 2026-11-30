@@ -1,3 +1,4 @@
+import { registrarDenunciaMock } from '../mocks/denunciaMock'
 import { type FontesPlano, montarPlanoSemana } from '../mocks/planoSemana'
 import { registrarVisitaMock } from '../mocks/visitaMock'
 import type { HttpClient } from './httpClient'
@@ -15,6 +16,14 @@ const CARREGAR: Record<string, () => Promise<unknown>> = {
   '/api/v1/pontos-cegos': () => import('../mocks/pontos_cegos.json').then((m) => m.default),
   '/api/v1/pontos-estrategicos': () =>
     import('../mocks/pontos_estrategicos.json').then((m) => m.default),
+}
+
+type RegistrarMock = (setores: SetoresCollection, form: FormData, id: number) => unknown
+
+// POSTs que o mock imita; os dois acham o setor pelo ponto, como a API faz com ST_Contains.
+const REGISTRAR: Record<string, RegistrarMock> = {
+  '/api/v1/visitas': registrarVisitaMock,
+  '/api/v1/denuncias': registrarDenunciaMock,
 }
 
 async function carregarFontes(): Promise<FontesPlano> {
@@ -36,7 +45,7 @@ async function carregarFontes(): Promise<FontesPlano> {
  * Exemplo: `<App http={new MockHttpClient()} />`
  */
 export class MockHttpClient implements HttpClient {
-  private visitasRegistradas = 0
+  private registros = 0
 
   async getJson<T>(path: string): Promise<T> {
     if (path.startsWith('/api/v1/plano-semana?')) return (await responderPlano(path)) as T
@@ -50,12 +59,15 @@ export class MockHttpClient implements HttpClient {
   }
 
   async postForm<T>(path: string, form: FormData): Promise<T> {
-    if (path !== '/api/v1/visitas') {
-      throw new Error(`MockHttpClient: sem mock de POST para "${path}"; esperado /api/v1/visitas`)
+    const registrar = REGISTRAR[path]
+    if (!registrar) {
+      throw new Error(
+        `MockHttpClient: sem mock de POST para "${path}"; esperado um de ${Object.keys(REGISTRAR).join(', ')}`,
+      )
     }
-    this.visitasRegistradas += 1
+    this.registros += 1
     const { setores } = await carregarFontes()
-    return registrarVisitaMock(setores, form, this.visitasRegistradas) as T
+    return registrar(setores, form, this.registros) as T
   }
 }
 

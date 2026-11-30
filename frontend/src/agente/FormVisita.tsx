@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
+import { CampoFoto } from './CampoFoto'
 import { Escolha, type Opcao } from './Escolha'
-import { comprimirFoto } from './foto'
 import type { PontoProximo } from './geo'
 import {
   type Foco,
@@ -163,17 +163,6 @@ function EscolhaPonto({ proximos, valor, aoEscolher }: EscolhaPontoProps) {
 }
 
 function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<Foco>) => void }) {
-  const [comprimindo, setComprimindo] = useState(false)
-  const [erroFoto, setErroFoto] = useState<string | null>(null)
-  const escolherFoto = (arquivo: File | undefined) => {
-    if (!arquivo) return
-    setComprimindo(true)
-    setErroFoto(null)
-    comprimirFoto(arquivo)
-      .then((foto) => aoMudar({ foto }))
-      .catch(() => setErroFoto('Não deu para usar essa foto. Tire outra ou envie sem foto.'))
-      .finally(() => setComprimindo(false))
-  }
   return (
     <>
       <Escolha
@@ -192,20 +181,11 @@ function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<
           onChange={(e) => aoMudar({ quantidade: Math.max(1, Number(e.target.value) || 1) })}
         />
       </label>
-      <label className="campo-foto">
-        {comprimindo
-          ? 'Preparando a foto…'
-          : foco.foto
-            ? 'Foto pronta ✓ (toque para trocar)'
-            : 'Tirar foto do foco (opcional)'}
-        <input
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={(e) => escolherFoto(e.target.files?.[0])}
-        />
-      </label>
-      {erroFoto && <p className="aviso aviso--erro">{erroFoto}</p>}
+      <CampoFoto
+        foto={foco.foto}
+        rotulo="Tirar foto do foco (opcional)"
+        aoEscolher={(foto) => aoMudar({ foto })}
+      />
     </>
   )
 }
