@@ -14,3 +14,6 @@ Thumbs.db
 
 # Contexto das imagens de produção: git archive do commit (make prod-release)
 .release/
+etl/*/brutos/
+etl/f2-cnpj/saida/*
+!etl/f2-cnpj/saida/pontos_estrategicos.csv
