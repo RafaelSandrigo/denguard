@@ -85,9 +85,10 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap) com as camadas de pontos estratégicos e de denúncias pendentes, que ligam e desligam, e funções puras de cor e formato. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
+| `src/sobre/` | Página pública do projeto (`/sobre`), fora do menu: o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
 | `src/marca/` | Identidade visual comum às três telas: o escudo do Denguard (`Logo`), ao lado do nome. O favicon (`public/favicon.svg`) é o mesmo escudo sobre fundo escuro. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
-| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia` ou painel). |
+| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia`, `/sobre` ou painel; regra em `src/rotas.ts`). |
 | `src/App.tsx` | Componente raiz do painel. |
 
 `main.tsx` injeta o `FetchHttpClient`, que fala com a API em `/api/v1`. Com `?mock` na URL, injeta o

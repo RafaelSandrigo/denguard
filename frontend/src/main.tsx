@@ -7,6 +7,8 @@ import { LocalizadorNavegador } from './agente/localizador'
 import { FetchHttpClient, type HttpClient } from './api/httpClient'
 import { MockHttpClient } from './api/MockHttpClient'
 import { DenunciaApp } from './denuncia/DenunciaApp'
+import { telaDoCaminho } from './rotas'
+import { SobreApp } from './sobre/SobreApp'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento #root não encontrado em index.html')
@@ -21,14 +23,14 @@ function criarHttp(): HttpClient {
 // Composição: as dependências concretas são criadas aqui e injetadas nos componentes.
 const http = criarHttp()
 
-// Três telas, sem biblioteca de rotas: o nginx devolve o index.html para qualquer caminho.
+// Quatro telas, sem biblioteca de rotas (src/rotas.ts): o nginx devolve o index.html para qualquer caminho.
 function escolherTela(caminho: string) {
-  if (caminho.startsWith('/agente')) {
-    return <AgenteApp http={http} localizador={new LocalizadorNavegador()} />
-  }
-  if (caminho.startsWith('/denuncia')) {
+  const tela = telaDoCaminho(caminho)
+  if (tela === 'agente') return <AgenteApp http={http} localizador={new LocalizadorNavegador()} />
+  if (tela === 'denuncia') {
     return <DenunciaApp http={http} localizador={new LocalizadorNavegador()} />
   }
+  if (tela === 'sobre') return <SobreApp />
   return <App http={http} />
 }
 
