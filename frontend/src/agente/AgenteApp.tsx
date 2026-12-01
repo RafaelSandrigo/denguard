@@ -3,6 +3,7 @@ import { enviarVisita, type RespostaVisita } from '../api/agenteApi'
 import type { HttpClient } from '../api/httpClient'
 import { fetchPontosEstrategicos, fetchSetores } from '../api/painelApi'
 import type { SetorProps } from '../api/types'
+import { Logo } from '../marca/Logo'
 import { useRecurso } from '../painel/useRecurso'
 import { pluralizar, separarRotulo } from '../painel/setor'
 import './agente.css'
@@ -50,7 +51,11 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
   return (
     <main className="agente">
       <header className="agente__topo">
-        <strong>Denguard</strong> <span>Visita de campo</span>
+        <strong>
+          <Logo tamanho={24} />
+          Denguard
+        </strong>{' '}
+        <span>Visita de campo</span>
       </header>
       <CartaoLocal
         posicao={local.posicao}

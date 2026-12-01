@@ -7,6 +7,7 @@ import {
   fetchSetores,
 } from './api/painelApi'
 import type { SetoresCollection, SetorProps } from './api/types'
+import { Logo } from './marca/Logo'
 import { Atalhos } from './painel/Atalhos'
 import { Carregando } from './painel/Carregando'
 import { FaixaAlerta } from './painel/FaixaAlerta'
@@ -30,7 +31,10 @@ function App({ http }: AppProps) {
   return (
     <main className="painel">
       <header className="painel__marca">
-        <h1>Denguard</h1>
+        <h1>
+          <Logo tamanho={28} />
+          Denguard
+        </h1>
         <span>Painel da vigilância · Birigui (SP)</span>
         <Atalhos busca={window.location.search} />
       </header>
