@@ -92,3 +92,8 @@ make prod-logs s=app
 make prod-artisan c="about"
 make prod-migrate
 ```
+
+## Licença
+
+[MIT](LICENSE). Dados de terceiros mantêm as licenças das fontes: IBGE, Receita Federal, InfoDengue,
+Open-Meteo e OpenStreetMap (ODbL).

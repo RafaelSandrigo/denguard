@@ -15,7 +15,6 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 
 | ID | Problema | Proposta | Origem |
 |---|---|---|---|
-| M1 | O projeto não tem licença declarada; sem ela, não é open source de fato. | Escolher a licença (ex.: MIT) e adicionar `LICENSE`. | Base do projeto |
 | M2 | Não há CI: o `make check` só roda na máquina de quem lembra. | Workflow do GitHub Actions rodando lint e testes em cada PR. | Base do projeto |
 | M3 | A CSP de produção libera `img-src https:` inteiro, por causa dos tiles de mapa ainda não escolhidos. | Restringir aos domínios do provedor de tiles quando ele for definido. | `docker/web/templates/default.conf.template` |
 | M4 | O fluxo de autenticação da SPA não está definido (Sanctum instalado, sem login). | Decidir entre sessão SPA (cookie) e token; registrar em ADR. | Base do projeto |
@@ -53,3 +52,4 @@ Use o próximo ID livre. Ao concluir, mova a linha para "Concluídas" com o comm
 | M31 | O frontend recalculava os motivos do setor; agora exibe a coluna `motivos` da view, que a F5 repassa (`e22a0ca`). | `3483685` |
 | M32 | O `/plano-semana` mandava a mesma equipe de uma ponta a outra da cidade (round-robin); agora divide os setores por proximidade. | PR #4 (`dc3db08`) |
 | M33 | O front usava o `ClienteHibrido` (API em parte, mock no resto); com todos os endpoints na F5, fala só com a API, e o mock fica para o `?mock`. | `15e48b2` |
+| M1 | Licença MIT declarada em `LICENSE`. | este commit |
