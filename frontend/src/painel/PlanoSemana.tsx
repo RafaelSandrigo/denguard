@@ -86,18 +86,20 @@ function ConteudoPlano({
   return (
     <>
       <p className={classeUrgencia(plano)}>{resumoPlano(plano)}</p>
-      {plano.equipes.map(({ equipe, setores }) => (
-        <div key={equipe} className="plano__equipe">
-          <h3>
-            Equipe {equipe} <small>· {plano.agentes_por_equipe} agentes</small>
-          </h3>
-          <ol>
-            {setores.map((setor) => (
-              <ItemPlano key={setor.cd_setor} setor={setor} aoSelecionar={aoSelecionar} />
-            ))}
-          </ol>
-        </div>
-      ))}
+      <div className="plano__equipes">
+        {plano.equipes.map(({ equipe, setores }) => (
+          <div key={equipe} className="plano__equipe">
+            <h3>
+              Equipe {equipe} <small>· {plano.agentes_por_equipe} agentes</small>
+            </h3>
+            <ol>
+              {setores.map((setor) => (
+                <ItemPlano key={setor.cd_setor} setor={setor} aoSelecionar={aoSelecionar} />
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
       <PesVencidos pontos={plano.pontos_estrategicos_vencidos} />
     </>
   )
@@ -127,7 +129,7 @@ function PesVencidos({ pontos }: { pontos: Plano['pontos_estrategicos_vencidos']
   if (pontos.length === 0) return null
   const restantes = pontos.length - PES_VISIVEIS
   return (
-    <div className="plano__equipe">
+    <div className="plano__equipe plano__vencidos">
       <h3>Pontos estratégicos vencidos ({pontos.length})</h3>
       <ul>
         {pontos.slice(0, PES_VISIVEIS).map(({ id, nome, dias_sem_vistoria }) => (

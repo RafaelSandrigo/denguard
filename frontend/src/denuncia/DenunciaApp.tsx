@@ -39,7 +39,7 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
   return (
     <main className="agente">
       <header className="agente__topo">
-        <strong>Denguard</strong> <span>Denúncia de foco · Birigui</span>
+        <Marca subtitulo="Denúncia de foco · Birigui (SP)" />
       </header>
       <Apresentacao />
       <CartaoLocal {...local} />

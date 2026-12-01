@@ -1,25 +1,39 @@
 import type { SetorProps } from '../api/types'
+import { corPrioridade, type FaixaPrioridade } from './cores'
 import { formatarIndice, pluralizar, separarRotulo } from './setor'
 
-type RankingProps = { setores: SetorProps[]; aoSelecionar: (cdSetor: string) => void }
+// Enquanto os setores do mapa não chegam não há escala; a barra fica na cor de acento.
+const COR_SEM_ESCALA = '#7FD9C4'
+
+type RankingProps = {
+  setores: SetorProps[]
+  faixas: FaixaPrioridade[] | null
+  selecionado: string | null
+  aoSelecionar: (cdSetor: string) => void
+}
 
 /**
  * Lista "onde agir primeiro": os setores mais prioritários, com o motivo resumido em selos.
  * Clicar num item abre o detalhe do setor e centraliza o mapa nele.
  *
- * Exemplo: `<Ranking setores={await fetchRanking(http)} aoSelecionar={setSelecionado} />`
+ * Exemplo: `<Ranking setores={await fetchRanking(http)} faixas={faixas} selecionado={cd} aoSelecionar={setSelecionado} />`
  */
-export function Ranking({ setores, aoSelecionar }: RankingProps) {
+export function Ranking({ setores, faixas, selecionado, aoSelecionar }: RankingProps) {
   return (
     <section className="lateral__bloco" aria-label="Ranking de prioridade">
-      <h2>Onde agir primeiro</h2>
+      <h2>Ranking de prioridade</h2>
       <p className="lateral__subtitulo">
         Top {setores.length} setores por prioridade · clique para detalhar
       </p>
       <ol className="ranking">
         {setores.map((setor) => (
           <li key={setor.cd_setor}>
-            <ItemRanking setor={setor} aoSelecionar={aoSelecionar} />
+            <ItemRanking
+              setor={setor}
+              cor={faixas ? corPrioridade(setor.prioridade, faixas) : COR_SEM_ESCALA}
+              ativo={setor.cd_setor === selecionado}
+              aoSelecionar={aoSelecionar}
+            />
           </li>
         ))}
       </ol>
@@ -27,16 +41,22 @@ export function Ranking({ setores, aoSelecionar }: RankingProps) {
   )
 }
 
-function ItemRanking({
-  setor,
-  aoSelecionar,
-}: {
+type ItemRankingProps = {
   setor: SetorProps
+  cor: string
+  ativo: boolean
   aoSelecionar: (cdSetor: string) => void
-}) {
+}
+
+function ItemRanking({ setor, cor, ativo, aoSelecionar }: ItemRankingProps) {
   const { titulo, complemento } = separarRotulo(setor.rotulo)
   return (
-    <button type="button" className="ranking__item" onClick={() => aoSelecionar(setor.cd_setor)}>
+    <button
+      type="button"
+      className={ativo ? 'ranking__item ranking__item--ativo' : 'ranking__item'}
+      aria-current={ativo ? 'true' : undefined}
+      onClick={() => aoSelecionar(setor.cd_setor)}
+    >
       <span className="ranking__posicao">{setor.ranking}º</span>
       <span className="ranking__nome">
         <strong>{titulo}</strong>
@@ -45,10 +65,10 @@ function ItemRanking({
           {complemento && <small>{complemento}</small>}
         </span>
       </span>
-      <span className="ranking__prioridade">
-        {formatarIndice(setor.prioridade)}
-        <i style={{ width: `${setor.prioridade * 100}%` }} />
+      <span className="ranking__barra" aria-hidden="true">
+        <i style={{ width: `${setor.prioridade * 100}%`, background: cor }} />
       </span>
+      <span className="ranking__prioridade">{formatarIndice(setor.prioridade)}</span>
     </button>
   )
 }

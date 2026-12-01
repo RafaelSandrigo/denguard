@@ -1,14 +1,105 @@
-:root {
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  color: #1f2328;
-  background: #f6f7f9;
+/* Fontes do Google Fonts (subset latin, que cobre o português) servidas pela própria origem:
+   a CSP de produção só aceita fonte e CSS de 'self'. Licença OFL em public/fonts/. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+/* Identidade visual: fundo escuro, painéis translúcidos e um acento verde-água. Os textos
+   claros sobre o fundo passam de 4,5:1 de contraste. */
+:root {
+  --fonte-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-numero: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fundo: #0b171b;
+  --fundo-mapa: #0d1a1f;
+  --superficie: rgb(255 255 255 / 0.035);
+  --superficie-forte: rgb(255 255 255 / 0.07);
+  --borda: rgb(255 255 255 / 0.08);
+  --borda-forte: rgb(255 255 255 / 0.16);
+  --texto: #e6efec;
+  --texto-secundario: #c9d8d4;
+  --texto-suave: #9db3ae;
+  --acento: #7fd9c4;
+  --acento-fundo: rgb(127 217 196 / 0.14);
+  --alerta: #f5a86a;
+  --chuva: #8ec5ff;
+  --vencido: #ff6b6b;
+  --claro: #f4f7f6;
+  --claro-texto: #0e1c20;
+  --claro-suave: #5b6e6a;
+  --escuro: #0e1c20;
+
+  font-family: var(--fonte-texto);
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* Textura de linhas de relevo, bem sutil, no fundo de todas as telas. */
 body {
+  min-height: 100vh;
   margin: 0;
+  background-color: var(--fundo);
+  background-image:
+    repeating-radial-gradient(
+      circle at 12% 18%,
+      transparent 0 34px,
+      rgb(127 217 196 / 0.045) 34px 35px
+    ),
+    repeating-radial-gradient(
+      circle at 88% 92%,
+      transparent 0 46px,
+      rgb(240 160 80 / 0.035) 46px 47px
+    );
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--acento);
+}
+
+a:hover {
+  color: #b5f0e2;
+}
+
+/* Foco sempre visível no teclado, em qualquer fundo: anel verde-água com folga. */
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.rotulo-maiusculo {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

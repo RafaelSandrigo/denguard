@@ -1,23 +1,33 @@
 import type { SetorProps } from '../api/types'
+import { type FaixaPrioridade, faixaPrioridade } from './cores'
 import { acoesSugeridas, COMPONENTES } from './diagnostico'
 import { formatarIndice, formatarPercentual, separarRotulo } from './setor'
 
-type DetalheSetorProps = { setor: SetorProps; aoFechar: () => void }
+// Sem escala carregada, o selo da prioridade fica no tom escuro do card.
+const SELO_SEM_ESCALA = { cor: '#0E1C20', texto: '#F4F7F6' }
+
+type DetalheSetorProps = {
+  setor: SetorProps
+  faixas: FaixaPrioridade[] | null
+  aoFechar: () => void
+}
 
 /**
  * Detalhe do setor clicado: por que ele tem essa prioridade e o que a equipe deve fazer.
  *
- * Exemplo: `<DetalheSetor setor={setor} aoFechar={() => setSelecionado(null)} />`
+ * Exemplo: `<DetalheSetor setor={setor} faixas={faixas} aoFechar={() => setSelecionado(null)} />`
  */
-export function DetalheSetor({ setor, aoFechar }: DetalheSetorProps) {
+export function DetalheSetor({ setor, faixas, aoFechar }: DetalheSetorProps) {
   const { titulo, complemento } = separarRotulo(setor.rotulo)
   return (
-    <section className="lateral__bloco detalhe" aria-label={`Detalhe do setor ${titulo}`}>
+    <section className="detalhe" aria-label={`Detalhe do setor ${titulo}`}>
       <header className="detalhe__cabecalho">
-        <div>
+        <div className="detalhe__titulo">
+          <span className="rotulo-maiusculo">Setor selecionado</span>
           <h2>{titulo}</h2>
-          <p className="lateral__subtitulo">{complemento ?? `Setor ${setor.cd_setor}`}</p>
+          <p>{complemento ?? `Setor ${setor.cd_setor}`}</p>
         </div>
+        <SeloPrioridade setor={setor} faixas={faixas} />
         <button
           type="button"
           className="botao-fechar"
@@ -29,27 +39,40 @@ export function DetalheSetor({ setor, aoFechar }: DetalheSetorProps) {
       </header>
       <ResumoSetor setor={setor} />
       <BarrasComponentes setor={setor} />
-      <Lista
-        titulo="Por que este setor"
-        itens={setor.motivos}
-        vazio="Nenhum componente acima de 0,6."
-      />
-      <Lista titulo="Ação sugerida" itens={acoesSugeridas(setor)} destaque />
+      <Motivos motivos={setor.motivos} />
+      <div className="detalhe__acao">
+        <h3 className="rotulo-maiusculo">Ação sugerida</h3>
+        <ul>
+          {acoesSugeridas(setor).map((acao) => (
+            <li key={acao}>{acao}</li>
+          ))}
+        </ul>
+      </div>
     </section>
+  )
+}
+
+function SeloPrioridade({ setor, faixas }: Omit<DetalheSetorProps, 'aoFechar'>) {
+  const { cor, texto } = faixas ? faixaPrioridade(setor.prioridade, faixas) : SELO_SEM_ESCALA
+  return (
+    <p className="detalhe__selo" style={{ background: cor, color: texto }}>
+      <strong>{formatarIndice(setor.prioridade)}</strong>
+      <span>prioridade · {setor.ranking}º</span>
+    </p>
   )
 }
 
 function ResumoSetor({ setor }: { setor: SetorProps }) {
   return (
     <dl className="detalhe__resumo">
-      <dt>Ranking</dt>
-      <dd>{setor.ranking}º</dd>
-      <dt>Prioridade</dt>
-      <dd>{formatarIndice(setor.prioridade)}</dd>
-      <dt>Vistoriados (30 dias)</dt>
-      <dd>{formatarPercentual(setor.cobertura_30d)}</dd>
-      <dt>Domicílios</dt>
-      <dd>{setor.domicilios.toLocaleString('pt-BR')}</dd>
+      <div>
+        <dt>Vistoriados (30 dias)</dt>
+        <dd>{formatarPercentual(setor.cobertura_30d)}</dd>
+      </div>
+      <div>
+        <dt>Domicílios</dt>
+        <dd>{setor.domicilios.toLocaleString('pt-BR')}</dd>
+      </div>
     </dl>
   )
 }
@@ -60,7 +83,7 @@ function BarrasComponentes({ setor }: { setor: SetorProps }) {
       {COMPONENTES.map(({ chave, nome, peso }) => (
         <div key={chave} className="componente">
           <span>
-            {nome} <small>peso {formatarPercentual(peso)}</small>
+            {nome} <small>· peso {formatarPercentual(peso)}</small>
             {chave === 'c_foco' && setor.foco_estimado && (
               <span className="selo">foco estimado</span>
             )}
@@ -75,18 +98,19 @@ function BarrasComponentes({ setor }: { setor: SetorProps }) {
   )
 }
 
-type ListaProps = { titulo: string; itens: string[]; vazio?: string; destaque?: boolean }
-
-function Lista({ titulo, itens, vazio, destaque = false }: ListaProps) {
+function Motivos({ motivos }: { motivos: string[] }) {
   return (
-    <div className={destaque ? 'detalhe__lista detalhe__lista--acao' : 'detalhe__lista'}>
-      <h3>{titulo}</h3>
-      {itens.length === 0 && vazio && <p className="lateral__subtitulo">{vazio}</p>}
-      <ul>
-        {itens.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+    <div className="detalhe__motivos">
+      <h3>Por que este setor</h3>
+      {motivos.length === 0 ? (
+        <p>Nenhum componente acima de 0,6.</p>
+      ) : (
+        <ul className="chips-motivo">
+          {motivos.map((motivo) => (
+            <li key={motivo}>{motivo}</li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

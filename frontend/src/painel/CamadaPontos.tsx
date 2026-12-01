@@ -4,7 +4,7 @@ import { LayerGroup, Marker, Tooltip } from 'react-leaflet'
 import type { PontoEstrategicoProps, PontosEstrategicosCollection } from '../api/types'
 import { avisoPrecisao, CATEGORIAS, classeMarcador, situacaoPonto } from './pontos'
 
-const TAMANHO_MARCADOR = 18
+const TAMANHO_MARCADOR = 24
 
 /**
  * Pontos estratégicos (borracharias, desmanches...) sobre os setores: letra da categoria,
@@ -32,7 +32,7 @@ export function CamadaPontos({ pontos }: { pontos: PontosEstrategicosCollection 
     <LayerGroup>
       {marcadores.map(({ ponto, posicao, icone }) => (
         <Marker key={ponto.id} position={posicao} icon={icone} keyboard={false}>
-          <Tooltip direction="top" offset={[0, -8]}>
+          <Tooltip direction="top" offset={[0, -12]}>
             <DicaPonto ponto={ponto} />
           </Tooltip>
         </Marker>

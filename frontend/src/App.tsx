@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { HttpClient } from './api/httpClient'
 import {
   fetchAlerta,
@@ -7,7 +7,9 @@ import {
   fetchSetores,
 } from './api/painelApi'
 import type { SetoresCollection, SetorProps } from './api/types'
+import { Cabecalho } from './painel/Cabecalho'
 import { Carregando } from './painel/Carregando'
+import { calcularFaixas } from './painel/cores'
 import { FaixaAlerta } from './painel/FaixaAlerta'
 import { Lateral } from './painel/Lateral'
 import { MapaSetores } from './painel/MapaSetores'
@@ -25,38 +27,47 @@ function App({ http }: AppProps) {
   const pontos = useRecurso(fetchPontosEstrategicos, http)
   const denuncias = useRecurso(fetchDenunciasPendentes, http)
   const [selecionado, setSelecionado] = useState<string | null>(null)
+  // Uma escala só para o mapa, o ranking e o detalhe: a mesma cor quer dizer a mesma faixa.
+  const faixas = useMemo(
+    () =>
+      setores.dados
+        ? calcularFaixas(setores.dados.features.map(({ properties }) => properties.prioridade))
+        : null,
+    [setores.dados],
+  )
 
   return (
-    <main className="painel">
-      <header className="painel__marca">
-        <h1>Denguard</h1>
-        <span>Painel da vigilância · Birigui (SP)</span>
-      </header>
+    <div className="painel">
+      <Cabecalho dataReferencia={setores.dados?.data_referencia ?? null} />
       <Carregando estado={alerta} nome="o alerta">
         {(dados) => <FaixaAlerta alerta={dados} />}
       </Carregando>
-      <div className="painel__corpo">
+      <main className="painel__corpo">
         <Carregando estado={setores} nome="os setores">
-          {(dados) => (
-            <MapaSetores
-              setores={dados}
-              pontos={pontos.dados}
-              denuncias={denuncias.dados}
-              selecionado={selecionado}
-              aoSelecionar={setSelecionado}
-            />
-          )}
+          {(dados) =>
+            faixas && (
+              <MapaSetores
+                setores={dados}
+                faixas={faixas}
+                pontos={pontos.dados}
+                denuncias={denuncias.dados}
+                selecionado={selecionado}
+                aoSelecionar={setSelecionado}
+              />
+            )
+          }
         </Carregando>
-        <aside className="lateral">
+        <aside className="lateral" aria-label="Setores prioritários">
           <Lateral
             http={http}
+            faixas={faixas}
             setor={encontrarSetor(setores.dados, selecionado)}
             aoSelecionar={setSelecionado}
           />
         </aside>
-      </div>
-      <Rodape dataReferencia={setores.dados?.data_referencia ?? null} />
-    </main>
+      </main>
+      <Rodape />
+    </div>
   )
 }
 

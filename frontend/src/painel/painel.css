@@ -3,203 +3,530 @@
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   height: 100vh;
-  padding: 12px 16px 16px;
+  padding: 18px 28px 16px;
   box-sizing: border-box;
-  gap: 12px;
+  gap: 16px;
 }
 
-.painel__marca {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.painel__marca h1 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.painel__marca span,
 .painel__aviso {
-  color: #59636e;
+  margin: 0;
+  color: var(--texto-suave);
 }
 
+/* Cabeçalho: marca, telas e situação dos dados. */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.marca__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.marca h1 {
+  margin: 0;
+  font:
+    700 24px/1.1 var(--fonte-titulo),
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.marca span {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.telas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.telas__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.telas__item:hover {
+  color: var(--texto);
+  background: var(--superficie-forte);
+}
+
+.telas__item--atual,
+.telas__item--atual:hover {
+  font-weight: 600;
+  color: var(--fundo);
+  background: var(--acento);
+}
+
+.cabecalho__situacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.cabecalho__referencia {
+  font-family: var(--fonte-numero);
+}
+
+/* Tracejado laranja: avisa sem parecer alerta de saúde. */
+.selo-simulado {
+  padding: 5px 10px;
+  color: #f5c08a;
+  border: 1px dashed #f0a050;
+  border-radius: 6px;
+}
+
+/* Faixa do alerta: nível, casos e chuva. */
 .faixa {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
 }
 
-.faixa__nivel,
 .faixa__cartao {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 12px 16px;
-  border-radius: 8px;
+  gap: 6px;
+  padding: 14px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
 }
 
-.faixa__cartao {
-  background: #fff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-}
-
-.faixa__rotulo {
-  font-size: 13px;
-  opacity: 0.85;
+.faixa__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
 }
 
 .faixa__destaque {
-  font-size: 30px;
-  line-height: 1.1;
+  font:
+    700 36px/1 var(--fonte-titulo),
+    sans-serif;
+}
+
+.faixa__numero {
+  font-family: var(--fonte-numero);
+}
+
+.faixa__chuva {
+  color: var(--chuva);
+}
+
+.faixa__complemento {
+  font-size: 15px;
+  color: var(--texto-secundario);
+}
+
+.faixa__nota {
+  font-size: 13px;
+  color: var(--texto-suave);
 }
 
 .faixa__tendencia {
+  font-size: 14px;
   font-weight: 600;
 }
 
 .faixa__tendencia--subindo {
-  color: #c62828;
+  color: var(--alerta);
 }
 
 .faixa__tendencia--caindo {
-  color: #2e7d32;
+  color: var(--acento);
 }
 
 .faixa__tendencia--estavel {
-  color: #59636e;
+  color: var(--texto-suave);
 }
 
 .faixa__cartao svg {
+  display: block;
   width: 100%;
+  height: 34px;
 }
 
 .faixa__eixo {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
-  color: #59636e;
+  font:
+    500 11px var(--fonte-numero),
+    monospace;
+  color: #8fa6a1;
 }
 
+/* Cartão do nível nas cores do InfoDengue, em versão escura para o fundo do painel. */
+.faixa__nivel {
+  background: var(--nivel-fundo);
+  border-color: var(--nivel-borda);
+}
+
+.faixa__nivel .rotulo-maiusculo,
+.faixa__nivel .faixa__nota {
+  color: var(--nivel-suave);
+}
+
+.faixa__nivel .faixa__destaque {
+  color: var(--nivel-destaque);
+}
+
+.faixa__nivel .faixa__complemento {
+  color: var(--nivel-texto);
+}
+
+.faixa__nivel--1 {
+  --nivel-fundo: #123b33;
+  --nivel-borda: #2e7d69;
+  --nivel-destaque: #7fd9c4;
+  --nivel-texto: #cfefe6;
+  --nivel-suave: #a9cfc5;
+}
+
+.faixa__nivel--2 {
+  --nivel-fundo: #3a3214;
+  --nivel-borda: #8c7a1f;
+  --nivel-destaque: #f2d25c;
+  --nivel-texto: #f3e8c0;
+  --nivel-suave: #d9cc9a;
+}
+
+.faixa__nivel--3 {
+  --nivel-fundo: #3e2614;
+  --nivel-borda: #9a5a26;
+  --nivel-destaque: #f5a86a;
+  --nivel-texto: #f5dcc6;
+  --nivel-suave: #e3bf9f;
+}
+
+.faixa__nivel--4 {
+  --nivel-fundo: #3f1419;
+  --nivel-borda: #a8323f;
+  --nivel-destaque: #ff8a8a;
+  --nivel-texto: #f6cfcf;
+  --nivel-suave: #e6aeae;
+}
+
+.painel__corpo {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* Mapa: título com os botões das camadas e, embaixo, o Leaflet. */
 .mapa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0a1418;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+}
+
+.mapa__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.mapa__topo h2 {
+  margin: 0;
+  font:
+    700 17px var(--fonte-titulo),
+    sans-serif;
+}
+
+.mapa__camadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  font:
+    500 13px var(--fonte-texto),
+    sans-serif;
+  color: var(--texto);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--borda-forte);
+  border-radius: 999px;
+}
+
+.chip:hover {
+  border-color: rgb(255 255 255 / 0.35);
+}
+
+.chip[aria-pressed='true'] {
+  background: rgb(127 217 196 / 0.16);
+}
+
+/* A bolinha cheia repete o estado ligado, que não depende só da cor de fundo. */
+.chip__marca {
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--acento);
+  border-radius: 50%;
+}
+
+.chip[aria-pressed='true'] .chip__marca {
+  background: var(--acento);
+}
+
+.mapa__area {
   position: relative;
+  flex: 1;
   min-height: 0;
 }
 
 .mapa__leaflet {
   height: 100%;
-  border-radius: 8px;
+  font-family: var(--fonte-texto);
+  background: var(--fundo-mapa);
 }
 
-/* Fundo em tons de cinza: as cores do mapa ficam só para a prioridade dos setores. */
+/* Fundo escuro e sem cor a partir dos tiles do OSM: as cores do mapa ficam só para a
+   prioridade dos setores. */
 .mapa .leaflet-tile-pane {
-  filter: grayscale(1) contrast(0.9) brightness(1.05);
+  filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(0.95) contrast(0.85);
+}
+
+.mapa .leaflet-tooltip {
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--claro-texto);
+  background: var(--claro);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+
+.mapa .leaflet-tooltip-top::before {
+  border-top-color: var(--claro);
+}
+
+.mapa .leaflet-tooltip-bottom::before {
+  border-bottom-color: var(--claro);
+}
+
+.mapa .leaflet-tooltip-left::before {
+  border-left-color: var(--claro);
+}
+
+.mapa .leaflet-tooltip-right::before {
+  border-right-color: var(--claro);
+}
+
+.mapa .leaflet-control-attribution {
+  color: var(--texto-suave);
+  background: rgb(10 20 24 / 0.85);
+}
+
+.mapa .leaflet-control-attribution a {
+  color: var(--acento);
+}
+
+.mapa .leaflet-bar {
+  overflow: hidden;
+  border: 1px solid var(--borda-forte);
+  border-radius: 12px;
+}
+
+.mapa .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  color: var(--texto);
+  background: rgb(10 20 24 / 0.9);
+  border-bottom-color: var(--borda);
+}
+
+.mapa .leaflet-bar a:hover {
+  background: #1a2a2f;
 }
 
 .mapa__legenda {
   position: absolute;
-  right: 12px;
-  bottom: 24px;
+  left: 14px;
+  bottom: 14px;
   z-index: 1000;
   display: grid;
-  gap: 4px;
-  padding: 8px 12px;
-  font-size: 13px;
-  background: #fff;
-  border-radius: 6px;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  gap: 10px;
+  max-width: 420px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #b7c8c4;
+  background: rgb(10 20 24 / 0.9);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
 }
 
-.mapa__legenda i {
-  display: inline-block;
+.legenda__grupo {
+  display: grid;
+  gap: 6px;
+}
+
+.legenda__escala {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(64px, auto));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda__escala li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font:
+    500 10.5px var(--fonte-numero),
+    monospace;
+}
+
+.legenda__escala i {
+  display: block;
+  height: 10px;
+}
+
+.legenda__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.legenda__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legenda__ponto-cego {
   width: 14px;
   height: 14px;
-  vertical-align: -2px;
-  border: 1px solid #999;
-}
-
-.mapa__legenda .mapa__legenda-ponto-cego {
-  background: transparent;
-  border: 2px dashed #1f2328;
   box-sizing: border-box;
+  border: 1.5px dashed var(--claro);
 }
 
-.mapa__legenda-titulo {
-  margin-top: 6px;
-}
-
-.mapa__legenda-categorias {
+.legenda__categorias {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: 2px 10px;
-  font-size: 12px;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px 12px;
 }
 
-/* Marcador de ponto estratégico: letra da categoria; verde em dia, vermelho vencido. */
+.legenda__categorias b {
+  font-family: var(--fonte-numero);
+  color: var(--texto);
+}
+
+/* Marcador de ponto estratégico: letra da categoria; verde-água em dia, vermelho vencido. */
 .pe {
   display: inline-grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   font:
-    700 10px/1 system-ui,
-    sans-serif;
-  color: #fff;
-  border: 2px solid #fff;
+    700 11px/1 var(--fonte-numero),
+    monospace;
+  color: var(--pe-cor);
+  background: var(--fundo);
+  border: 2.5px solid var(--pe-cor);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
   box-sizing: border-box;
 }
 
 .pe--em-dia {
-  background: #1a7f37;
+  --pe-cor: var(--acento);
 }
 
 .pe--vencido {
-  background: #d1242f;
+  --pe-cor: var(--vencido);
 }
 
 /* Local vindo da rua ou do CEP: contorno tracejado avisa que o ponto pode estar a quadras dali. */
 .pe--aproximado {
-  box-shadow: none;
-  outline: 2px dashed #1f2328;
-  outline-offset: 0;
-}
-
-.mapa__legenda-situacoes {
-  display: flex;
-  gap: 10px;
-  font-size: 12px;
+  border-style: dashed;
 }
 
 /* Na legenda o marcador é só a amostra de cor e contorno, sem letra. */
 .mapa__legenda .pe {
-  width: 12px;
-  height: 12px;
-  margin-right: 2px;
-  vertical-align: -2px;
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  box-shadow: none;
 }
 
-/* Denúncia de morador: quadrado azul com "!", forma e cor que nenhuma outra camada usa. */
+/* Denúncia de morador: losango azul com "!", forma e cor que nenhuma outra camada usa. O
+   losango é o ::before girado, para o "!" ficar em pé. Sem position aqui: no mapa o Leaflet
+   já posiciona o marcador como absolute. */
 .denuncia {
   display: inline-grid;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  isolation: isolate;
+  width: 20px;
+  height: 20px;
   font:
-    800 11px/1 system-ui,
+    800 11px/1 var(--fonte-texto),
     sans-serif;
-  color: #fff;
-  background: #0b57d0;
-  border: 2px solid #fff;
+  color: var(--fundo);
+}
+
+.denuncia::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: var(--chuva);
+  border: 2px solid var(--fundo);
   border-radius: 3px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
-  box-sizing: border-box;
+  transform: rotate(45deg);
 }
 
 .mapa__legenda .denuncia {
-  vertical-align: -3px;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
 }
 
 /* A dica do Leaflet não quebra linha; o texto do morador pode ser longo, então quebra em 260 px. */
@@ -210,57 +537,37 @@
   white-space: normal;
 }
 
-.painel__corpo {
-  display: grid;
-  grid-template-columns: 1fr 480px;
-  gap: 12px;
-  min-height: 0;
-}
-
 .rodape {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   font-size: 12px;
-  color: #59636e;
-}
-
-.rodape span:last-child {
-  margin-left: auto;
-}
-
-.rodape__selo {
-  padding: 3px 10px;
-  font-weight: 600;
-  color: #5c4400;
-  background: #fff3c4;
-  border: 1px solid #e6c84d;
-  border-radius: 999px;
+  color: #8fa6a1;
 }
 
 /* Telas de notebook (1366×768): faixa e lateral mais compactas para sobrar altura ao mapa. */
 @media (max-height: 820px) {
   .painel {
-    gap: 8px;
-    padding: 8px 12px 10px;
+    gap: 10px;
+    padding: 10px 16px;
   }
 
-  .faixa__nivel,
   .faixa__cartao {
-    padding: 8px 12px;
+    gap: 4px;
+    padding: 8px 14px;
   }
 
   .faixa__destaque {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .faixa__cartao svg {
-    height: 36px;
+    height: 24px;
   }
 }
 
 @media (max-width: 1500px) {
   .painel__corpo {
-    grid-template-columns: 1fr 420px;
+    grid-template-columns: 1fr 400px;
   }
 }

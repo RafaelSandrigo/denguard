@@ -1,6 +1,6 @@
 import type { CategoriaPe, PontoEstrategicoProps } from '../api/types'
 
-// Letra no marcador em vez de ícone desenhado: fica legível em 18 px e não depende de imagem
+// Letra no marcador em vez de ícone desenhado: fica legível em 24 px e não depende de imagem
 // externa (a CSP só libera imagem de https e data:, e o mapa já tem muita informação de cor).
 export const CATEGORIAS: Record<CategoriaPe, { letra: string; nome: string }> = {
   borracharia: { letra: 'B', nome: 'Borracharia' },

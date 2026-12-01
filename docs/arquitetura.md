@@ -82,12 +82,14 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 |---|---|
 | `src/api/` | Acesso à API: `HttpClient` (interface) e uma função por endpoint (`fetchHealthStatus`). |
 | `src/test/` | Fakes nomeados para os testes (`FakeHttpClient`). |
-| `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap) com as camadas de pontos estratégicos e de denúncias pendentes, que ligam e desligam, e funções puras de cor e formato. |
+| `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap escurecidos por filtro CSS) com as camadas de pontos estratégicos e de denúncias pendentes, que ligam e desligam, e funções puras de cor e formato. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia` ou painel). |
 | `src/App.tsx` | Componente raiz do painel. |
+| `src/index.css` | Identidade visual comum às telas: cores (variáveis CSS), fontes e foco visível. |
+| `public/fonts/` | Space Grotesk, Inter e JetBrains Mono (Google Fonts, licença OFL) servidas pela própria origem, porque a CSP só aceita fonte de `'self'`. |
 
 `main.tsx` injeta o `FetchHttpClient`, que fala com a API em `/api/v1`. Com `?mock` na URL, injeta o
 `MockHttpClient`, que responde com os dados de `src/mocks/` no mesmo formato: é o plano B para a gravação se a API

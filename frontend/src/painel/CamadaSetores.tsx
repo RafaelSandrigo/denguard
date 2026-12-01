@@ -69,16 +69,30 @@ function encontrarPoligono(
 }
 
 // Ponto cego (risco alto e quase sem visita) ganha borda tracejada: é o achado que o painel
-// precisa mostrar primeiro, mesmo quando a cor sozinha não chama atenção.
-const BORDA_PONTO_CEGO: PathOptions = { color: '#1f2328', weight: 2, dashArray: '5 4' }
-const BORDA_COMUM: PathOptions = { color: '#fff', weight: 1, dashArray: undefined }
-const BORDA_SELECIONADO: PathOptions = { color: '#0b57d0', weight: 4, dashArray: undefined }
-const ESTILO_DESTAQUE: PathOptions = {
-  color: '#1f2328',
-  weight: 3,
-  dashArray: undefined,
-  fillOpacity: 0.75,
+// precisa mostrar primeiro, mesmo quando a cor sozinha não chama atenção. No fundo escuro, as
+// bordas claras se destacam e as escuras só separam os setores vizinhos.
+const BORDA_PONTO_CEGO: PathOptions = {
+  color: '#F4F7F6',
+  weight: 1.5,
+  opacity: 0.9,
+  dashArray: '4 4',
 }
+const BORDA_COMUM: PathOptions = { color: '#0B171B', weight: 1, opacity: 0.8, dashArray: undefined }
+const BORDA_SELECIONADO: PathOptions = {
+  color: '#FFFFFF',
+  weight: 4,
+  opacity: 1,
+  dashArray: undefined,
+}
+const ESTILO_DESTAQUE: PathOptions = {
+  color: '#7FD9C4',
+  weight: 2.5,
+  opacity: 1,
+  dashArray: undefined,
+  fillOpacity: 0.9,
+}
+const OPACIDADE_COMUM = 0.68
+const OPACIDADE_SELECIONADO = 0.92
 
 function estiloSetor(
   faixas: FaixaPrioridade[],
@@ -88,9 +102,9 @@ function estiloSetor(
   const props = feature?.properties
   const fillColor = corPrioridade(props?.prioridade ?? 0, faixas)
   if (props && props.cd_setor === selecionado)
-    return { ...BORDA_SELECIONADO, fillColor, fillOpacity: 0.75 }
+    return { ...BORDA_SELECIONADO, fillColor, fillOpacity: OPACIDADE_SELECIONADO }
   const borda = props?.ponto_cego ? BORDA_PONTO_CEGO : BORDA_COMUM
-  return { ...borda, fillColor, fillOpacity: 0.6 }
+  return { ...borda, fillColor, fillOpacity: OPACIDADE_COMUM }
 }
 
 type Destaque = { caminho: Path; restaurar: () => void }

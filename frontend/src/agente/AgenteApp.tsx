@@ -47,7 +47,7 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
   return (
     <main className="agente">
       <header className="agente__topo">
-        <strong>Denguard</strong> <span>Visita de campo</span>
+        <Marca subtitulo="Visita de campo · Birigui (SP)" />
       </header>
       <CartaoLocal
         posicao={local.posicao}

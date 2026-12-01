@@ -1,18 +1,14 @@
 import type { Alerta, DiaPrevisao, NivelAlerta, SemanaHistorico, Tendencia } from '../api/types'
 
-export type InfoNivel = { cor: string; texto: string; nome: string; descricao: string }
+export type InfoNivel = { cor: string; nome: string; descricao: string }
 
 // Cores e significados do InfoDengue: o painel fala a mesma língua da vigilância epidemiológica.
+// A cor pinta as barras do histórico; o cartão do nível usa a versão escura em painel.css.
 const NIVEIS: Record<NivelAlerta, InfoNivel> = {
-  1: { cor: '#2e9d4f', texto: '#fff', nome: 'Verde', descricao: 'Baixa transmissão' },
-  2: {
-    cor: '#f2c40f',
-    texto: '#1f2328',
-    nome: 'Amarelo',
-    descricao: 'Atenção: clima favorável ao mosquito',
-  },
-  3: { cor: '#f07b16', texto: '#fff', nome: 'Laranja', descricao: 'Transmissão sustentada' },
-  4: { cor: '#d62828', texto: '#fff', nome: 'Vermelho', descricao: 'Epidemia' },
+  1: { cor: '#2e9d4f', nome: 'Verde', descricao: 'Baixa transmissão' },
+  2: { cor: '#f2c40f', nome: 'Amarelo', descricao: 'Atenção: clima favorável ao mosquito' },
+  3: { cor: '#f07b16', nome: 'Laranja', descricao: 'Transmissão sustentada' },
+  4: { cor: '#d62828', nome: 'Vermelho', descricao: 'Epidemia' },
 }
 
 /**
