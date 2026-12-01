@@ -24,6 +24,27 @@
   color: #59636e;
 }
 
+/* Atalhos do gestor para as telas de campo, à direita do título, discretos. */
+.atalhos {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.atalhos a {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b57d0;
+  text-decoration: none;
+  background: #e8f0fe;
+  border-radius: 999px;
+}
+
+.atalhos a:hover {
+  background: #d3e3fd;
+}
+
 .faixa {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr;
