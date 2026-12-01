@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkDaTela } from './atalhos'
+import { linkDaTela } from './linkDaTela'
 
 describe('linkDaTela', () => {
   it('mantém o ?mock para o plano B da gravação', () => {
