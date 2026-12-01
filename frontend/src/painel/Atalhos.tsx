@@ -1,4 +1,4 @@
-import { linkDaTela } from './atalhos'
+import { linkDaTela } from './linkDaTela'
 
 type AtalhosProps = { busca: string }
 
