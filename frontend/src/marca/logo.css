@@ -1,0 +1,6 @@
+/* Em linha com o nome, sem mexer no alinhamento do cabeçalho: o título continua dando a linha
+   de base, e o escudo desce um pouco para ficar centrado nas letras. */
+.logo {
+  margin-right: 0.3em;
+  vertical-align: -0.28em;
+}

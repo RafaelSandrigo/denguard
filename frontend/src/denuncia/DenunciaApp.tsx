@@ -5,6 +5,7 @@ import { CampoFoto } from '../agente/CampoFoto'
 import type { Localizador, Posicao } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { useLocalizacao } from '../agente/useLocalizacao'
+import { Logo } from '../marca/Logo'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
 import './denuncia.css'
@@ -42,7 +43,11 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
   return (
     <main className="agente">
       <header className="agente__topo">
-        <strong>Denguard</strong> <span>Denúncia de foco · Birigui</span>
+        <strong>
+          <Logo tamanho={24} />
+          Denguard
+        </strong>{' '}
+        <span>Denúncia de foco · Birigui</span>
       </header>
       <Apresentacao />
       <CartaoLocal {...local} />
