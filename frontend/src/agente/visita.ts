@@ -43,6 +43,28 @@ export const VISITA_VAZIA: Visita = {
 }
 
 /**
+ * Se a visita registra foco. Foco só existe em imóvel trabalhado: fechado ou recusado não foi
+ * vistoriado por dentro (regra de coerência do POST /visitas, que responde 422).
+ *
+ * Exemplo: `comFoco({ ...visita, situacao: 'fechado', tem_foco: true })` devolve `false`
+ */
+export function comFoco(visita: Visita): boolean {
+  return visita.situacao === 'trabalhado' && visita.tem_foco === true
+}
+
+/**
+ * Troca a situação mantendo a visita coerente: fechado ou recusado zera o foco ("Não"), e voltar
+ * para trabalhado pede a resposta de novo, em vez de herdar o "Não" automático.
+ *
+ * Exemplo: `comSituacao(visita, 'fechado').tem_foco` devolve `false`
+ */
+export function comSituacao(visita: Visita, situacao: Situacao): Visita {
+  if (situacao !== 'trabalhado') return { ...visita, situacao, tem_foco: false }
+  if (visita.situacao === 'trabalhado') return visita
+  return { ...visita, situacao, tem_foco: null }
+}
+
+/**
  * O que falta preencher antes de enviar, em frases para mostrar ao agente. Lista vazia = pode enviar.
  *
  * Exemplo: `validarVisita(VISITA_VAZIA)` devolve `['Informe seu código de agente.', ...]`
@@ -52,12 +74,15 @@ export function validarVisita(visita: Visita): string[] {
   if (!visita.agente.trim()) faltas.push('Informe seu código de agente.')
   if (!visita.tipo_imovel) faltas.push('Escolha o tipo de imóvel.')
   if (!visita.situacao) faltas.push('Escolha a situação da visita.')
-  if (visita.tem_foco === null) faltas.push('Diga se encontrou foco.')
+  if (visita.situacao === 'trabalhado' && visita.tem_foco === null) {
+    faltas.push('Diga se encontrou foco.')
+  }
   if (visita.tipo_imovel === 'ponto_estrategico' && !visita.ponto_estrategico_id) {
     faltas.push('Escolha qual ponto estratégico foi vistoriado.')
   }
-  if (visita.tem_foco && !visita.foco.tipo_deposito)
+  if (comFoco(visita) && !visita.foco.tipo_deposito) {
     faltas.push('Escolha o tipo de depósito do foco.')
+  }
   return faltas
 }
 
@@ -74,11 +99,11 @@ export function montarFormVisita(visita: Visita, posicao: Coordenada): FormData 
   form.append('agente', visita.agente.trim())
   form.append('tipo_imovel', visita.tipo_imovel ?? '')
   form.append('situacao', visita.situacao ?? '')
-  form.append('tem_foco', visita.tem_foco ? '1' : '0')
+  form.append('tem_foco', comFoco(visita) ? '1' : '0')
   if (visita.tipo_imovel === 'ponto_estrategico' && visita.ponto_estrategico_id) {
     form.append('ponto_estrategico_id', String(visita.ponto_estrategico_id))
   }
-  if (visita.tem_foco) anexarFoco(form, visita.foco)
+  if (comFoco(visita)) anexarFoco(form, visita.foco)
   return form
 }
 

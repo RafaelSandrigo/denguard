@@ -1,5 +1,5 @@
 import type { RespostaVisita } from '../api/agenteApi'
-import { HttpRequestError } from '../api/httpClient'
+import { erroForaDosSetores } from './erros'
 import type { SetoresCollection, SetorProps } from '../api/types'
 import { setorDoPonto } from '../agente/geo'
 
@@ -16,14 +16,7 @@ export function registrarVisitaMock(
 ): RespostaVisita {
   const ponto = { lat: Number(form.get('lat')), lon: Number(form.get('lon')) }
   const setor = setorDoPonto(setores, ponto)
-  if (!setor) {
-    throw new HttpRequestError(
-      '/api/v1/visitas',
-      422,
-      'POST',
-      'A localização está fora dos setores de Birigui.',
-    )
-  }
+  if (!setor) throw erroForaDosSetores('/api/v1/visitas', ponto)
   const prioridade = prioridadeAposVisita(setor, form.get('situacao') === 'trabalhado')
   const ranking =
     1 +
