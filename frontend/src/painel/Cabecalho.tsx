@@ -1,12 +1,7 @@
-// As três telas do app; o caminho é o mesmo que o main.tsx usa para escolher a tela.
-const TELAS = [
-  { caminho: '/', nome: 'Painel' },
-  { caminho: '/agente', nome: 'Visita de campo' },
-  { caminho: '/denuncia', nome: 'Denúncia' },
-]
+import { Atalhos } from './Atalhos'
 
 /**
- * Topo do painel: marca, atalhos para as outras telas, data de referência dos dados e o aviso
+ * Topo do painel: marca, atalhos para as telas de campo, data de referência dos dados e o aviso
  * de que as visitas de campo são simuladas.
  *
  * Exemplo: `<Cabecalho dataReferencia="2026-11-29T18:00:00Z" />`
@@ -15,7 +10,7 @@ export function Cabecalho({ dataReferencia }: { dataReferencia: string | null })
   return (
     <header className="cabecalho">
       <Marca subtitulo="Painel da vigilância · Birigui (SP)" />
-      <NavegacaoTelas atual="/" />
+      <Atalhos busca={window.location.search} />
       <div className="cabecalho__situacao">
         {dataReferencia && (
           <span className="cabecalho__referencia">
@@ -51,25 +46,6 @@ export function Marca({ subtitulo }: { subtitulo: string }) {
         <span>{subtitulo}</span>
       </div>
     </div>
-  )
-}
-
-// O ?mock da URL acompanha a navegação: na gravação, todas as telas continuam no plano B.
-function NavegacaoTelas({ atual }: { atual: string }) {
-  const busca = window.location.search
-  return (
-    <nav className="telas" aria-label="Telas">
-      {TELAS.map(({ caminho, nome }) => (
-        <a
-          key={caminho}
-          href={`${caminho}${busca}`}
-          className={caminho === atual ? 'telas__item telas__item--atual' : 'telas__item'}
-          aria-current={caminho === atual ? 'page' : undefined}
-        >
-          {nome}
-        </a>
-      ))}
-    </nav>
   )
 }
 

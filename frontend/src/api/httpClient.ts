@@ -5,17 +5,28 @@ export interface HttpClient {
   postForm<T>(path: string, form: FormData): Promise<T>
 }
 
+// Erros de validação por campo, como a API manda em `campos` (CONTRATO_API.md#erros).
+export type CamposComErro = Record<string, string[]>
+
 export class HttpRequestError extends Error {
   readonly status: number
+  readonly campos: CamposComErro
 
-  constructor(path: string, status: number, method = 'GET', detalhe?: string) {
+  constructor(
+    path: string,
+    status: number,
+    method = 'GET',
+    detalhe?: string,
+    campos: CamposComErro = {},
+  ) {
     super(detalhe ?? `${method} ${path} falhou com HTTP ${status}; esperado 2xx`)
     this.name = 'HttpRequestError'
     this.status = status
+    this.campos = campos
   }
 }
 
-type CorpoErro = { mensagem?: string }
+type CorpoErro = { mensagem?: string; campos?: CamposComErro }
 
 /**
  * Cliente HTTP da SPA, sobre o fetch do navegador (mesma origem da API).
@@ -41,8 +52,9 @@ export class FetchHttpClient implements HttpClient {
   }
 }
 
-// A API devolve { erro, mensagem, campos } (CONTRATO_API.md#erros); a mensagem vai para a tela.
+// A API devolve { erro, mensagem, campos } (CONTRATO_API.md#erros). A mensagem é técnica
+// ("Dados inválidos: lat, lon."); a tela traduz pelos campos em mensagemParaUsuario.
 async function erroDaResposta(path: string, response: Response): Promise<HttpRequestError> {
   const corpo = (await response.json().catch(() => ({}))) as CorpoErro
-  return new HttpRequestError(path, response.status, 'POST', corpo.mensagem)
+  return new HttpRequestError(path, response.status, 'POST', corpo.mensagem, corpo.campos)
 }

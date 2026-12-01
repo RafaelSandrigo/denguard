@@ -47,7 +47,8 @@
   color: var(--texto-suave);
 }
 
-.telas {
+/* Atalhos do gestor para as telas de campo (abrem em nova aba), agrupados numa pílula. */
+.atalhos {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -57,7 +58,7 @@
   border-radius: 999px;
 }
 
-.telas__item {
+.atalhos a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -69,14 +70,8 @@
   border-radius: 999px;
 }
 
-.telas__item:hover {
-  color: var(--texto);
-  background: var(--superficie-forte);
-}
-
-.telas__item--atual,
-.telas__item--atual:hover {
-  font-weight: 600;
+.atalhos a:hover,
+.atalhos a:focus-visible {
   color: var(--fundo);
   background: var(--acento);
 }

@@ -8,6 +8,7 @@ import { pluralizar, separarRotulo } from '../painel/setor'
 import './agente.css'
 import { FormVisita } from './FormVisita'
 import { type PontoProximo, pontosProximos, setorDoPonto } from './geo'
+import { mensagemParaUsuario } from './mensagemErro'
 import type { Localizador, Posicao } from './localizador'
 import { useLocalizacao } from './useLocalizacao'
 import { comPosicaoAtualizada, montarFormVisita, type Visita } from './visita'
@@ -41,7 +42,9 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
         setUltima(resposta)
         setEnvio({ resposta, erro: null, enviando: false })
       })
-      .catch((motivo: Error) => setEnvio({ resposta: null, erro: motivo.message, enviando: false }))
+      .catch((motivo: unknown) =>
+        setEnvio({ resposta: null, erro: mensagemParaUsuario(motivo), enviando: false }),
+      )
   }
 
   return (
@@ -113,7 +116,7 @@ function Onde({
     <>
       <p className="cartao__rotulo">Você está em</p>
       <p className="cartao__destaque">
-        {setor ? separarRotulo(setor.rotulo).titulo : 'Fora dos setores mapeados'}
+        {setor ? separarRotulo(setor.rotulo).titulo : 'Fora da área atendida (Birigui)'}
       </p>
       {setor && (
         <p className="cartao__rotulo">

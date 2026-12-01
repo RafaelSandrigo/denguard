@@ -1,5 +1,5 @@
 import type { RespostaDenuncia } from '../api/denunciaApi'
-import { HttpRequestError } from '../api/httpClient'
+import { erroForaDosSetores } from './erros'
 import type { SetoresCollection } from '../api/types'
 import { setorDoPonto } from '../agente/geo'
 
@@ -16,13 +16,6 @@ export function registrarDenunciaMock(
 ): RespostaDenuncia {
   const ponto = { lat: Number(form.get('lat')), lon: Number(form.get('lon')) }
   const setor = setorDoPonto(setores, ponto)
-  if (!setor) {
-    throw new HttpRequestError(
-      '/api/v1/denuncias',
-      422,
-      'POST',
-      'A localização está fora dos setores de Birigui.',
-    )
-  }
+  if (!setor) throw erroForaDosSetores('/api/v1/denuncias', ponto)
   return { id, cd_setor: setor.cd_setor }
 }
