@@ -5,6 +5,7 @@ import { CampoFoto } from '../agente/CampoFoto'
 import type { Localizador, Posicao } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { useLocalizacao } from '../agente/useLocalizacao'
+import { Marca } from '../painel/Cabecalho'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
 import './denuncia.css'
