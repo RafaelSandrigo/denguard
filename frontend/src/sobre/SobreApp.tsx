@@ -2,7 +2,18 @@ import { useEffect } from 'react'
 import { Logo } from '../marca/Logo'
 import { linkDaTela } from '../painel/linkDaTela'
 import { aplicarTema, temaDoNavegador } from '../tema/tema'
-import { FATORES, FONTES, PRIVACIDADE, PUBLICOS, TITULO_DA_PAGINA } from './conteudo'
+import {
+  EVIDENCIAS,
+  FATORES,
+  FONTES,
+  PERGUNTAS,
+  PRIVACIDADE,
+  PUBLICOS,
+  REPOSITORIO,
+  RESUMO,
+  TITULO_DA_ABA,
+  TITULO_DA_PAGINA,
+} from './conteudo'
 import './sobre.css'
 
 type SobreAppProps = { busca: string }
@@ -15,7 +26,7 @@ type SobreAppProps = { busca: string }
  */
 export function SobreApp({ busca }: SobreAppProps) {
   useEffect(() => {
-    document.title = TITULO_DA_PAGINA
+    document.title = TITULO_DA_ABA
     // Segue a escolha feita no painel ou a do sistema; a página pública não tem botão.
     aplicarTema(temaDoNavegador())
   }, [])
@@ -27,19 +38,18 @@ export function SobreApp({ busca }: SobreAppProps) {
           <Logo tamanho={220} versao="completa" />
         </p>
         <h1>{TITULO_DA_PAGINA}</h1>
-        <p className="sobre__resumo">
-          O alerta de dengue por cidade já existe. O Denguard responde à pergunta seguinte: em qual
-          bairro agir nesta semana, com as poucas equipes de agentes que o município tem.
-        </p>
+        <p className="sobre__resumo">{RESUMO}</p>
         <a className="sobre__botao" href={linkDaTela('/painel', busca)}>
           Abrir o painel
         </a>
       </header>
       <Problema />
+      <Evidencias />
       <ParaQuem busca={busca} />
       <ComoFunciona />
       <Dados />
       <Privacidade />
+      <Perguntas />
       <Rodape />
     </main>
   )
@@ -56,8 +66,29 @@ function Problema() {
         semana, dividindo os setores mais urgentes entre as equipes por proximidade.
       </p>
       <p>
-        No topo, o alerta semanal do InfoDengue mostra o nível de transmissão da cidade e se os
-        casos estão subindo. O projeto começou por Birigui (SP).
+        No topo do painel, o alerta semanal do InfoDengue mostra o nível de transmissão da cidade e
+        se os casos estão subindo. O projeto começou por Birigui (SP).
+      </p>
+    </section>
+  )
+}
+
+function Evidencias() {
+  return (
+    <section className="sobre__secao">
+      <h2>O que já funciona em Birigui</h2>
+      <p className="sobre__selo">Finalista do Hack Brasil 2026</p>
+      <ul className="sobre__cartoes">
+        {EVIDENCIAS.map(({ numero, rotulo }) => (
+          <li key={rotulo} className="sobre__cartao">
+            <strong className="sobre__numero">{numero}</strong>
+            <p>{rotulo}</p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        O alerta da semana vem do InfoDengue, da Fiocruz e da FGV. O código é aberto e tem testes
+        automáticos: <a href={REPOSITORIO}>veja no GitHub</a>.
       </p>
     </section>
   )
@@ -102,7 +133,7 @@ function ComoFunciona() {
       <p>
         Toda prioridade é explicável: ao clicar num setor, o painel mostra o valor de cada fator e
         os motivos, como &ldquo;sem vistoria nos últimos 30 dias&rdquo; ou &ldquo;ponto cego&rdquo;.
-        O cálculo fica numa view do PostgreSQL com PostGIS, coberta por testes.
+        O cálculo é atualizado a cada visita registrada e conferido por testes automáticos.
       </p>
     </section>
   )
@@ -113,8 +144,10 @@ function Dados() {
     <section className="sobre__secao">
       <h2>De onde vêm os dados</h2>
       <ul className="sobre__lista">
-        {FONTES.map((fonte) => (
-          <li key={fonte}>{fonte}</li>
+        {FONTES.map(({ nome, uso, url }) => (
+          <li key={nome}>
+            <a href={url}>{nome}</a>: {uso}
+          </li>
         ))}
       </ul>
       <p>
@@ -139,6 +172,20 @@ function Privacidade() {
           <li key={item}>{item}</li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+function Perguntas() {
+  return (
+    <section className="sobre__secao">
+      <h2>Perguntas frequentes</h2>
+      {PERGUNTAS.map(({ pergunta, resposta }) => (
+        <div key={pergunta}>
+          <h3>{pergunta}</h3>
+          <p>{resposta}</p>
+        </div>
+      ))}
     </section>
   )
 }
