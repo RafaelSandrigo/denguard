@@ -17,7 +17,7 @@ DATABASE_URL=postgresql://denguard:<senha do .env.local>@127.0.0.1:5433/denguard
 python etl/f1-ibge/carregar.py                                  # setores
 python etl/f2-cnpj/carregar.py                                  # pontos estratégicos
 (cd etl/f3-infodengue-clima && python carregar.py)             # alertas e clima
-python etl/f4-simulacao/simular.py --seed 2026 --ate 2026-11-30T03:00:00Z
+python etl/f4-simulacao/simular.py --seed 2026 --ate 2026-12-12T18:00:00Z
 python etl/f4-simulacao/carregar.py
 (cd etl/f4-simulacao && python -m pytest)                       # testes, sem banco e sem rede
 ```
@@ -33,11 +33,11 @@ A ordem importa: a F4 lê os setores da F1 e os pontos da F2, e o `carregar.py` 
 | `--cenarios` | não grava | Caminho de um CSV `cd_setor,cenario` com o cenário sorteado de cada setor, para conferência. Não é carregado no banco; grave fora do repositório. |
 
 Mesma seed e mesma âncora geram arquivos idênticos byte a byte (`test_mesma_seed_e_ancora_geram_arquivos_identicos`).
-Os CSVs versionados foram gerados com `--seed 2026 --ate 2026-11-30T03:00:00Z`.
+Os CSVs versionados foram gerados com `--seed 2026 --ate 2026-12-12T18:00:00Z`.
 
 ## Saídas
 
-UTF-8, separador `,`, ponto decimal, datas ISO 8601 em UTC (`2026-11-27T19:59:33Z`), `lat`/`lon` no lugar de `geom`
+UTF-8, separador `,`, ponto decimal, datas ISO 8601 em UTC (`2026-12-11T19:59:33Z`), `lat`/`lon` no lugar de `geom`
 (7 casas). Campo vazio vira `NULL` na carga.
 
 | Arquivo | Colunas | Tabela |
@@ -58,7 +58,7 @@ fases F1 a F3; veja [docs/arquitetura.md](../../docs/arquitetura.md#carga-de-dad
 
 A view usa como referência a **última visita simulada** (`MAX(visitado_em)`), não a âncora. Por isso a simulação
 calcula primeiro o último instante útil até a âncora (dia útil, até 16:59:59 em Brasília) e sorteia todas as datas
-a partir dele. A âncora `2026-11-30T03:00:00Z` (domingo à noite em Brasília) vira `2026-11-27T19:59:59Z` (sexta,
+a partir dele. A âncora `2026-12-12T18:00:00Z` (sábado à tarde em Brasília) vira `2026-12-11T19:59:59Z` (sexta,
 16:59:59), e a simulação confere que a última visita gerada cai nas 24 horas anteriores a essa referência.
 
 ## Cenários por setor
