@@ -1,0 +1,44 @@
+# Denguard
+
+> O Denguard ajuda a vigilância em saúde do município a decidir onde agir primeiro contra a dengue. O alerta por cidade já existe; nós mostramos em qual bairro agir nesta semana, com as equipes disponíveis. O sistema divide a cidade em setores, dá a cada um uma nota de prioridade explicável e monta o plano da semana.
+
+O projeto é finalista do Hack Brasil 2026 e tem código aberto sob a licença MIT. Começou por Birigui (SP): 269 setores com nota de prioridade, 44.519 domicílios nesses setores e 65 pontos estratégicos no mapa.
+
+Na demonstração, os setores, os pontos estratégicos e o alerta de dengue são dados reais. As visitas e as denúncias são simuladas.
+
+## Para quem é
+
+- Vigilância em saúde e coordenação de endemias: vê no mapa onde agir primeiro, entende o motivo de cada prioridade e gera o plano da semana por equipe.
+- Agentes de combate às endemias: registram a visita pelo celular, com o setor encontrado pelo GPS.
+- Moradores: avisam sobre água parada pelo celular, sem cadastro.
+
+## Como a prioridade é calculada
+
+Cada setor censitário recebe uma nota de 0 a 1, com quatro fatores:
+
+- Risco estrutural (40%): abastecimento de água inadequado, lixo sem coleta e densidade de moradores, do Censo 2022.
+- Falta de vistoria (30%): quanto dos domicílios foi vistoriado nos últimos 30 dias.
+- Focos encontrados (20%): proporção de imóveis vistoriados com foco do mosquito.
+- Pontos estratégicos vencidos (10%): locais que acumulam água, como borracharias e ferros-velhos, sem vistoria há mais de 15 dias.
+
+## De onde vêm os dados
+
+- IBGE: setores censitários e Censo Demográfico 2022
+- Receita Federal: dados abertos de CNPJ
+- InfoDengue (Fiocruz e FGV): alerta semanal por município
+- Open-Meteo: previsão de chuva e temperatura
+- OpenStreetMap: mapa base e geocodificação
+
+## Privacidade
+
+- Nenhum dado de paciente: o alerta é agregado por município e semana.
+- O CNPJ não é guardado, e microempreendedores individuais não aparecem no mapa.
+- As fotos perdem os metadados antes de serem gravadas.
+
+## Páginas
+
+- [Apresentação](https://denguard.sandrigo.com.br/): o que o Denguard faz, para quem e como funciona
+- [Painel da vigilância](https://denguard.sandrigo.com.br/painel): mapa de prioridades, alerta e plano da semana
+- [Denúncia do morador](https://denguard.sandrigo.com.br/denuncia): aviso de água parada
+- [Tela do agente](https://denguard.sandrigo.com.br/agente): registro da visita em campo
+- [Código no GitHub](https://github.com/RafaelSandrigo/denguard): código, documentação e licença
