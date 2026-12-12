@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest'
 import type { Alerta, DiaPrevisao } from '../api/types'
 import {
   alturasBarras,
+  calcularMedia,
+  diaDaSemana,
   diaMaisChuvoso,
+  formatarDataHora,
   formatarDiaMes,
   formatarNumero,
   formatarSemana,
   infoNivel,
   infoTendencia,
+  maiorValor,
   serieSemanas,
   somarChuva,
 } from './alerta'
@@ -65,6 +69,18 @@ describe('somarChuva', () => {
 describe('alturasBarras', () => {
   it('é proporcional ao maior valor', () => {
     expect(alturasBarras([10, 20, 40], 40)).toEqual([10, 20, 40])
+  })
+
+  it('respeita a ordem e a proporção: maior em 100%, zero sem altura', () => {
+    const mm = [4.1, 111.6, 0, 2.4, 27.6]
+    const alturas = alturasBarras(mm, 100)
+
+    expect(alturas[1]).toBe(100)
+    expect(alturas[2]).toBe(0)
+    alturas.forEach((altura, indice) => expect(altura).toBeCloseTo((mm[indice] / 111.6) * 100))
+    expect([...alturas].sort((a, b) => a - b)).toEqual(
+      [...mm].sort((a, b) => a - b).map((valor) => (valor / 111.6) * 100),
+    )
   })
 
   it('trata sem dado como zero', () => {
@@ -132,5 +148,34 @@ describe('formatarNumero', () => {
   it('usa vírgula e escreve sem dado para null', () => {
     expect(formatarNumero(1.3872, 2)).toBe('1,39')
     expect(formatarNumero(null)).toBe('sem dado')
+  })
+})
+
+describe('calcularMedia', () => {
+  it('ignora semanas sem dado', () => {
+    expect(calcularMedia([10, null, 20])).toBe(15)
+  })
+
+  it('é null sem nenhum dado', () => {
+    expect(calcularMedia([null])).toBeNull()
+  })
+})
+
+describe('maiorValor', () => {
+  it('ignora os sem dado', () => {
+    expect(maiorValor([10, null, 20])).toBe(20)
+    expect(maiorValor([])).toBeNull()
+  })
+})
+
+describe('diaDaSemana', () => {
+  it('não muda de dia pelo fuso', () => {
+    expect(diaDaSemana('2026-12-06')).toBe('dom')
+  })
+})
+
+describe('formatarDataHora', () => {
+  it('usa o horário de Birigui', () => {
+    expect(formatarDataHora('2026-11-29T18:00:00Z')).toMatch(/^29\/11\/(20)?26, 15:00$/)
   })
 })

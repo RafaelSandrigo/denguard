@@ -1,287 +1,267 @@
-/* Painel da vigilância (1920×1080, com ajuste para notebook 1366×768 no fim do arquivo). */
+/* Estrutura do painel, de 1366×768 a 1920×1080, sem rolagem da página nessas telas. */
 .painel {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr) 380px;
   height: 100vh;
-  padding: 12px 16px 16px;
-  box-sizing: border-box;
-  gap: 12px;
+  min-height: 620px;
+  overflow: hidden;
 }
 
-.painel__marca {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.painel__marca h1 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.painel__marca span,
-.painel__aviso {
-  color: #59636e;
-}
-
-/* Atalhos do gestor para as telas de campo, à direita do título, discretos. */
-.atalhos {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.atalhos a {
-  padding: 4px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0b57d0;
-  text-decoration: none;
-  background: #e8f0fe;
-  border-radius: 999px;
-}
-
-.atalhos a:hover {
-  background: #d3e3fd;
-}
-
-.faixa {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr;
-  gap: 12px;
-}
-
-.faixa__nivel,
-.faixa__cartao {
+.painel__centro {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 12px 16px;
-  border-radius: 8px;
-}
-
-.faixa__cartao {
-  background: #fff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-}
-
-.faixa__rotulo {
-  font-size: 13px;
-  opacity: 0.85;
-}
-
-.faixa__destaque {
-  font-size: 30px;
-  line-height: 1.1;
-}
-
-.faixa__tendencia {
-  font-weight: 600;
-}
-
-.faixa__tendencia--subindo {
-  color: #c62828;
-}
-
-.faixa__tendencia--caindo {
-  color: #2e7d32;
-}
-
-.faixa__tendencia--estavel {
-  color: #59636e;
-}
-
-.faixa__cartao svg {
-  width: 100%;
-}
-
-.faixa__eixo {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #59636e;
-}
-
-.mapa {
-  position: relative;
-  min-height: 0;
-}
-
-.mapa__leaflet {
-  height: 100%;
-  border-radius: 8px;
-}
-
-/* Fundo em tons de cinza: as cores do mapa ficam só para a prioridade dos setores. */
-.mapa .leaflet-tile-pane {
-  filter: grayscale(1) contrast(0.9) brightness(1.05);
-}
-
-.mapa__legenda {
-  position: absolute;
-  right: 12px;
-  bottom: 24px;
-  z-index: 1000;
-  display: grid;
-  gap: 4px;
-  padding: 8px 12px;
-  font-size: 13px;
-  background: #fff;
-  border-radius: 6px;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
-}
-
-.mapa__legenda i {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  vertical-align: -2px;
-  border: 1px solid #999;
-}
-
-.mapa__legenda .mapa__legenda-ponto-cego {
-  background: transparent;
-  border: 2px dashed #1f2328;
-  box-sizing: border-box;
-}
-
-.mapa__legenda-titulo {
-  margin-top: 6px;
-}
-
-.mapa__legenda-categorias {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 2px 10px;
-  font-size: 12px;
-}
-
-/* Marcador de ponto estratégico: letra da categoria; verde em dia, vermelho vencido. */
-.pe {
-  display: inline-grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  font:
-    700 10px/1 system-ui,
-    sans-serif;
-  color: #fff;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
-  box-sizing: border-box;
-}
-
-.pe--em-dia {
-  background: #1a7f37;
-}
-
-.pe--vencido {
-  background: #d1242f;
-}
-
-/* Local vindo da rua ou do CEP: contorno tracejado avisa que o ponto pode estar a quadras dali. */
-.pe--aproximado {
-  box-shadow: none;
-  outline: 2px dashed #1f2328;
-  outline-offset: 0;
-}
-
-.mapa__legenda-situacoes {
-  display: flex;
-  gap: 10px;
-  font-size: 12px;
-}
-
-/* Na legenda o marcador é só a amostra de cor e contorno, sem letra. */
-.mapa__legenda .pe {
-  width: 12px;
-  height: 12px;
-  margin-right: 2px;
-  vertical-align: -2px;
-}
-
-/* Denúncia de morador: quadrado azul com "!", forma e cor que nenhuma outra camada usa. */
-.denuncia {
-  display: inline-grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  font:
-    800 11px/1 system-ui,
-    sans-serif;
-  color: #fff;
-  background: #0b57d0;
-  border: 2px solid #fff;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
-  box-sizing: border-box;
-}
-
-.mapa__legenda .denuncia {
-  vertical-align: -3px;
-}
-
-/* A dica do Leaflet não quebra linha; o texto do morador pode ser longo, então quebra em 260 px. */
-.dica-denuncia {
-  display: block;
-  width: max-content;
-  max-width: 260px;
-  white-space: normal;
-}
-
-.painel__corpo {
-  display: grid;
-  grid-template-columns: 1fr 480px;
   gap: 12px;
+  min-width: 0;
   min-height: 0;
+  padding: 16px 16px 12px;
+}
+
+.painel > .lateral {
+  padding: 16px 16px 12px 0;
+}
+
+/* O mapa fica num palco sem corte: o popup nasce num card que está fora dele. */
+.painel__palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.painel__aviso {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.barra {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 16px 0;
+  overflow-y: auto;
+  background: var(--surf);
+  border-right: 1px solid var(--rule);
+}
+
+.barra__marca {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.barra__marca .logo {
+  margin: 0;
+}
+
+.barra__itens {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barra__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 72px;
+  min-height: 58px;
+  font: 600 11px var(--sans);
+  color: var(--mute);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.barra__item:hover {
+  background: var(--chip);
+}
+
+.barra__item[aria-current='page'] {
+  color: var(--brand);
+  background: var(--brandSoft);
+}
+
+.barra__divisor {
+  width: 40px;
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.barra__tema {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  margin-top: auto;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--surf2);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.barra__tema:hover {
+  background: var(--chip);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.topo h1 {
+  margin: 2px 0 0;
+  font-size: 30px;
+  font-stretch: 88%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.topo__local {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.topo__contexto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 0;
+  font: 500 12px var(--mono);
+  color: var(--mute);
+}
+
+.topo__selo {
+  padding: 4px 9px;
+  font: 600 11px var(--sans);
+  color: var(--avisoTexto);
+  border: 1px dashed var(--tracejado);
+  border-radius: 6px;
 }
 
 .rodape {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   align-items: center;
-  gap: 16px;
-  font-size: 12px;
-  color: #59636e;
+  font-size: 11px;
+  color: var(--mute);
 }
 
-.rodape span:last-child {
+.rodape__referencia {
   margin-left: auto;
+  font-family: var(--mono);
 }
 
 .rodape__selo {
-  padding: 3px 10px;
+  padding: 2px 10px;
   font-weight: 600;
-  color: #5c4400;
-  background: #fff3c4;
-  border: 1px solid #e6c84d;
+  color: var(--avisoTexto);
+  background: var(--avisoFundo);
+  border: 1px solid var(--avisoBorda);
   border-radius: 999px;
 }
 
-/* Telas de notebook (1366×768): faixa e lateral mais compactas para sobrar altura ao mapa. */
-@media (max-height: 820px) {
-  .painel {
-    gap: 8px;
-    padding: 8px 12px 10px;
-  }
-
-  .faixa__nivel,
-  .faixa__cartao {
-    padding: 8px 12px;
-  }
-
-  .faixa__destaque {
-    font-size: 22px;
-  }
-
-  .faixa__cartao svg {
-    height: 36px;
+@keyframes crescer-y {
+  from {
+    transform: scaleY(0);
   }
 }
 
-@media (max-width: 1500px) {
-  .painel__corpo {
-    grid-template-columns: 1fr 420px;
+@keyframes crescer-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Telas de notebook: sobra mais altura para o mapa e a lista. */
+@media (max-height: 820px) {
+  .painel__centro {
+    gap: 10px;
+    padding: 12px 14px 8px;
+  }
+
+  .painel > .lateral {
+    padding: 12px 14px 8px 0;
+  }
+
+  .topo h1 {
+    font-size: 25px;
+  }
+
+  .barra {
+    padding: 12px 0;
+  }
+}
+
+@media (min-width: 1700px) {
+  .painel {
+    grid-template-columns: 88px minmax(0, 1fr) 410px;
+  }
+}
+
+/* Abaixo disso a coluna da direita não cabe ao lado do mapa: desce, e a página rola. */
+@media (max-width: 1100px) {
+  .painel {
+    grid-template-rows: auto auto;
+    grid-template-columns: 88px minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .barra {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / 3;
+    height: 100vh;
+  }
+
+  /* Cabe na janela junto com os cards, para o popup não abrir abaixo da dobra. */
+  .painel__palco {
+    flex: 0 0 clamp(420px, calc(100vh - 196px), 560px);
+  }
+
+  .painel > .lateral {
+    grid-column: 2;
+    height: 700px;
+    padding: 0 14px 14px;
+  }
+}
+
+/* Telas estreitas ainda lado a lado (notebook com zoom de 125%): a coluna cede espaço aos cards. */
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .painel {
+    grid-template-columns: 82px minmax(0, 1fr) 348px;
+  }
+
+  .barra__item {
+    width: 70px;
   }
 }

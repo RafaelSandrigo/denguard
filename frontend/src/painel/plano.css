@@ -1,0 +1,109 @@
+/* Controles e situação do plano da semana. */
+.controles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.controle__rotulo {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.controle__botoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  background: var(--surf2);
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+}
+
+.controle__botoes button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font: 700 19px var(--sans);
+  color: var(--brand);
+  cursor: pointer;
+  background: var(--surf);
+  border: 0;
+  border-radius: 9px;
+  transition: background 0.2s ease;
+}
+
+.controle__botoes button:hover:not(:disabled) {
+  background: var(--brandSoft);
+}
+
+.controle__botoes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.controle__botoes output {
+  font: 600 18px var(--mono);
+}
+
+.situacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.urgencia {
+  flex: 1 1 100%;
+  padding: 5px 9px;
+  margin: 0;
+  font-size: 12px;
+  font-stretch: 90%;
+  font-weight: 600;
+  line-height: 1.3;
+  background: color-mix(in srgb, var(--urgencia) 18%, var(--surf));
+  border-radius: 8px;
+}
+
+.urgencia--baixa {
+  --urgencia: #2e9d4f;
+}
+
+.urgencia--moderada {
+  --urgencia: #f2c40f;
+}
+
+.urgencia--alta {
+  --urgencia: #f07b16;
+}
+
+.urgencia--critica {
+  --urgencia: #d62828;
+}
+
+.urgencia--sem-alerta {
+  --urgencia: var(--mute);
+}
+
+.situacao__pes {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 9px;
+  font: 600 12px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--surf2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.situacao__pes:hover {
+  background: var(--chip);
+}
+
+.situacao__pes .pe {
+  width: 11px;
+  height: 11px;
+}

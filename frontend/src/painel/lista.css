@@ -1,0 +1,233 @@
+/* Linhas das listas, na coluna da direita e na lista completa sobre o mapa. */
+/* Altura mínima de 3 itens e o botão: ALTURA_ITEM e ALTURA_VER_TODAS em lista.ts. */
+.lista {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.lista__itens {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lista__itens > li {
+  display: flex;
+  min-height: 0;
+}
+
+.item {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  outline-offset: -2px !important;
+  transition: background 0.15s ease;
+}
+
+.item:hover {
+  background: var(--chip);
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+/* Cor do quintil na borda: é a mesma do setor no mapa. */
+.item--faixa {
+  position: relative;
+  padding-left: 12px;
+}
+
+.item--faixa::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 4px;
+  content: '';
+  background: var(--faixa);
+  border-radius: 2px;
+}
+
+.item__posicao {
+  flex: 0 0 31px;
+  font: 600 12px var(--mono);
+  color: var(--mute);
+}
+
+.item__marca {
+  display: flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.item__marca--denuncia {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--reclameTexto);
+  background: var(--reclameFundo);
+  border: 1px solid var(--reclameBorda);
+}
+
+.item__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.item__texto > * {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item__texto > strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.item__valor {
+  font: 600 13px var(--mono);
+}
+
+.ver-todas {
+  display: flex;
+  flex: 0 0 42px;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  font: 700 14px var(--sans);
+  color: var(--brand);
+  cursor: pointer;
+  background: var(--surf2);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.ver-todas:hover {
+  background: var(--brandSoft);
+}
+
+.esqueleto {
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.esqueleto span {
+  height: 10px;
+  background: var(--chip);
+  border-radius: 5px;
+  animation: respirar 0.45s ease-in-out infinite alternate;
+}
+
+.esqueleto span:first-child {
+  width: 62%;
+}
+
+.esqueleto span:last-child {
+  width: 40%;
+}
+
+/* Lista completa, sobre o mapa. */
+.lista-completa__cabecalho {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.lista-completa__cabecalho h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* Degradê no topo e no fim; o padding do mesmo tamanho deixa o primeiro item inteiro visível. */
+.lista-completa {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 14px;
+  align-content: start;
+  min-height: 0;
+  padding: 14px 4px;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+  mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+
+.lista-completa .item {
+  min-height: 66px;
+}
+
+.lista-completa .item__detalhe {
+  color: var(--ink);
+  white-space: normal;
+}
+
+.pe-vencido {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.pe-vencido strong {
+  flex: 1;
+  font-weight: 600;
+}
+
+.pe-vencido span {
+  color: var(--mute);
+}
+
+.pe-vencido .pe {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 760px) {
+  .lista-completa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

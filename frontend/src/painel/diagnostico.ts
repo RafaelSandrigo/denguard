@@ -8,15 +8,36 @@ export type Componente = {
   chave: 'c_risco' | 'c_sem_cobertura' | 'c_foco' | 'c_pe'
   nome: string
   peso: number
+  cor: string
 }
 
 // Pesos da view prioridade_setor (docs/db/02_view_prioridade_setor.sql).
 export const COMPONENTES: Componente[] = [
-  { chave: 'c_risco', nome: 'Risco estrutural', peso: 0.4 },
-  { chave: 'c_sem_cobertura', nome: 'Falta de vistoria', peso: 0.3 },
-  { chave: 'c_foco', nome: 'Focos', peso: 0.2 },
-  { chave: 'c_pe', nome: 'Pontos estratégicos vencidos', peso: 0.1 },
+  { chave: 'c_risco', nome: 'Risco estrutural', peso: 0.4, cor: '#bd0026' },
+  { chave: 'c_sem_cobertura', nome: 'Falta de vistoria', peso: 0.3, cor: '#f03b20' },
+  { chave: 'c_foco', nome: 'Focos', peso: 0.2, cor: '#fd8d3c' },
+  { chave: 'c_pe', nome: 'Pontos estratégicos vencidos', peso: 0.1, cor: '#e8b04a' },
 ]
+
+/**
+ * Quanto cada componente soma na nota do setor (valor × peso), para a barra empilhada.
+ *
+ * Exemplo: `contribuicao(setor, COMPONENTES[0])` devolve `0.4` para risco estrutural 1
+ */
+export function contribuicao(setor: SetorProps, { chave, peso }: Componente): number {
+  return setor[chave] * peso
+}
+
+/**
+ * Componente que mais puxa a prioridade do setor; no empate, o de maior peso.
+ *
+ * Exemplo: `componentePrincipal(setor).nome` devolve `'Falta de vistoria'`
+ */
+export function componentePrincipal(setor: SetorProps): Componente {
+  return COMPONENTES.reduce((maior, componente) =>
+    contribuicao(setor, componente) > contribuicao(setor, maior) ? componente : maior,
+  )
+}
 
 /**
  * O que a equipe deve fazer no setor, por template a partir dos componentes. Sem IA.

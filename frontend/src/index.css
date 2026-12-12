@@ -1,14 +1,27 @@
+@import './tema/fontes.css';
+@import './tema/tema.css';
+
 :root {
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  color: #1f2328;
-  background: #f6f7f9;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
 }
 
 body {
   margin: 0;
+}
+
+/* Foco visível pelo teclado em tudo que é clicável, nas quatro telas. */
+:where(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

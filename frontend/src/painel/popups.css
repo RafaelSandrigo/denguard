@@ -1,0 +1,308 @@
+/* Conteúdo dos popups de alerta, casos e chuva. */
+.popup__cabecalho {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.popup__origem {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.popup__cabecalho h2 {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.popup__colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(240px, 1fr);
+  gap: 24px;
+}
+
+.popup__principal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.popup__lado {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+}
+
+.popup__fatos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+/* Valor acima do rótulo só no visual: no HTML o <dl> pede o rótulo primeiro. */
+.popup__fatos div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.popup__fatos dd {
+  margin: 0;
+  font: 600 28px/1.05 var(--mono);
+  word-spacing: -0.25em;
+  letter-spacing: -0.02em;
+}
+
+.popup__fatos dt {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.popup__fatos .popup__valor--destaque {
+  color: var(--hot);
+}
+
+.popup__explicacao {
+  padding: 12px 14px;
+  background: var(--brandSoft);
+  border-radius: 12px;
+}
+
+.popup__explicacao h3 {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.popup__explicacao p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.popup__acao {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 14px;
+  margin-top: auto;
+  font: 700 15px var(--sans);
+  color: var(--onBrand);
+  cursor: pointer;
+  background: var(--brand);
+  border: 0;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.popup__acao:hover {
+  transform: translateY(-1px);
+}
+
+.niveis {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nivel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 14px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--surf2);
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: inset 0 6px 0 var(--nivel);
+}
+
+.nivel strong {
+  font-size: 16px;
+}
+
+.nivel em {
+  margin-top: auto;
+  font: 600 11px var(--mono);
+}
+
+.nivel--atual {
+  background: var(--brandSoft);
+  border-color: var(--nivel);
+}
+
+.dias-seguintes h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.dias-seguintes ul {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dias-seguintes li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 0;
+  font: 500 11px/1.35 var(--mono);
+  color: var(--mute);
+  background: var(--surf2);
+  border-radius: 8px;
+}
+
+.dias-seguintes strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dias-seguintes .dias-seguintes__pico strong {
+  color: var(--chuvaTexto);
+}
+
+@media (max-height: 820px) {
+  .popup__cabecalho {
+    margin-bottom: 10px;
+  }
+
+  .popup__cabecalho h2 {
+    font-size: 23px;
+  }
+
+  .popup__fatos {
+    gap: 8px;
+  }
+
+  .popup__fatos dd {
+    font-size: 24px;
+  }
+
+  .popup__lado {
+    gap: 10px;
+  }
+
+  .popup__explicacao {
+    padding: 10px 12px;
+  }
+
+  .popup__explicacao p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .popup__acao {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-stretch: 88%;
+  }
+}
+
+@media (max-width: 760px) {
+  .popup__colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .popup__lado {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Mapa muito baixo: tudo mais junto, para o popup caber sem rolagem. */
+@media (max-height: 720px) {
+  .popup__cabecalho {
+    margin-bottom: 6px;
+  }
+
+  .popup__cabecalho h2 {
+    font-size: 20px;
+  }
+
+  .popup__lado {
+    gap: 7px;
+  }
+
+  .popup__fatos {
+    gap: 4px;
+  }
+
+  .popup__fatos dd {
+    font-size: 20px;
+  }
+
+  .popup__fatos dt {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .popup__explicacao {
+    padding: 7px 10px;
+  }
+
+  .popup__explicacao p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .popup__acao {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .popup__principal {
+    gap: 6px;
+  }
+
+  .popup__principal .grafico__area {
+    min-height: 110px;
+  }
+
+  .popup__principal .grafico__eixo > span {
+    line-height: 1.2;
+  }
+
+  .dias-seguintes h3 {
+    margin: 0;
+    font-size: 10px;
+  }
+
+  .dias-seguintes li {
+    padding: 1px 0;
+  }
+
+  .nivel {
+    gap: 3px;
+    padding: 12px 10px 8px;
+    font-size: 12px;
+  }
+}
