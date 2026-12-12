@@ -32,9 +32,40 @@ export function calcularFaixas(prioridades: number[]): FaixaPrioridade[] {
  * Exemplo: `corPrioridade(0.84, calcularFaixas(prioridades))`
  */
 export function corPrioridade(prioridade: number, faixas: FaixaPrioridade[]): string {
+  return faixas[indiceFaixa(prioridade, faixas)].cor
+}
+
+/**
+ * Posição da faixa da prioridade, de 0 (quintil mais baixo) a 4 (mais alto).
+ *
+ * Exemplo: `indiceFaixa(0.84, calcularFaixas(prioridades))` devolve `4`
+ */
+export function indiceFaixa(prioridade: number, faixas: FaixaPrioridade[]): number {
   if (prioridade < 0 || prioridade > 1) {
     throw new RangeError(`prioridade ${prioridade} fora do esperado (0 a 1)`)
   }
-  const faixa = faixas.find(({ ate }) => prioridade < ate)
-  return (faixa ?? faixas[faixas.length - 1]).cor
+  const indice = faixas.findIndex(({ ate }) => prioridade < ate)
+  return indice === -1 ? faixas.length - 1 : indice
+}
+
+/**
+ * Cor do texto que fica legível sobre a cor da faixa: escuro nos amarelos, branco nos vermelhos.
+ *
+ * Exemplo: `textoSobreFaixa(4)` devolve `'#ffffff'`
+ */
+export function textoSobreFaixa(indice: number): string {
+  return indice >= 3 ? '#ffffff' : '#3b2a06'
+}
+
+// Uma cor por equipe do plano, no mapa, na lista e no resumo. São 6 porque o painel vai até 6 equipes.
+const CORES_EQUIPE = ['#0C4256', '#E07A1F', '#5C9BC4', '#8B4A9C', '#2E8B57', '#B5485D'] as const
+
+/**
+ * Cor da equipe do plano, pelo número que a API devolve (a partir de 1).
+ *
+ * Exemplo: `corEquipe(1)` devolve `'#0C4256'`
+ */
+export function corEquipe(equipe: number): string {
+  if (equipe < 1) throw new RangeError(`equipe ${equipe}; esperado 1 ou mais`)
+  return CORES_EQUIPE[(equipe - 1) % CORES_EQUIPE.length]
 }

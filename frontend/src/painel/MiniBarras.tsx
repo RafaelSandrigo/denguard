@@ -1,51 +1,47 @@
+import type { CSSProperties } from 'react'
 import { alturasBarras } from './alerta'
 
-type MiniBarrasProps = {
-  valores: (number | null)[]
-  cores: string[]
-  rotulo: string
-  largura?: number
-  altura?: number
-}
+export type MiniBarra = { valor: number | null; cor: string; apagada?: boolean; dica?: string }
 
-const ESPACO = 3
+type MiniBarrasProps = { barras: MiniBarra[]; rotulo: string; alturaMinima?: number }
+
+// Barra zerada ainda aparece, para o período não parecer mais curto do que é. Quem precisa de
+// altura fiel ao valor (chuva) passa alturaMinima 0.
+const ALTURA_MINIMA = 6
 
 /**
- * Minigráfico de barras em SVG, sem biblioteca: o painel só precisa de poucas barras.
+ * Minigráfico de barras dos cards, sem biblioteca: o painel só precisa de poucas barras.
  *
- * Exemplo: `<MiniBarras valores={[29, 30, 76]} cores={['#2e9d4f']} rotulo="Casos por semana" />`
+ * Exemplo: `<MiniBarras barras={[{ valor: 76, cor: 'var(--hot)' }]} rotulo="Casos por semana" />`
  */
-export function MiniBarras({
-  valores,
-  cores,
-  rotulo,
-  largura = 240,
-  altura = 56,
-}: MiniBarrasProps) {
-  const larguraBarra = (largura - ESPACO * (valores.length - 1)) / valores.length
-  const alturas = alturasBarras(valores, altura - 2)
-
+export function MiniBarras({ barras, rotulo, alturaMinima = ALTURA_MINIMA }: MiniBarrasProps) {
+  const alturas = alturasBarras(
+    barras.map(({ valor }) => valor),
+    100,
+  )
   return (
-    <svg
-      viewBox={`0 0 ${largura} ${altura}`}
-      height={altura}
-      preserveAspectRatio="none"
-      role="img"
-      aria-label={rotulo}
-    >
-      {alturas.map((alturaBarra, indice) => (
-        <rect
+    <span className="mini-barras" role="img" aria-label={rotulo}>
+      {barras.map(({ valor, cor, apagada, dica }, indice) => (
+        // A dica fica na coluna inteira: uma barra baixa ou zerada não teria onde parar o mouse.
+        <span
           key={indice}
-          x={indice * (larguraBarra + ESPACO)}
-          y={altura - Math.max(alturaBarra, 1)}
-          width={larguraBarra}
-          height={Math.max(alturaBarra, 1)}
-          rx={2}
-          fill={cores[indice] ?? cores[cores.length - 1]}
+          className="mini-barras__coluna"
+          title={dica ?? valor?.toLocaleString('pt-BR') ?? 'sem dado'}
         >
-          <title>{valores[indice]?.toLocaleString('pt-BR') ?? 'sem dado'}</title>
-        </rect>
+          <span
+            className={
+              apagada ? 'mini-barras__barra mini-barras__barra--apagada' : 'mini-barras__barra'
+            }
+            style={
+              {
+                height: `${Math.max(alturas[indice], alturaMinima)}%`,
+                background: cor,
+                '--ordem': indice,
+              } as CSSProperties
+            }
+          />
+        </span>
       ))}
-    </svg>
+    </span>
   )
 }

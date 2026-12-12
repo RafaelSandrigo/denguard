@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/marca/denguard-logo-escuro.png">
+    <img src="frontend/src/marca/denguard-logo-claro.png" alt="Denguard · Vigilância &amp; Planejamento · Sistema de Controle de Endemias" width="239">
+  </picture>
+</p>
+
 # Denguard
 
 API Laravel 13 (PHP 8.5) + SPA React/TypeScript (Vite), com PostgreSQL 17 + PostGIS 3.5.

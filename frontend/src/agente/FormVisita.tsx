@@ -1,61 +1,40 @@
 import { type FormEvent, useState } from 'react'
 import { CampoFoto } from './CampoFoto'
-import { Escolha, type Opcao } from './Escolha'
+import { guardarAgente } from './codigoAgente'
+import { Escolha } from './Escolha'
 import type { PontoProximo } from './geo'
+import { DEPOSITOS, SIM_NAO, SITUACOES, TIPOS_IMOVEL } from './opcoes'
 import {
   comFoco,
   comSituacao,
   type Foco,
   type Situacao,
-  type TipoDeposito,
-  type TipoImovel,
   validarVisita,
   type Visita,
   VISITA_VAZIA,
 } from './visita'
 
-const TIPOS_IMOVEL: Opcao<TipoImovel>[] = [
-  { valor: 'residencia', texto: 'Residência' },
-  { valor: 'comercio', texto: 'Comércio' },
-  { valor: 'terreno_baldio', texto: 'Terreno baldio' },
-  { valor: 'ponto_estrategico', texto: 'Ponto estratégico' },
-  { valor: 'outro', texto: 'Outro' },
-]
-const SITUACOES: Opcao<Situacao>[] = [
-  { valor: 'trabalhado', texto: 'Trabalhado' },
-  { valor: 'fechado', texto: 'Fechado' },
-  { valor: 'recusado', texto: 'Recusado' },
-]
-const SIM_NAO: Opcao<boolean>[] = [
-  { valor: true, texto: 'Sim' },
-  { valor: false, texto: 'Não' },
-]
-// Classificação de depósitos do Programa Nacional de Controle da Dengue.
-const DEPOSITOS: Opcao<TipoDeposito>[] = [
-  { valor: 'A1', texto: 'A1', detalhe: "Caixa d'água elevada" },
-  { valor: 'A2', texto: 'A2', detalhe: 'Tambor, tanque, cisterna' },
-  { valor: 'B', texto: 'B', detalhe: 'Vaso, prato, bebedouro' },
-  { valor: 'C', texto: 'C', detalhe: 'Calha, ralo, piscina' },
-  { valor: 'D1', texto: 'D1', detalhe: 'Pneu' },
-  { valor: 'D2', texto: 'D2', detalhe: 'Lixo, sucata, garrafa' },
-  { valor: 'E', texto: 'E', detalhe: 'Bromélia, oco de árvore' },
-]
-const CHAVE_AGENTE = 'denguard.agente'
-
 type FormVisitaProps = {
+  // O código vive na tela: ele também aparece no cabeçalho e vale para a próxima visita.
+  agente: string
+  aoMudarAgente: (agente: string) => void
   proximos: PontoProximo[]
   enviando: boolean
   aoEnviar: (visita: Visita) => void
 }
 
 /**
- * Formulário da visita: tipo de imóvel, situação e foco, com o ponto estratégico e a foto quando se aplicam.
+ * Formulário da visita: tipo de imóvel, situação e foco, com o ponto estratégico e a foto quando
+ * se aplicam. O botão diz o que falta até a visita poder ser enviada.
  *
- * Exemplo: `<FormVisita proximos={proximos} enviando={false} aoEnviar={registrar} />`
+ * Exemplo: `<FormVisita agente={agente} aoMudarAgente={setAgente} proximos={proximos} enviando={false} aoEnviar={registrar} />`
  */
-export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
-  const [visita, setVisita] = useState<Visita>({ ...VISITA_VAZIA, agente: lerAgente() })
-  const [faltas, setFaltas] = useState<string[]>([])
+export function FormVisita(props: FormVisitaProps) {
+  const { agente, aoMudarAgente, proximos, enviando, aoEnviar } = props
+  const [respostas, setVisita] = useState<Visita>(VISITA_VAZIA)
+  const [tentou, setTentou] = useState(false)
+  const visita = { ...respostas, agente }
+  const pendencias = validarVisita(visita)
   const mudar = (parcial: Partial<Visita>) => setVisita((atual) => ({ ...atual, ...parcial }))
   // Atualização funcional: a foto chega depois da compressão e não pode apagar o que mudou nesse meio-tempo.
   const mudarFoco = (parcial: Partial<Foco>) =>
@@ -64,10 +43,9 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
 
   const enviar = (evento: FormEvent) => {
     evento.preventDefault()
-    const pendencias = validarVisita(visita)
-    setFaltas(pendencias)
+    setTentou(true)
     if (pendencias.length) return
-    guardarAgente(visita.agente)
+    guardarAgente(agente)
     aoEnviar(visita)
   }
 
@@ -77,25 +55,38 @@ export function FormVisita({ proximos, enviando, aoEnviar }: FormVisitaProps) {
         visita={visita}
         proximos={proximos}
         aoMudar={mudar}
+        aoMudarAgente={aoMudarAgente}
         aoMudarSituacao={mudarSituacao}
       />
       {comFoco(visita) && <CamposFoco foco={visita.foco} aoMudar={mudarFoco} />}
-      <ListaFaltas faltas={faltas} />
-      <button type="submit" className="botao-principal" disabled={enviando}>
-        {enviando ? 'Enviando…' : 'Registrar visita'}
+      {tentou && <ListaFaltas faltas={pendencias} />}
+      {/* Continua clicável com pendências: o toque lista tudo o que falta de uma vez. */}
+      <button
+        type="submit"
+        className={pendencias.length ? 'botao-principal botao-principal--falta' : 'botao-principal'}
+        disabled={enviando}
+      >
+        {textoDoBotao(enviando, pendencias)}
       </button>
     </form>
   )
+}
+
+function textoDoBotao(enviando: boolean, pendencias: string[]): string {
+  if (enviando) return 'Enviando…'
+  return pendencias[0]?.replace(/\.$/, '') ?? 'Registrar visita'
 }
 
 type CamposVisitaProps = {
   visita: Visita
   proximos: PontoProximo[]
   aoMudar: (parcial: Partial<Visita>) => void
+  aoMudarAgente: (agente: string) => void
   aoMudarSituacao: (situacao: Situacao) => void
 }
 
-function CamposVisita({ visita, proximos, aoMudar: mudar, aoMudarSituacao }: CamposVisitaProps) {
+function CamposVisita(props: CamposVisitaProps) {
+  const { visita, proximos, aoMudar: mudar, aoMudarAgente, aoMudarSituacao } = props
   return (
     <>
       <label className="campo-texto">
@@ -103,7 +94,7 @@ function CamposVisita({ visita, proximos, aoMudar: mudar, aoMudarSituacao }: Cam
         <input
           value={visita.agente}
           placeholder="ex.: ACE-03"
-          onChange={(e) => mudar({ agente: e.target.value })}
+          onChange={(e) => aoMudarAgente(e.target.value)}
         />
       </label>
       <Escolha
@@ -178,7 +169,7 @@ function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<
   return (
     <>
       <Escolha
-        rotulo="Tipo de depósito"
+        rotulo="Onde estava o foco?"
         opcoes={DEPOSITOS}
         valor={foco.tipo_deposito}
         aoEscolher={(tipo_deposito) => aoMudar({ tipo_deposito })}
@@ -200,21 +191,4 @@ function CamposFoco({ foco, aoMudar }: { foco: Foco; aoMudar: (parcial: Partial<
       />
     </>
   )
-}
-
-// O código do agente fica no aparelho para não ser digitado a cada visita.
-function lerAgente(): string {
-  try {
-    return localStorage.getItem(CHAVE_AGENTE) ?? ''
-  } catch {
-    return ''
-  }
-}
-
-function guardarAgente(agente: string): void {
-  try {
-    localStorage.setItem(CHAVE_AGENTE, agente.trim())
-  } catch {
-    // Sem armazenamento (aba anônima): o agente só digita de novo na próxima visita.
-  }
 }

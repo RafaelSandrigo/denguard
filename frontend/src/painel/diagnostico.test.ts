@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SetorProps } from '../api/types'
-import { acoesSugeridas } from './diagnostico'
+import { acoesSugeridas, COMPONENTES, componentePrincipal, contribuicao } from './diagnostico'
 
 const SEM_VISITA: SetorProps = {
   cd_setor: '350650805000002',
@@ -60,5 +60,22 @@ describe('acoesSugeridas', () => {
   it('mantém a rotina quando nada se destaca', () => {
     const tranquilo = { ...VISITADO_COM_FOCO, c_foco: 0.1, pe_vencidos: 0, denuncias_pendentes: 0 }
     expect(acoesSugeridas(tranquilo)).toEqual(['Manter a rotina de visitas do setor.'])
+  })
+})
+
+describe('contribuicao', () => {
+  it('soma a prioridade quando junta os quatro componentes', () => {
+    const soma = COMPONENTES.reduce((total, c) => total + contribuicao(SEM_VISITA, c), 0)
+    expect(soma).toBeCloseTo(SEM_VISITA.prioridade)
+  })
+})
+
+describe('componentePrincipal', () => {
+  it('compara já com o peso: 0,9 de risco (40%) pesa mais que 1,0 de vistoria (30%)', () => {
+    expect(componentePrincipal(SEM_VISITA).chave).toBe('c_risco')
+  })
+
+  it('muda quando outro componente pesa mais', () => {
+    expect(componentePrincipal(VISITADO_COM_FOCO).chave).toBe('c_foco')
   })
 })

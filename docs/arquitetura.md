@@ -82,11 +82,13 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 |---|---|
 | `src/api/` | Acesso à API: `HttpClient` (interface) e uma função por endpoint (`fetchHealthStatus`). |
 | `src/test/` | Fakes nomeados para os testes (`FakeHttpClient`). |
-| `src/painel/` | Painel da vigilância: faixa de alerta, mapa (Leaflet, tiles do OpenStreetMap) com as camadas de pontos estratégicos e de denúncias pendentes, que ligam e desligam, e funções puras de cor e formato. |
+| `src/painel/` | Painel da vigilância: barra lateral (visão geral, plano da semana, denúncias), cards do alerta com popups, mapa (Leaflet, tiles do OpenStreetMap) com camadas e legenda, coluna com listas, resumos e detalhe do setor. As regras (frases, resumos, quantos itens cabem, posição da dica, FLIP) são funções puras com teste. |
+| `src/mapa/` | Comum ao mapa do painel e ao minimapa da denúncia: tiles com o crédito do OpenStreetMap. |
+| `src/tema/` | Cores, fontes (servidas de `public/fonts`, para funcionar sem internet) e tema claro ou escuro. O escuro vale no painel, com botão, e na página pública; as telas de campo são sempre claras. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
 | `src/sobre/` | Página pública do projeto, na raiz do site (`/`; o `/sobre` continua valendo): o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
-| `src/marca/` | Identidade visual comum às três telas: o escudo do Denguard (`Logo`), ao lado do nome. O favicon (`public/favicon.svg`) é o mesmo escudo sobre fundo escuro. |
+| `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e PNGs em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/painel`, `/agente`, `/denuncia` ou, na raiz e no resto, a página pública; regra em `src/rotas.ts`). |
 | `src/App.tsx` | Componente raiz do painel. |
