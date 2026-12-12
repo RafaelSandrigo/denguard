@@ -50,7 +50,7 @@ describe('mensagemParaUsuario', () => {
 
   it('explica o limite de envios e a foto grande pelo status', () => {
     expect(mensagemParaUsuario(new HttpRequestError('/api/v1/denuncias', 429, 'POST'))).toBe(
-      'Muitos envios em pouco tempo. Espere um minuto e tente de novo.',
+      'Muitos envios em pouco tempo. Espere um pouco e tente de novo mais tarde.',
     )
     expect(mensagemParaUsuario(new HttpRequestError('/api/v1/denuncias', 413, 'POST'))).toMatch(
       /foto ficou grande demais/,

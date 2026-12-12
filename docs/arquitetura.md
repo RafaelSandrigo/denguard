@@ -86,7 +86,7 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/mapa/` | Comum ao mapa do painel e ao minimapa da denúncia: tiles com o crédito do OpenStreetMap. |
 | `src/tema/` | Cores, fontes (servidas de `public/fonts`, para funcionar sem internet) e tema claro ou escuro. O escuro vale no painel, com botão, e na página pública; as telas de campo são sempre claras. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
-| `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
+| `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional, com um campo-armadilha (honeypot) escondido e aviso quando o local já tinha denúncia; reaproveita a localização e a foto de `src/agente/`. |
 | `src/sobre/` | Página pública do projeto, na raiz do site (`/`; o `/sobre` continua valendo): o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
 | `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e PNGs em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |

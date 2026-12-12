@@ -7,6 +7,7 @@ import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { SeloOk } from '../agente/SeloOk'
 import { useLocalizacao } from '../agente/useLocalizacao'
 import { Logo } from '../marca/Logo'
+import { CampoArmadilha } from './CampoArmadilha'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
 import './denuncia.css'
@@ -15,15 +16,22 @@ import {
   DENUNCIA_VAZIA,
   MAX_DESCRICAO,
   montarFormDenuncia,
+  textoAgradecimento,
   validarDenuncia,
 } from './denuncia'
 import { MiniMapa } from './MiniMapa'
 
 type DenunciaAppProps = { http: HttpClient; localizador: Localizador }
 // protocolo: o id que a API devolve; preenchido quer dizer que a denúncia foi enviada.
-type Envio = { protocolo: number | null; erro: string | null; enviando: boolean }
+// duplicada: a API já tinha uma denúncia pendente perto do ponto e devolveu o protocolo dela.
+type Envio = {
+  protocolo: number | null
+  duplicada: boolean
+  erro: string | null
+  enviando: boolean
+}
 
-const SEM_ENVIO: Envio = { protocolo: null, erro: null, enviando: false }
+const SEM_ENVIO: Envio = { protocolo: null, duplicada: false, erro: null, enviando: false }
 
 /**
  * Tela do morador (/denuncia): avisa a vigilância de um possível criadouro com a localização do
@@ -39,7 +47,7 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
     if (!local.posicao) return
     setEnvio({ ...SEM_ENVIO, enviando: true })
     enviarDenuncia(http, montarFormDenuncia(denuncia, local.posicao))
-      .then(({ id }) => setEnvio({ ...SEM_ENVIO, protocolo: id }))
+      .then(({ id, duplicada }) => setEnvio({ ...SEM_ENVIO, protocolo: id, duplicada }))
       .catch((motivo: unknown) => setEnvio({ ...SEM_ENVIO, erro: mensagemParaUsuario(motivo) }))
   }
 
@@ -54,7 +62,11 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
       </header>
       <div className="campo__corpo">
         {envio.protocolo !== null ? (
-          <Agradecimento protocolo={envio.protocolo} aoNova={() => setEnvio(SEM_ENVIO)} />
+          <Agradecimento
+            protocolo={envio.protocolo}
+            duplicada={envio.duplicada}
+            aoNova={() => setEnvio(SEM_ENVIO)}
+          />
         ) : (
           <>
             <Apresentacao />
@@ -132,6 +144,10 @@ function FormDenuncia({ enviando, aoEnviar }: FormDenunciaProps) {
         valor={denuncia.descricao}
         aoMudar={(descricao) => setDenuncia((atual) => ({ ...atual, descricao }))}
       />
+      <CampoArmadilha
+        valor={denuncia.site}
+        aoMudar={(site) => setDenuncia((atual) => ({ ...atual, site }))}
+      />
       <CampoFoto
         foto={denuncia.foto}
         rotulo="Tirar foto do local (opcional)"
@@ -170,13 +186,21 @@ function CampoDescricao({ valor, aoMudar }: { valor: string; aoMudar: (valor: st
   )
 }
 
-function Agradecimento({ protocolo, aoNova }: { protocolo: number; aoNova: () => void }) {
+function Agradecimento({
+  protocolo,
+  duplicada,
+  aoNova,
+}: {
+  protocolo: number
+  duplicada: boolean
+  aoNova: () => void
+}) {
   return (
     <>
       <section className="cartao cartao--sucesso" role="status">
         <SeloOk />
         <h2>Denúncia enviada ✓</h2>
-        <p>Obrigado! A vigilância vai incluir este local nas visitas.</p>
+        <p>{textoAgradecimento(duplicada)}</p>
         <p className="protocolo">Protocolo {protocolo}</p>
       </section>
       <button type="button" className="botao-contorno" onClick={aoNova}>

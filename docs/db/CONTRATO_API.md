@@ -210,12 +210,34 @@ Rota pública, sem login, para o cidadão. `multipart/form-data`. Limite por IP:
 | `lat`, `lon` | número | sim |
 | `descricao` | texto, 1 a 500 caracteres | sim |
 | `foto` | arquivo | não |
+| `site` | honeypot, ver abaixo; não é campo de negócio | não (mande vazio) |
 
-Resposta `201`:
+Resposta `201` (denúncia gravada):
 
 ```json
-{ "id": 49, "cd_setor": "350650805000001" }
+{ "id": 49, "cd_setor": "350650805000001", "duplicada": false }
 ```
+
+Resposta `200` (duplicada: já existe denúncia `pendente` a até 30 m, criada há menos de 24 h; nada é gravado, a foto
+também não, e o `id` é o da denúncia existente):
+
+```json
+{ "id": 47, "cd_setor": "350650805000001", "duplicada": true }
+```
+
+**Proteção contra cadastro em massa.** Ordem das checagens: validação (`422`), honeypot, duplicata (`200`), teto do
+setor (`429`) e, por fim, a gravação (`201`).
+
+- **Honeypot:** `site` é um campo escondido da tela para o morador; um bot que varre o formulário o preenche. Se
+  vier preenchido, a API não grava nada e responde `201` com corpo no formato de sucesso (`duplicada: false`, `id`
+  aleatório), para o bot não perceber; o log `denuncia.honeypot` registra só o IP, nunca o conteúdo. Ausente ou
+  vazio é aceito (compatibilidade).
+- **Duplicata:** raio e janela em `denguard.denuncias.duplicata.raio_m` (30) e `janela_horas` (24), medidos com
+  `ST_DWithin` sobre `geography`. Só conta denúncia `pendente`. A checagem e a gravação rodam numa transação com
+  `pg_advisory_xact_lock` por `cd_setor`, para dois envios simultâneos do mesmo ponto não gravarem duas.
+- **Teto por setor:** no máximo `denguard.denuncias.teto_por_setor_hora` (10) denúncias novas por `cd_setor` por
+  hora (janela fixa, contada pelo `RateLimiter`); duplicatas e rejeições não contam. Acima disso, `429` com
+  `Retry-After` e o corpo `limite_taxa` da seção de erros.
 
 - `lat`/`lon`: mesmas regras e mesmos erros de `POST /visitas`. `cd_setor` é calculado com `ST_Contains`; fora dos
   setores carregados, `422` em `lat` e em `lon`.

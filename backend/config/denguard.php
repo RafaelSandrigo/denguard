@@ -26,6 +26,14 @@ return [
         'limite_por_minuto' => 5,
         'limite_por_hora' => 30,
         'max_descricao' => 500,
+        // Uma denúncia pendente a até raio_m metros, criada há menos de janela_horas, já cobre o novo aviso (M28).
+        'duplicata' => [
+            'raio_m' => 30,
+            'janela_horas' => 24,
+        ],
+        // Teto de denúncias novas por setor e por hora: barra o cadastro em massa vindo de muitos IPs, que o
+        // limite por IP não pega. Duplicatas não contam.
+        'teto_por_setor_hora' => 10,
     ],
 
     'fotos' => [
