@@ -1,6 +1,5 @@
-import type { RespostaDenuncia } from '../api/denunciaApi'
 import { erroForaDosSetores } from './erros'
-import type { SetoresCollection } from '../api/types'
+import type { RespostaDenuncia, SetoresCollection } from '../api/types'
 import { setorDoPonto } from '../agente/geo'
 
 /**
@@ -17,5 +16,5 @@ export function registrarDenunciaMock(
   const ponto = { lat: Number(form.get('lat')), lon: Number(form.get('lon')) }
   const setor = setorDoPonto(setores, ponto)
   if (!setor) throw erroForaDosSetores('/api/v1/denuncias', ponto)
-  return { id, cd_setor: setor.cd_setor }
+  return { id, cd_setor: setor.cd_setor, duplicada: false }
 }

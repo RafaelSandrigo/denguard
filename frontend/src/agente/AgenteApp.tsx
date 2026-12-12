@@ -56,6 +56,7 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
           buscando={onde.buscando}
           setor={setor}
           proximos={proximos}
+          erroPontos={pontos.erro}
           aoAtualizar={manual ? undefined : onde.atualizar}
           aoCorrigir={local && !manual ? onde.corrigir : undefined}
         />

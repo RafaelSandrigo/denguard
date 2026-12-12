@@ -35,7 +35,11 @@ class DenunciaStoreTest extends TestCase
     {
         $response = $this->postDenuncia();
 
-        $response->assertCreated()->assertExactJson(['id' => $this->onlyDenunciaId(), 'cd_setor' => self::SETOR]);
+        $response->assertCreated()->assertExactJson([
+            'id' => $this->onlyDenunciaId(),
+            'cd_setor' => self::SETOR,
+            'duplicada' => false,
+        ]);
     }
 
     public function test_server_sets_status_origem_and_criado_em_ignoring_the_client(): void

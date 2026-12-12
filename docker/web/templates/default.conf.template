@@ -1,7 +1,13 @@
 # denguard-web (produção): serve a SPA e encaminha a API ao php-fpm (mesma origem).
 # Fica atrás de um proxy reverso (Traefik); o TLS termina antes do nginx.
 
-# IP real do cliente: só confia no cabeçalho vindo de redes privadas (Traefik).
+# IP real do cliente (base dos limites por IP do /api/v1/denuncias e /visitas).
+# Cadeia: Cloudflare -> Traefik -> este nginx. O nginx só aceita cabeçalho de IP vindo de redes privadas
+# (o Traefik), e o Traefik repassa o CF-Connecting-IP que a Cloudflare escreveu.
+# Premissa FORA deste repositório: a origem (o servidor/Traefik) só pode receber tráfego da Cloudflare. Se alguém
+# falar direto com o IP do servidor, ele mesmo escreve o CF-Connecting-IP e forja o IP, burlando os limites por
+# IP. Produção usa Cloudflare Tunnel: o Traefik não deve publicar portas na internet. Se publicar, restringir às faixas da Cloudflare:
+# ver docs/melhorias.md (M42).
 set_real_ip_from 10.0.0.0/8;
 set_real_ip_from 172.16.0.0/12;
 set_real_ip_from 192.168.0.0/16;

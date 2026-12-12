@@ -35,7 +35,11 @@ const formEm = (lon: number) => {
 
 describe('registrarDenunciaMock', () => {
   it('devolve o setor onde a denúncia caiu', () => {
-    expect(registrarDenunciaMock(SETORES, formEm(-50.345), 3)).toEqual({ id: 3, cd_setor: 'A' })
+    expect(registrarDenunciaMock(SETORES, formEm(-50.345), 3)).toEqual({
+      id: 3,
+      cd_setor: 'A',
+      duplicada: false,
+    })
   })
 
   it('responde o mesmo 422 da API fora dos setores', () => {
