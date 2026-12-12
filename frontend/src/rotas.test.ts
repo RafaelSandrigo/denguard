@@ -8,6 +8,8 @@ describe('telaDoCaminho', () => {
     ['/denuncia', 'denuncia'],
     ['/sobre', 'sobre'],
     ['/sobre/', 'sobre'],
+    ['/plano/imprimir', 'plano-imprimir'],
+    ['/plano', 'painel'],
     ['/qualquer-outra', 'painel'],
   ])('abre %s na tela %s', (caminho, tela) => {
     expect(telaDoCaminho(caminho)).toBe(tela)

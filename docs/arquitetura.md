@@ -87,10 +87,11 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/tema/` | Cores, fontes (servidas de `public/fonts`, para funcionar sem internet) e tema claro ou escuro. O escuro vale no painel, com botão, e na `/sobre`; as telas de campo são sempre claras. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional, com um campo-armadilha (honeypot) escondido e aviso quando o local já tinha denúncia; reaproveita a localização e a foto de `src/agente/`. |
+| `src/plano/` | Saídas do plano da semana para usar fora do sistema: texto por equipe e do plano completo para o WhatsApp (funções puras, copiar ou compartilhar pelo bloco `ExportarPlano` do painel) e a versão A4 para imprimir (`/plano/imprimir?equipes=&setores_por_equipe=`), que abre a impressão depois de carregar os dados e as fontes. Cruza os pontos vencidos do plano com `/pontos-estrategicos` pelo `id`; o que não cruza só é contado, sem nome nem endereço. |
 | `src/sobre/` | Página pública do projeto (`/sobre`), fora do menu: o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
 | `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e PNGs em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
-| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia`, `/sobre` ou painel; regra em `src/rotas.ts`). |
+| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/agente`, `/denuncia`, `/sobre`, `/plano/imprimir` ou painel; regra em `src/rotas.ts`). |
 | `src/App.tsx` | Componente raiz do painel. |
 
 `main.tsx` injeta o `FetchHttpClient`, que fala com a API em `/api/v1`. Com `?mock` na URL, injeta o

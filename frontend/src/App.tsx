@@ -137,6 +137,7 @@ function App({ http }: AppProps) {
             key={soCegos ? 'cegos' : vista}
             conteudo={conteudo}
             plano={vista === 'plano' ? plano : null}
+            pontos={pontos.dados}
             aoAbrir={(popup, origem) => despachar({ tipo: 'abrir', aberto: { popup, origem } })}
             aoSelecionar={selecionar}
             aoPassar={setEmFoco}

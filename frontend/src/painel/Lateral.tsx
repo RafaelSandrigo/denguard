@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import type { PlanoSemana } from '../api/types'
+import type { PlanoSemana, PontosEstrategicosCollection } from '../api/types'
 import { BlocoResumo } from './BlocoResumo'
 import type { ConteudoLista } from './conteudoLista'
 import { ControlesPlano } from './ControlesPlano'
+import { ExportarPlano } from './ExportarPlano'
 import type { Popup } from './estadoPainel'
 import { Icone } from './Icone'
 import './lateral.css'
@@ -18,6 +19,7 @@ type LateralProps = {
   conteudo: ConteudoLista
   // Preenchido só na tela do plano.
   plano: EstadoPlano | null
+  pontos: PontosEstrategicosCollection | null
   aoAbrir: (popup: Popup, origem: HTMLElement) => void
   aoSelecionar: (cdSetor: string) => void
   aoPassar: (cdSetor: string | null) => void
@@ -29,7 +31,14 @@ type LateralProps = {
  *
  * Exemplo: `<Lateral conteudo={montarConteudo('geral', false, dados)} plano={null} ... />`
  */
-export function Lateral({ conteudo, plano, aoAbrir, aoSelecionar, aoPassar }: LateralProps) {
+export function Lateral({
+  conteudo,
+  plano,
+  pontos,
+  aoAbrir,
+  aoSelecionar,
+  aoPassar,
+}: LateralProps) {
   const { titulo, subtitulo, itens, verTodas, resumo } = conteudo
   // Enquanto o novo plano não chega, os números na tela ainda são do pedido anterior.
   const desatualizado = plano?.carregando ?? false
@@ -45,10 +54,13 @@ export function Lateral({ conteudo, plano, aoAbrir, aoSelecionar, aoPassar }: La
       ) : (
         <>
           {plano?.plano && !desatualizado && (
-            <SituacaoDoPlano
-              plano={plano.plano}
-              aoVerPes={(origem) => aoAbrir('pes-vencidos', origem)}
-            />
+            <>
+              <SituacaoDoPlano
+                plano={plano.plano}
+                aoVerPes={(origem) => aoAbrir('pes-vencidos', origem)}
+              />
+              <ExportarPlano plano={plano.plano} pontos={pontos} />
+            </>
           )}
           <ListaAjustada
             itens={plano?.carregando ? null : itens}

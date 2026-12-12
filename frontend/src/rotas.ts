@@ -1,9 +1,10 @@
-export type Tela = 'painel' | 'agente' | 'denuncia' | 'sobre'
+export type Tela = 'painel' | 'agente' | 'denuncia' | 'sobre' | 'plano-imprimir'
 
 const TELAS_POR_PREFIXO: [string, Tela][] = [
   ['/agente', 'agente'],
   ['/denuncia', 'denuncia'],
   ['/sobre', 'sobre'],
+  ['/plano/imprimir', 'plano-imprimir'],
 ]
 
 /**
