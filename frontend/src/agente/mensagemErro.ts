@@ -3,9 +3,9 @@ import { type CamposComErro, HttpRequestError } from '../api/httpClient'
 // Textos para quem está na rua com o celular (agente ou morador): o que aconteceu e o que fazer,
 // sem nome de campo nem formato técnico. O detalhe técnico continua no erro, para depuração.
 export const SEM_LOCALIZACAO =
-  'Não conseguimos a sua localização. Ligue o GPS do celular e toque em "Atualizar localização".'
+  'Não conseguimos a sua localização. Marque o local no mapa e envie de novo.'
 export const FORA_DA_AREA =
-  'Sua localização está fora da área atendida (Birigui). Se você está na cidade, toque em "Atualizar localização" e envie de novo.'
+  'O local está fora da área atendida (Birigui). Ajuste o local no mapa e envie de novo.'
 export const FOTO_RECUSADA = 'A foto não foi aceita. Tire outra foto ou envie sem foto.'
 export const SEM_CONEXAO = 'Não foi possível enviar. Confira a internet do celular e tente de novo.'
 const CONFIRA_FORMULARIO = 'Confira as respostas do formulário e tente de novo.'
@@ -60,7 +60,7 @@ const REGRAS: Regra[] = [
  * Frase para a tela a partir do erro do envio: traduz o 422 pelos campos que a API apontou,
  * o 413 e o 429 pelo status, e falha de rede ou do servidor em texto simples.
  *
- * Exemplo: `mensagemParaUsuario(erroFora)` devolve `'Sua localização está fora da área atendida (Birigui)...'`
+ * Exemplo: `mensagemParaUsuario(erroFora)` devolve `'O local está fora da área atendida (Birigui)...'`
  */
 export function mensagemParaUsuario(erro: unknown): string {
   if (!(erro instanceof HttpRequestError)) return SEM_CONEXAO

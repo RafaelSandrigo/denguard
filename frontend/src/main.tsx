@@ -7,6 +7,7 @@ import { LocalizadorNavegador } from './agente/localizador'
 import { FetchHttpClient, type HttpClient } from './api/httpClient'
 import { MockHttpClient } from './api/MockHttpClient'
 import { DenunciaApp } from './denuncia/DenunciaApp'
+import { LocalizadorComPrazo } from './local/LocalizadorComPrazo'
 import { telaDoCaminho } from './rotas'
 import { SobreApp } from './sobre/SobreApp'
 
@@ -23,13 +24,13 @@ function criarHttp(): HttpClient {
 // Composição: as dependências concretas são criadas aqui e injetadas nos componentes.
 const http = criarHttp()
 
+const localizador = new LocalizadorComPrazo(new LocalizadorNavegador())
+
 // Quatro telas, sem biblioteca de rotas (src/rotas.ts): o nginx devolve o index.html para qualquer caminho.
 function escolherTela(caminho: string) {
   const tela = telaDoCaminho(caminho)
-  if (tela === 'agente') return <AgenteApp http={http} localizador={new LocalizadorNavegador()} />
-  if (tela === 'denuncia') {
-    return <DenunciaApp http={http} localizador={new LocalizadorNavegador()} />
-  }
+  if (tela === 'agente') return <AgenteApp http={http} localizador={localizador} />
+  if (tela === 'denuncia') return <DenunciaApp http={http} localizador={localizador} />
   if (tela === 'sobre') return <SobreApp />
   return <App http={http} />
 }

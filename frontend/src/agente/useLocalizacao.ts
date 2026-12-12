@@ -5,7 +5,8 @@ export type EstadoLocalizacao = {
   posicao: Posicao | null
   erro: string | null
   buscando: boolean
-  atualizar: () => void
+  // Devolve a posição nova, ou null se o GPS falhar.
+  atualizar: () => Promise<Posicao | null>
 }
 
 /**
@@ -18,22 +19,30 @@ export function useLocalizacao(localizador: Localizador): EstadoLocalizacao {
   const [erro, setErro] = useState<string | null>(null)
   const [buscando, setBuscando] = useState(true)
 
-  const buscar = useCallback(() => {
-    localizador
-      .obterPosicao()
-      .then((nova) => {
-        setPosicao(nova)
-        setErro(null)
-      })
-      .catch((motivo: Error) => setErro(motivo.message))
-      .finally(() => setBuscando(false))
-  }, [localizador])
+  const buscar = useCallback(
+    () =>
+      localizador
+        .obterPosicao()
+        .then((nova) => {
+          setPosicao(nova)
+          setErro(null)
+          return nova
+        })
+        .catch((motivo: Error) => {
+          setErro(motivo.message)
+          return null
+        })
+        .finally(() => setBuscando(false)),
+    [localizador],
+  )
 
-  useEffect(buscar, [buscar])
+  useEffect(() => {
+    void buscar()
+  }, [buscar])
 
   const atualizar = () => {
     setBuscando(true)
-    buscar()
+    return buscar()
   }
 
   return { posicao, erro, buscando, atualizar }

@@ -8,24 +8,38 @@ type CartaoVizinhancaProps = {
   setor: SetorProps | null
   // Nulo enquanto não se sabe: sem posição ou sem a lista de pontos, "0" seria falso.
   proximos: PontoProximo[] | null
-  aoAtualizar: () => void
+  // Ausentes com o local marcado à mão: quem troca o ponto é o "Alterar" do formulário.
+  aoAtualizar?: () => void
+  aoCorrigir?: () => void
 }
 
 /**
- * Números do lugar onde o agente está (ranking, pontos estratégicos a 200 m, cobertura) e o
- * botão para buscar a localização de novo.
+ * Números do lugar onde o agente está (ranking, pontos estratégicos a 200 m, cobertura) e os
+ * botões para buscar a localização de novo ou corrigi-la no mapa.
  *
  * Exemplo: `<CartaoVizinhanca erro={null} buscando={false} setor={setor} proximos={proximos} aoAtualizar={atualizar} />`
  */
 export function CartaoVizinhanca(props: CartaoVizinhancaProps) {
-  const { erro, buscando, setor, proximos, aoAtualizar } = props
+  const { erro, buscando, setor, proximos, aoAtualizar, aoCorrigir } = props
   return (
     <section className="cartao">
       {erro && <p className="aviso aviso--erro">{erro}</p>}
       {proximos && <Numeros setor={setor} proximos={proximos} />}
-      <button type="button" className="botao-secundario" onClick={aoAtualizar} disabled={buscando}>
-        Atualizar localização
-      </button>
+      {aoAtualizar && (
+        <button
+          type="button"
+          className="botao-secundario"
+          onClick={aoAtualizar}
+          disabled={buscando}
+        >
+          Atualizar localização
+        </button>
+      )}
+      {aoCorrigir && (
+        <button type="button" className="botao-secundario" onClick={aoCorrigir}>
+          Corrigir local
+        </button>
+      )}
     </section>
   )
 }

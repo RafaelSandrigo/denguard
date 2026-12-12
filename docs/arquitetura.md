@@ -87,6 +87,7 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/tema/` | Cores, fontes (servidas de `public/fonts`, para funcionar sem internet) e tema claro ou escuro. O escuro vale no painel, com botão, e na `/sobre`; as telas de campo são sempre claras. |
 | `src/agente/` | Tela do agente (`/agente`), mobile-first: setor e pontos estratégicos a 200 m pelo GPS (`Localizador`), registro da visita com foto comprimida no navegador. |
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional; reaproveita a localização e a foto de `src/agente/`. |
+| `src/local/` | Localização das telas de campo: GPS com prazo e, quando ele falha, cai fora de Birigui ou erra, a escolha no mapa (toque ou setas movem o marcador; mostra o setor do ponto, sem consulta externa; só confirma dentro da cidade). |
 | `src/sobre/` | Página pública do projeto (`/sobre`), fora do menu: o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
 | `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e PNGs em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |

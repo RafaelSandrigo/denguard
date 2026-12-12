@@ -1,12 +1,17 @@
 import { type FormEvent, useState } from 'react'
 import { enviarDenuncia } from '../api/denunciaApi'
 import type { HttpClient } from '../api/httpClient'
+import { fetchSetores } from '../api/painelApi'
 import { CampoFoto } from '../agente/CampoFoto'
-import type { Localizador, Posicao } from '../agente/localizador'
+import type { Localizador } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { SeloOk } from '../agente/SeloOk'
-import { useLocalizacao } from '../agente/useLocalizacao'
+import { AvisoLocalManual } from '../local/AvisoLocalManual'
+import { EscolhaLocal } from '../local/EscolhaLocal'
+import type { Local } from '../local/resolverLocal'
+import { useLocalDoUsuario } from '../local/useLocalDoUsuario'
 import { Logo } from '../marca/Logo'
+import { useRecurso } from '../painel/useRecurso'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
 import './denuncia.css'
@@ -27,24 +32,28 @@ const SEM_ENVIO: Envio = { protocolo: null, erro: null, enviando: false }
 
 /**
  * Tela do morador (/denuncia): avisa a vigilância de um possível criadouro com a localização do
- * celular, uma descrição curta e uma foto opcional. Não pede nenhum dado pessoal.
+ * celular (ou o ponto marcado no mapa), uma descrição curta e uma foto opcional. Não pede nenhum
+ * dado pessoal.
  *
  * Exemplo: `<DenunciaApp http={new FetchHttpClient()} localizador={new LocalizadorNavegador()} />`
  */
 export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
-  const local = useLocalizacao(localizador)
+  const setores = useRecurso(fetchSetores, http)
+  const onde = useLocalDoUsuario(localizador, setores.dados)
+  const { local, motivo } = onde
   const [envio, setEnvio] = useState<Envio>(SEM_ENVIO)
 
   const registrar = (denuncia: Denuncia) => {
-    if (!local.posicao) return
+    if (!local) return
     setEnvio({ ...SEM_ENVIO, enviando: true })
-    enviarDenuncia(http, montarFormDenuncia(denuncia, local.posicao))
+    enviarDenuncia(http, montarFormDenuncia(denuncia, local))
       .then(({ id }) => setEnvio({ ...SEM_ENVIO, protocolo: id }))
       .catch((motivo: unknown) => setEnvio({ ...SEM_ENVIO, erro: mensagemParaUsuario(motivo) }))
   }
 
-  return (
-    <main className="campo">
+  const tela = (
+    // Escondida, não desmontada, enquanto se marca o local: o texto e a foto ficam.
+    <main className="campo" hidden={motivo !== null}>
       <header className="campo__topo">
         <div className="campo__marca">
           <Logo tamanho={32} />
@@ -58,17 +67,42 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
         ) : (
           <>
             <Apresentacao />
-            <CartaoLocal {...local} />
+            <CartaoLocal
+              local={local}
+              erro={onde.erro}
+              buscando={onde.buscando}
+              aoAtualizar={onde.atualizar}
+              aoAlterar={onde.corrigir}
+            />
             {envio.erro && (
               <p className="aviso aviso--erro" role="alert">
                 {envio.erro}
               </p>
             )}
-            {local.posicao && <FormDenuncia enviando={envio.enviando} aoEnviar={registrar} />}
+            {local && <FormDenuncia enviando={envio.enviando} aoEnviar={registrar} />}
           </>
         )}
       </div>
     </main>
+  )
+
+  return (
+    <>
+      {tela}
+      {motivo && (
+        <EscolhaLocal
+          contexto="Denúncia"
+          motivo={motivo}
+          erro={onde.erro}
+          inicial={local}
+          setores={setores.dados}
+          tentandoGps={onde.buscando}
+          aoConfirmar={onde.confirmar}
+          aoTentarGps={onde.tentarGps}
+          aoVoltar={local ? onde.voltar : undefined}
+        />
+      )}
+    </>
   )
 }
 
@@ -88,27 +122,36 @@ function Apresentacao() {
 }
 
 type CartaoLocalProps = {
-  posicao: Posicao | null
+  local: Local | null
   erro: string | null
   buscando: boolean
-  atualizar: () => void
+  aoAtualizar: () => void
+  aoAlterar: () => void
 }
 
-function CartaoLocal({ posicao, erro, buscando, atualizar }: CartaoLocalProps) {
+function CartaoLocal({ local, erro, buscando, aoAtualizar, aoAlterar }: CartaoLocalProps) {
+  if (local && local.precisao_m === null) {
+    return (
+      <section className="cartao" aria-live="polite">
+        <MiniMapa posicao={local} />
+        <AvisoLocalManual aoAlterar={aoAlterar} />
+      </section>
+    )
+  }
   return (
     <section className="cartao" aria-live="polite">
       {buscando && <p>Buscando sua localização…</p>}
       {erro && <p className="aviso aviso--erro">{erro}</p>}
-      {posicao && !buscando && (
+      {local?.precisao_m != null && !buscando && (
         <>
-          <MiniMapa posicao={posicao} />
+          <MiniMapa posicao={local} />
           <p className="local-encontrado">
             <strong>Local encontrado</strong>
-            <span>precisão de {Math.round(posicao.precisao_m)} m</span>
+            <span>precisão de {Math.round(local.precisao_m)} m</span>
           </p>
         </>
       )}
-      <button type="button" className="botao-secundario" onClick={atualizar} disabled={buscando}>
+      <button type="button" className="botao-secundario" onClick={aoAtualizar} disabled={buscando}>
         Atualizar localização
       </button>
     </section>
