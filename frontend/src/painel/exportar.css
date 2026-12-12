@@ -1,0 +1,44 @@
+.exportar {
+  display: grid;
+  gap: 6px;
+}
+
+.exportar__lista {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.exportar__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.exportar__rotulo {
+  flex: 1 1 auto;
+  font: 600 12px var(--sans);
+}
+
+.exportar__botao {
+  padding: 4px 9px;
+  font: 600 12px var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--surf2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.exportar__botao:hover {
+  background: var(--chip);
+}
+
+.exportar__botao--imprimir {
+  justify-self: start;
+  color: var(--brand);
+}
