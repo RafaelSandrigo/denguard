@@ -13,7 +13,7 @@ const ERRO_SERVIDOR = 'O sistema está com problema agora. Tente de novo em algu
 
 const MENSAGENS_POR_STATUS: Record<number, string> = {
   413: 'A foto ficou grande demais. Tire outra foto ou envie sem foto.',
-  429: 'Muitos envios em pouco tempo. Espere um minuto e tente de novo.',
+  429: 'Muitos envios em pouco tempo. Espere um pouco e tente de novo mais tarde.',
 }
 
 type Regra = { aceita: (campo: string) => boolean; mensagem: (detalhes: string[]) => string }

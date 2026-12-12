@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\AbsorbBotDenuncia;
 use App\Actions\RegisterDenuncia;
 use App\Http\Requests\DenunciaIndexRequest;
 use App\Http\Requests\DenunciaStoreRequest;
@@ -29,13 +30,17 @@ class DenunciaController extends Controller
 
     /**
      * Registra a denúncia do cidadão (rota pública, com limite por IP) e devolve o id e o setor calculado.
+     * Ordem: validação, honeypot (finge sucesso), duplicata (200), teto do setor (429) e, por fim, grava (201).
      *
-     * Exemplo: POST /api/v1/denuncias (multipart) -> 201 {"id":49,"cd_setor":"350650805000001"}
+     * Exemplo: POST /api/v1/denuncias (multipart) -> 201 {"id":49,"cd_setor":"350650805000001","duplicada":false}
      */
-    public function store(DenunciaStoreRequest $request, RegisterDenuncia $registerDenuncia): JsonResponse
-    {
-        $denuncia = $registerDenuncia->handle($request);
+    public function store(
+        DenunciaStoreRequest $request,
+        RegisterDenuncia $registerDenuncia,
+        AbsorbBotDenuncia $absorbBotDenuncia,
+    ): JsonResponse {
+        $result = $request->honeypotFilled() ? $absorbBotDenuncia->handle($request) : $registerDenuncia->handle($request);
 
-        return $this->contractJson((new DenunciaCreatedResource($denuncia))->resolve($request), 201);
+        return $this->contractJson((new DenunciaCreatedResource($result))->resolve($request), $result->duplicada ? 200 : 201);
     }
 }

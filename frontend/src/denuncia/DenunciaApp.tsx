@@ -6,6 +6,7 @@ import type { Localizador, Posicao } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { useLocalizacao } from '../agente/useLocalizacao'
 import { Logo } from '../marca/Logo'
+import { CampoArmadilha } from './CampoArmadilha'
 // Mesmo visual da tela do agente (cartões, botões grandes, foto); aqui só o que é da denúncia.
 import '../agente/agente.css'
 import './denuncia.css'
@@ -14,11 +15,13 @@ import {
   DENUNCIA_VAZIA,
   MAX_DESCRICAO,
   montarFormDenuncia,
+  textoAgradecimento,
   validarDenuncia,
 } from './denuncia'
 
 type DenunciaAppProps = { http: HttpClient; localizador: Localizador }
-type Envio = { enviada: boolean; erro: string | null; enviando: boolean }
+type Envio = { enviada: boolean; duplicada: boolean; erro: string | null; enviando: boolean }
+const ENVIO_INICIAL: Envio = { enviada: false, duplicada: false, erro: null, enviando: false }
 
 /**
  * Tela do morador (/denuncia): avisa a vigilância de um possível criadouro com a localização do
@@ -28,16 +31,16 @@ type Envio = { enviada: boolean; erro: string | null; enviando: boolean }
  */
 export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
   const local = useLocalizacao(localizador)
-  const [envio, setEnvio] = useState<Envio>({ enviada: false, erro: null, enviando: false })
+  const [envio, setEnvio] = useState<Envio>(ENVIO_INICIAL)
 
   const registrar = (denuncia: Denuncia) => {
     if (!local.posicao) return
-    setEnvio({ enviada: false, erro: null, enviando: true })
+    setEnvio({ ...ENVIO_INICIAL, enviando: true })
     enviarDenuncia(http, montarFormDenuncia(denuncia, local.posicao))
-      .then(() => setEnvio({ enviada: true, erro: null, enviando: false }))
-      .catch((motivo: unknown) =>
-        setEnvio({ enviada: false, erro: mensagemParaUsuario(motivo), enviando: false }),
+      .then((resposta) =>
+        setEnvio({ ...ENVIO_INICIAL, enviada: true, duplicada: resposta.duplicada }),
       )
+      .catch((motivo: unknown) => setEnvio({ ...ENVIO_INICIAL, erro: mensagemParaUsuario(motivo) }))
   }
 
   return (
@@ -57,7 +60,7 @@ export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
         </p>
       )}
       {envio.enviada ? (
-        <Agradecimento aoNova={() => setEnvio({ enviada: false, erro: null, enviando: false })} />
+        <Agradecimento duplicada={envio.duplicada} aoNova={() => setEnvio(ENVIO_INICIAL)} />
       ) : (
         local.posicao && <FormDenuncia enviando={envio.enviando} aoEnviar={registrar} />
       )}
@@ -122,6 +125,10 @@ function FormDenuncia({ enviando, aoEnviar }: FormDenunciaProps) {
         valor={denuncia.descricao}
         aoMudar={(descricao) => setDenuncia((atual) => ({ ...atual, descricao }))}
       />
+      <CampoArmadilha
+        valor={denuncia.site}
+        aoMudar={(site) => setDenuncia((atual) => ({ ...atual, site }))}
+      />
       <CampoFoto
         foto={denuncia.foto}
         rotulo="Tirar foto do local (opcional)"
@@ -160,11 +167,11 @@ function CampoDescricao({ valor, aoMudar }: { valor: string; aoMudar: (valor: st
   )
 }
 
-function Agradecimento({ aoNova }: { aoNova: () => void }) {
+function Agradecimento({ duplicada, aoNova }: { duplicada: boolean; aoNova: () => void }) {
   return (
     <section className="cartao cartao--sucesso" role="status">
       <p className="cartao__rotulo">Denúncia enviada ✓</p>
-      <p className="cartao__destaque">Obrigado! A vigilância vai incluir este local nas visitas.</p>
+      <p className="cartao__destaque">{textoAgradecimento(duplicada)}</p>
       <button type="button" className="botao-principal" onClick={aoNova}>
         Enviar outra denúncia
       </button>
