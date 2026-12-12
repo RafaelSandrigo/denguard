@@ -8,6 +8,7 @@ import {
   comFoco,
   comSituacao,
   type Foco,
+  semPontoForaDoRaio,
   type Situacao,
   validarVisita,
   type Visita,
@@ -33,7 +34,7 @@ export function FormVisita(props: FormVisitaProps) {
   const { agente, aoMudarAgente, proximos, enviando, aoEnviar } = props
   const [respostas, setVisita] = useState<Visita>(VISITA_VAZIA)
   const [tentou, setTentou] = useState(false)
-  const visita = { ...respostas, agente }
+  const visita = semPontoForaDoRaio({ ...respostas, agente }, proximos)
   const pendencias = validarVisita(visita)
   const mudar = (parcial: Partial<Visita>) => setVisita((atual) => ({ ...atual, ...parcial }))
   // Atualização funcional: a foto chega depois da compressão e não pode apagar o que mudou nesse meio-tempo.

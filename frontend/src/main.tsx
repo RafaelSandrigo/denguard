@@ -30,7 +30,8 @@ async function carregarTela(caminho: string): Promise<ReactElement> {
     return <App http={http} />
   }
   const { LocalizadorNavegador } = await import('./agente/localizador')
-  const localizador = new LocalizadorNavegador()
+  const { LocalizadorComPrazo } = await import('./local/LocalizadorComPrazo')
+  const localizador = new LocalizadorComPrazo(new LocalizadorNavegador())
   if (tela === 'agente') {
     const { AgenteApp } = await import('./agente/AgenteApp')
     return <AgenteApp http={http} localizador={localizador} />

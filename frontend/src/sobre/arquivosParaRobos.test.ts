@@ -8,11 +8,13 @@ import { DESCRICAO_PARA_BUSCA, EVIDENCIAS, FATORES, RESUMO, TITULO_DA_ABA } from
 
 // O Prettier quebra linha entre os atributos de uma tag longa; para comparar, tudo vira um espaço.
 const indexHtml = indexOriginal.replace(/\s+/g, ' ')
+// No Windows o Git pode gravar o arquivo com CRLF; a comparação não depende do fim de linha.
+const linhasDoRobots = robots.replace(/\r\n/g, '\n')
 const SITE = 'https://denguard.sandrigo.com.br'
 
 describe('arquivos para robôs em public/', () => {
   it('robots.txt libera o site e aponta para o sitemap', () => {
-    expect(robots).toContain('User-agent: *\nAllow: /\n')
+    expect(linhasDoRobots).toContain('User-agent: *\nAllow: /\n')
     expect(robots).not.toContain('Disallow')
     expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`)
   })
