@@ -1,0 +1,247 @@
+/* Escolha do local no mapa: ocupa a tela inteira do celular; no computador, coluna centralizada.
+   O conteúdo rola e o rodapé com o botão principal fica fora da rolagem, sem cobrir o mapa. */
+.marcar-local {
+  --mostarda: #e6a817;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  font-size: 16px;
+  background: var(--bg);
+}
+
+.marcar-local__conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 16px 12px;
+  overflow-y: auto;
+}
+
+/* A marca reaproveita .campo__marca (agente.css), como nos cabeçalhos das telas de campo. */
+.marcar-local__topo .campo__marca {
+  margin-bottom: 10px;
+}
+
+.marcar-local__topo h1 {
+  margin: 0 0 4px;
+  font-size: 23px;
+  color: var(--brand);
+}
+
+.marcar-local__topo p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+/* z-index 0 prende as camadas do Leaflet aqui dentro. */
+.marcar-local__mapa {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  height: 55vh;
+  height: 55dvh;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--surf);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgb(12 66 86 / 0.16);
+}
+
+.marcar-local__leaflet {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+}
+
+.marcar-local__leaflet:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+/* Alvos de toque de 44 px nos botões de zoom. */
+.marcar-local .marcar-local__mapa .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+/* Marcador: miolo petróleo com borda clara e anel mostarda que pulsa. Com prefers-reduced-motion
+   a regra global de index.css desliga a animação e o anel fica parado. */
+.marcador-escolha::before,
+.marcador-escolha::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  content: '';
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.marcador-escolha::before {
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+
+.marcador-escolha::after {
+  width: 36px;
+  height: 36px;
+  border: 4px solid var(--mostarda);
+  animation: pulsar 1.8s var(--saida) infinite;
+}
+
+@keyframes pulsar {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+.cartao-escolha:empty {
+  display: none;
+}
+
+.cartao-escolha p {
+  padding: 12px 14px;
+  margin: 0;
+  line-height: 1.4;
+  background: var(--surf);
+  border-left: 4px solid var(--mostarda);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgb(12 66 86 / 0.08);
+}
+
+.cartao-escolha small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.cartao-escolha .cartao-escolha__fora {
+  font-weight: 700;
+  color: var(--avisoTexto);
+  background: var(--avisoFundo);
+}
+
+.marcar-local__secundarias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+}
+
+.marcar-local__secundarias p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mute);
+  text-align: center;
+}
+
+.marcar-local__secundarias button {
+  min-height: 44px;
+  padding: 0 8px;
+  font: 600 14px var(--sans);
+  color: var(--brand);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.marcar-local__secundarias button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.marcar-local__rodape {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surf);
+  border-top: 1px solid var(--rule);
+}
+
+/* Desativado continua legível: é ele que diz o que fazer. */
+.marcar-local__rodape .botao-principal:disabled {
+  color: var(--ink);
+  cursor: not-allowed;
+  background: var(--rule);
+  opacity: 1;
+}
+
+.campo[hidden] {
+  display: none;
+}
+
+.local-manual {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.local-manual button {
+  min-height: 44px;
+  padding: 0 4px;
+  font: 700 14px var(--sans);
+  color: var(--brand);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+/* Celular deitado: o mapa fica à esquerda e o texto, o cartão e as ações à direita, para o local
+   escolhido aparecer sem rolar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .marcar-local {
+    max-width: none;
+  }
+
+  .marcar-local__conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    padding-top: 12px;
+  }
+
+  .marcar-local__conteudo > * {
+    grid-column: 2;
+  }
+
+  .marcar-local__conteudo > .marcar-local__mapa {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    height: 100%;
+    min-height: 200px;
+  }
+
+  .marcar-local__secundarias {
+    align-content: start;
+  }
+
+  .marcar-local__rodape {
+    padding-top: 8px;
+  }
+
+  .marcar-local__rodape .botao-principal {
+    min-height: 48px;
+  }
+}

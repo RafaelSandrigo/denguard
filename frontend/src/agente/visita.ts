@@ -65,6 +65,17 @@ export function comSituacao(visita: Visita, situacao: Situacao): Visita {
 }
 
 /**
+ * Tira o ponto estratégico escolhido quando ele não está mais entre os próximos: o local pode
+ * mudar depois da escolha, e a visita não pode sair com um ponto de outro lugar.
+ *
+ * Exemplo: `semPontoForaDoRaio(visita, []).ponto_estrategico_id` devolve `null`
+ */
+export function semPontoForaDoRaio(visita: Visita, proximos: { id: number }[]): Visita {
+  if (proximos.some(({ id }) => id === visita.ponto_estrategico_id)) return visita
+  return { ...visita, ponto_estrategico_id: null }
+}
+
+/**
  * O que falta preencher antes de enviar, em frases para mostrar ao agente. Lista vazia = pode enviar.
  *
  * Exemplo: `validarVisita(VISITA_VAZIA)` devolve `['Informe seu código de agente.', ...]`
