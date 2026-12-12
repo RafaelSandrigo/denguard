@@ -45,15 +45,63 @@
   color: var(--mute);
 }
 
+/* Chamada principal da página: centralizada e grande o bastante para o toque no celular. */
 .sobre a.sobre__botao {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 10px 18px;
-  font-weight: 600;
+  display: block;
+  width: fit-content;
+  margin: 24px auto 8px;
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
   color: var(--onBrand);
   text-decoration: none;
-  background: var(--brand);
-  border-radius: 8px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--brand) 88%, white),
+    color-mix(in srgb, var(--brand) 92%, black)
+  );
+  border-radius: 10px;
+  /* Luz na borda de cima, base escura e brilho na cor da marca: no tema escuro, sombra preta some. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 3px 0 color-mix(in srgb, var(--brand) 60%, black),
+    0 10px 24px color-mix(in srgb, var(--brand) 35%, transparent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.sobre a.sobre__botao:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 5px 0 color-mix(in srgb, var(--brand) 60%, black),
+    0 16px 32px color-mix(in srgb, var(--brand) 50%, transparent);
+}
+
+.sobre a.sobre__botao:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 1px 0 color-mix(in srgb, var(--brand) 60%, black),
+    0 4px 10px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre a.sobre__botao,
+  .sobre a.sobre__botao:hover,
+  .sobre a.sobre__botao:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+.sobre a.sobre__botao:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
 }
 
 .sobre__secao {
@@ -80,6 +128,22 @@
 .sobre__cartao p {
   margin: 0;
   color: var(--mute);
+}
+
+.sobre__numero {
+  font-family: var(--mono);
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.sobre p.sobre__selo {
+  display: inline-block;
+  padding: 4px 12px;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brandSoft);
+  border-radius: 999px;
 }
 
 .sobre__fatores {

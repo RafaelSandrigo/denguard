@@ -1,6 +1,7 @@
 export type Tela = 'painel' | 'agente' | 'denuncia' | 'sobre' | 'plano-imprimir'
 
 const TELAS_POR_PREFIXO: [string, Tela][] = [
+  ['/painel', 'painel'],
   ['/agente', 'agente'],
   ['/denuncia', 'denuncia'],
   ['/sobre', 'sobre'],
@@ -9,11 +10,12 @@ const TELAS_POR_PREFIXO: [string, Tela][] = [
 
 /**
  * Qual tela abrir para o caminho da URL. Sem biblioteca de rotas: o nginx devolve o index.html
- * para qualquer caminho, e o que não for uma das telas de campo ou a página pública cai no painel.
+ * para qualquer caminho. A raiz e todo caminho desconhecido abrem a página pública, porque quem
+ * chega só com o domínio ainda não conhece o projeto. O `/sobre` continua valendo para links antigos.
  *
- * Exemplo: `telaDoCaminho('/sobre')` devolve `'sobre'`
+ * Exemplo: `telaDoCaminho('/painel')` devolve `'painel'`
  */
 export function telaDoCaminho(caminho: string): Tela {
   const encontrada = TELAS_POR_PREFIXO.find(([prefixo]) => caminho.startsWith(prefixo))
-  return encontrada?.[1] ?? 'painel'
+  return encontrada?.[1] ?? 'sobre'
 }

@@ -2,7 +2,7 @@
   "name": "Denguard · Vigilância & Planejamento",
   "short_name": "Denguard",
   "lang": "pt-BR",
-  "start_url": "/",
+  "start_url": "/painel",
   "display": "browser",
   "background_color": "#FFFFFF",
   "theme_color": "#0C4256",

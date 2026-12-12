@@ -1,11 +1,11 @@
 import type { SetorProps } from '../api/types'
+import type { Local } from '../local/resolverLocal'
 import { Logo } from '../marca/Logo'
 import { separarRotulo } from '../painel/setor'
-import type { Posicao } from './localizador'
 
 type CabecalhoAgenteProps = {
   agente: string
-  posicao: Posicao | null
+  posicao: Local | null
   buscando: boolean
   setor: SetorProps | null
   setoresCarregados: boolean
@@ -41,7 +41,10 @@ function Lugar(props: CabecalhoAgenteProps) {
     return <p className="campo__lugar">Buscando sua localização…</p>
   }
   if (!posicao) return null
-  const gps = `precisão do GPS ${Math.round(posicao.precisao_m)} m`
+  const gps =
+    posicao.precisao_m === null
+      ? 'local marcado no mapa'
+      : `precisão do GPS ${Math.round(posicao.precisao_m)} m`
   if (!setor) {
     return (
       <>
@@ -53,7 +56,9 @@ function Lugar(props: CabecalhoAgenteProps) {
   const { titulo, complemento } = separarRotulo(setor.rotulo)
   return (
     <>
-      <p className="campo__rotulo">Você está em</p>
+      <p className="campo__rotulo">
+        {posicao.precisao_m === null ? 'Local da visita' : 'Você está em'}
+      </p>
       <p className="campo__lugar">{titulo}</p>
       <p>{[complemento, gps].filter(Boolean).join(' · ')}</p>
     </>

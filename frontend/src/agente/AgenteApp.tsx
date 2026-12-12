@@ -3,17 +3,20 @@ import { enviarVisita, type RespostaVisita } from '../api/agenteApi'
 import type { HttpClient } from '../api/httpClient'
 import { fetchPontosEstrategicos, fetchSetores } from '../api/painelApi'
 import type { SetoresCollection, SetorProps } from '../api/types'
+import { AvisoLocalManual } from '../local/AvisoLocalManual'
+import { BotaoMarcarAgora } from '../local/BotaoMarcarAgora'
+import { EscolhaLocal } from '../local/EscolhaLocal'
+import { useLocalDoUsuario } from '../local/useLocalDoUsuario'
 import { type EstadoRecurso, useRecurso } from '../painel/useRecurso'
 import './agente.css'
 import { CabecalhoAgente } from './CabecalhoAgente'
 import { CartaoVizinhanca } from './CartaoVizinhanca'
 import { lerAgente } from './codigoAgente'
 import { FormVisita } from './FormVisita'
-import { pontosProximos, setorDoPonto } from './geo'
-import type { Localizador, Posicao } from './localizador'
+import { type Coordenada, pontosProximos, setorDoPonto } from './geo'
+import type { Localizador } from './localizador'
 import { mensagemParaUsuario } from './mensagemErro'
 import { type Registro, Resultado } from './Resultado'
-import { useLocalizacao } from './useLocalizacao'
 import { comPosicaoAtualizada, montarFormVisita, type Visita } from './visita'
 
 type AgenteAppProps = { http: HttpClient; localizador: Localizador }
@@ -28,32 +31,37 @@ const SEM_ENVIO: Envio = { registro: null, erro: null, enviando: false }
  * Exemplo: `<AgenteApp http={new FetchHttpClient()} localizador={new LocalizadorNavegador()} />`
  */
 export function AgenteApp({ http, localizador }: AgenteAppProps) {
-  const local = useLocalizacao(localizador)
   const setores = useRecurso(fetchSetores, http)
+  const onde = useLocalDoUsuario(localizador, setores.dados)
+  const { local, motivo } = onde
+  const manual = local?.precisao_m === null
   const pontos = useRecurso(fetchPontosEstrategicos, http)
   const [agente, setAgente] = useState(lerAgente)
-  const { envio, setor, registrar, limpar } = useRegistroDeVisita(http, local.posicao, setores)
-  const proximos =
-    pontos.dados && local.posicao ? pontosProximos(pontos.dados, local.posicao) : null
+  const { envio, setor, registrar, limpar } = useRegistroDeVisita(http, local, setores)
+  const proximos = pontos.dados && local ? pontosProximos(pontos.dados, local) : null
 
-  return (
-    <main className="campo">
+  const tela = (
+    // Escondida, não desmontada, enquanto se marca o local: o formulário preenchido fica.
+    <main className="campo" hidden={motivo !== null}>
       <CabecalhoAgente
         agente={agente}
-        posicao={local.posicao}
-        buscando={local.buscando}
+        posicao={local}
+        buscando={onde.buscando && !manual}
         setor={setor}
         setoresCarregados={setores.dados !== null}
         erroSetores={setores.erro}
       />
       <div className="campo__corpo">
         <CartaoVizinhanca
-          erro={local.erro}
-          buscando={local.buscando}
+          erro={manual ? null : onde.erro}
+          buscando={onde.buscando}
           setor={setor}
           proximos={proximos}
-          aoAtualizar={local.atualizar}
+          erroPontos={pontos.erro}
+          aoAtualizar={manual ? undefined : onde.atualizar}
+          aoCorrigir={local && !manual ? onde.corrigir : undefined}
         />
+        {onde.buscando && !local && <BotaoMarcarAgora aoMarcar={onde.corrigir} />}
         {envio.erro && (
           <p className="aviso aviso--erro" role="alert">
             {envio.erro}
@@ -62,25 +70,47 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
         {envio.registro ? (
           <Resultado registro={envio.registro} setor={setor} aoNovaVisita={limpar} />
         ) : (
-          local.posicao && (
-            <FormVisita
-              agente={agente}
-              aoMudarAgente={setAgente}
-              proximos={proximos ?? []}
-              enviando={envio.enviando}
-              aoEnviar={registrar}
-            />
+          local && (
+            <>
+              {manual && <AvisoLocalManual aoAlterar={onde.corrigir} />}
+              <FormVisita
+                agente={agente}
+                aoMudarAgente={setAgente}
+                proximos={proximos ?? []}
+                enviando={envio.enviando}
+                aoEnviar={registrar}
+              />
+            </>
           )
         )}
       </div>
     </main>
+  )
+
+  return (
+    <>
+      {tela}
+      {motivo && (
+        <EscolhaLocal
+          contexto="Visita de campo"
+          motivo={motivo}
+          erro={onde.erro}
+          inicial={local}
+          setores={setores.dados}
+          tentandoGps={onde.buscando}
+          aoConfirmar={onde.confirmar}
+          aoTentarGps={onde.tentarGps}
+          aoVoltar={local ? onde.voltar : undefined}
+        />
+      )}
+    </>
   )
 }
 
 // O setor onde o agente está, já com a posição devolvida pela última visita, e o envio dela.
 function useRegistroDeVisita(
   http: HttpClient,
-  posicao: Posicao | null,
+  posicao: Coordenada | null,
   setores: EstadoRecurso<SetoresCollection>,
 ) {
   const [envio, setEnvio] = useState<Envio>(SEM_ENVIO)
