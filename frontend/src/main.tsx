@@ -31,8 +31,8 @@ function escolherTela(caminho: string) {
   const tela = telaDoCaminho(caminho)
   if (tela === 'agente') return <AgenteApp http={http} localizador={localizador} />
   if (tela === 'denuncia') return <DenunciaApp http={http} localizador={localizador} />
-  if (tela === 'sobre') return <SobreApp />
-  return <App http={http} />
+  if (tela === 'painel') return <App http={http} />
+  return <SobreApp busca={window.location.search} />
 }
 
 createRoot(rootElement).render(<StrictMode>{escolherTela(window.location.pathname)}</StrictMode>)

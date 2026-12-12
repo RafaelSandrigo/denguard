@@ -19,7 +19,7 @@ type NavegacaoProps = {
 }
 
 /**
- * Barra lateral: as três telas do painel, os atalhos para as telas de campo e o tema.
+ * Barra lateral: as três telas do painel, os atalhos para as outras telas e o tema.
  *
  * Exemplo: `<Navegacao vista="geral" aoIrPara={ir} busca={location.search} tema={tema} aoAlternarTema={alternar} />`
  */
@@ -60,12 +60,12 @@ export function Navegacao({ vista, aoIrPara, busca, tema, aoAlternarTema }: Nave
   )
 }
 
-// Atalhos do gestor para as telas de campo, em nova aba: a do agente, para abrir ou mandar à
-// equipe, e a de denúncia, para divulgar à população. Só o painel tem atalhos: o morador não
-// deve cair no painel interno, e o agente em campo não precisa dele.
+// Atalhos do gestor, em nova aba: a tela do agente, para abrir ou mandar à equipe, a de denúncia,
+// para divulgar à população, e a página pública do projeto. As telas de campo não têm atalhos: o
+// morador não deve cair no painel interno, e o agente em campo não precisa dele.
 function Atalhos({ busca }: { busca: string }) {
   return (
-    <nav className="barra__itens" aria-label="Telas de campo">
+    <nav className="barra__itens" aria-label="Outras telas">
       <a
         className="barra__item"
         href={linkDaTela('/agente', busca)}
@@ -85,6 +85,16 @@ function Atalhos({ busca }: { busca: string }) {
       >
         <Icone nome="megafone" />
         Morador
+      </a>
+      <a
+        className="barra__item"
+        href={linkDaTela('/', busca)}
+        target="_blank"
+        rel="noreferrer"
+        title="Abrir a página do projeto em outra aba"
+      >
+        <Icone nome="info" />
+        Sobre
       </a>
     </nav>
   )
