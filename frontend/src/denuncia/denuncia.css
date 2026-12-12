@@ -1,18 +1,92 @@
-/* Só o que a denúncia tem a mais que a tela do agente (agente.css): o campo de descrição. */
+/* Só o que a denúncia tem a mais que a tela do agente (agente.css). */
+.apresentacao h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-stretch: 85%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.apresentacao p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mini-mapa {
+  position: relative;
+  z-index: 0;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.mini-mapa__leaflet {
+  height: 100%;
+}
+
+.aqui {
+  box-sizing: border-box;
+  background: var(--brand);
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.aqui::before {
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  content: '';
+  background: var(--brand);
+  border-radius: 50%;
+  animation: ping 1.6s ease-out infinite;
+}
+
+.local-encontrado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.local-encontrado span {
+  font: 500 12px var(--mono);
+  color: var(--mute);
+}
+
 .campo-descricao {
-  padding: 10px 12px;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 400;
+  padding: 12px;
+  font: 500 16px/1.4 var(--sans);
+  color: var(--ink);
   resize: vertical;
-  border: 2px solid #c9ced4;
-  border-radius: 10px;
+  background: var(--surf);
+  border: 2px solid var(--rule);
+  border-radius: 12px;
 }
 
 .campo-descricao__contador {
   font-size: 13px;
   font-weight: 400;
-  color: #59636e;
+  color: var(--mute);
+}
+
+.protocolo {
+  font: 600 14px var(--mono);
+  color: var(--mute);
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
 }
 
 /* Honeypot: fora da tela, não display:none (alguns bots só preenchem o que parece visível). */

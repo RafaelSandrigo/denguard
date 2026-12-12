@@ -1,0 +1,174 @@
+/* Gráfico dos popups. A área reserva o topo para os números das barras altas. */
+.grafico {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.grafico__media {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: flex-end;
+  margin: 0;
+  font: 500 12px/1 var(--mono);
+  color: var(--mute);
+}
+
+.grafico__media span {
+  width: 24px;
+  border-top: 1.5px dashed var(--mute);
+}
+
+.grafico__area {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 170px;
+  padding-top: 38px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.grafico__barras {
+  position: absolute;
+  inset: 38px 0 0;
+  display: flex;
+  gap: 7px;
+}
+
+.grafico__linha {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-top: 1.5px dashed var(--mute);
+  transform-origin: left;
+  animation: crescer-x 0.4s 0.35s var(--saida) both;
+}
+
+.coluna {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* A área de hover vai até o topo do gráfico, não só até o alto da barra. */
+.coluna::before {
+  position: absolute;
+  inset: -38px -3px 0;
+  content: '';
+}
+
+.coluna__barra {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: max(var(--altura), 3px);
+  background: var(--bar);
+  border-radius: 5px 5px 0 0;
+  transform-origin: bottom;
+  animation: crescer-y 0.42s calc(120ms + var(--ordem) * 40ms) var(--saida) both;
+}
+
+.coluna:hover .coluna__barra {
+  filter: brightness(1.08);
+}
+
+/* O número fica acima da linha da média, com fundo da cor do card: os dois nunca se cruzam. */
+.coluna__numero {
+  position: absolute;
+  bottom: calc(max(var(--altura), 3px) + 2px);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 4px;
+  font: 600 11px/1.15 var(--mono);
+  color: var(--mute);
+  white-space: nowrap;
+  background: var(--surf);
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+
+.coluna__numero em {
+  font: 700 10px/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.coluna--atual .coluna__barra {
+  background: var(--hot);
+}
+
+.coluna--atual .coluna__numero {
+  font-size: 13px;
+  color: var(--hot);
+}
+
+.coluna--chuva .coluna__barra,
+.coluna--chuva-pico .coluna__barra {
+  background: var(--chuva);
+}
+
+.coluna--chuva .coluna__barra {
+  opacity: 0.45;
+}
+
+/* Na chuva a altura é fiel aos mm: sem os 3px mínimos, 0 mm não desenha barra. */
+.coluna--chuva .coluna__barra,
+.coluna--chuva-pico .coluna__barra {
+  height: var(--altura);
+}
+
+.coluna--chuva .coluna__numero,
+.coluna--chuva-pico .coluna__numero {
+  bottom: calc(var(--altura) + 2px);
+}
+
+.coluna--chuva-pico .coluna__numero {
+  font-size: 13px;
+  color: var(--chuvaTexto);
+}
+
+.grafico__eixo {
+  display: flex;
+  gap: 7px;
+  padding-top: 6px;
+}
+
+.grafico__eixo > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  font: 500 11px/1.35 var(--mono);
+  color: var(--mute);
+}
+
+.grafico__dica {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 7px 9px;
+  font: 500 11px/1.4 var(--mono);
+  color: var(--bg);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--ink);
+  border-radius: 8px;
+}
+
+.grafico__dica span:first-child {
+  font-weight: 600;
+}

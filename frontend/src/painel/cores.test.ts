@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calcularFaixas, corPrioridade } from './cores'
+import { calcularFaixas, corEquipe, corPrioridade, indiceFaixa, textoSobreFaixa } from './cores'
 
 const PRIORIDADES = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 
@@ -44,5 +44,29 @@ describe('corPrioridade', () => {
 
   it('recusa valor fora de 0 a 1', () => {
     expect(() => corPrioridade(1.2, faixas)).toThrow('prioridade 1.2 fora do esperado (0 a 1)')
+  })
+})
+
+describe('indiceFaixa', () => {
+  it('vai de 0 a 4 e inclui o maior valor na última faixa', () => {
+    const faixas = calcularFaixas(PRIORIDADES)
+    expect([0.1, 0.5, 1].map((prioridade) => indiceFaixa(prioridade, faixas))).toEqual([0, 2, 4])
+  })
+})
+
+describe('textoSobreFaixa', () => {
+  it('escurece nos amarelos e clareia nos vermelhos', () => {
+    expect(textoSobreFaixa(0)).toBe('#3b2a06')
+    expect(textoSobreFaixa(4)).toBe('#ffffff')
+  })
+})
+
+describe('corEquipe', () => {
+  it('dá uma cor diferente a cada uma das 6 equipes', () => {
+    expect(new Set([1, 2, 3, 4, 5, 6].map(corEquipe)).size).toBe(6)
+  })
+
+  it('recusa equipe zero', () => {
+    expect(() => corEquipe(0)).toThrow('equipe 0; esperado 1 ou mais')
   })
 })

@@ -1,0 +1,159 @@
+/* Detalhe do setor escolhido. */
+.detalhe {
+  gap: 12px;
+}
+
+.detalhe p {
+  margin: 0;
+}
+
+.detalhe__cabecalho {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.detalhe__cabecalho h2 {
+  font-size: 21px;
+  font-stretch: 90%;
+  overflow-wrap: anywhere;
+}
+
+.detalhe .detalhe__codigo {
+  margin-bottom: 3px;
+  font: 600 11px var(--mono);
+  color: var(--mute);
+}
+
+.detalhe__nota {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+
+.detalhe__nota > strong {
+  padding: 9px 13px;
+  font: 600 25px/1 var(--mono);
+  border-radius: 12px;
+}
+
+.detalhe__nota p:first-child {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.componentes__barra {
+  display: flex;
+  height: 12px;
+  margin: 7px 0;
+  overflow: hidden;
+  background: var(--chip);
+  border-radius: 6px;
+}
+
+.componentes__barra span {
+  transform-origin: left;
+  animation: crescer-x 0.4s var(--saida) both;
+}
+
+.componentes {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+.componentes li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.componentes li::before {
+  flex: 0 0 10px;
+  height: 10px;
+  content: '';
+  background: var(--componente);
+  border-radius: 3px;
+}
+
+.componentes li > span {
+  flex: 1;
+}
+
+.componentes small {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.componentes strong {
+  font: 600 12px var(--mono);
+}
+
+.selo {
+  padding: 1px 6px;
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--mute);
+  white-space: nowrap;
+  background: var(--chip);
+  border-radius: 5px;
+}
+
+.detalhe__fatos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+
+.detalhe__motivos ul,
+.detalhe__acao ul {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.detalhe__motivos li {
+  position: relative;
+  padding-left: 14px;
+}
+
+/* Os motivos vêm da view em minúsculas; aqui cada um é uma frase solta. */
+.detalhe__motivos li::first-letter {
+  text-transform: uppercase;
+}
+
+.detalhe__motivos li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  content: '';
+  background: var(--hot);
+  border-radius: 50%;
+}
+
+.detalhe__acao {
+  padding: 11px 13px;
+  background: var(--brandSoft);
+  border-radius: 12px;
+}
+
+.detalhe__acao h3 {
+  color: var(--brand);
+}
+
+.detalhe__acao ul {
+  font-size: 14px;
+  font-weight: 500;
+}

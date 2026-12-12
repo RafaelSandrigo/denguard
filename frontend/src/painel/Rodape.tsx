@@ -1,6 +1,8 @@
+import { formatarDataHora } from './alerta'
+
 const FONTES = [
   'IBGE (Censo 2022)',
-  'Receita Federal (dados abertos de CNPJ)',
+  'Receita Federal (CNPJ)',
   'InfoDengue (Fiocruz e FGV)',
   'Open-Meteo',
   'OpenStreetMap',
@@ -17,15 +19,9 @@ export function Rodape({ dataReferencia }: { dataReferencia: string | null }) {
     <footer className="rodape">
       <span className="rodape__selo">Dados de campo simulados para demonstração</span>
       <span>Fontes: {FONTES.join(' · ')}</span>
-      {dataReferencia && <span>Referência: {formatarDataHora(dataReferencia)}</span>}
+      {dataReferencia && (
+        <span className="rodape__referencia">Referência: {formatarDataHora(dataReferencia)}</span>
+      )}
     </footer>
   )
-}
-
-function formatarDataHora(iso: string): string {
-  return new Date(iso).toLocaleString('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: 'America/Sao_Paulo',
-  })
 }

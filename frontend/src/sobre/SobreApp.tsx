@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Logo } from '../marca/Logo'
+import { aplicarTema, temaDoNavegador } from '../tema/tema'
 import { FATORES, FONTES, PRIVACIDADE, PUBLICOS, TITULO_DA_PAGINA } from './conteudo'
 import './sobre.css'
 
@@ -12,14 +13,15 @@ import './sobre.css'
 export function SobreApp() {
   useEffect(() => {
     document.title = TITULO_DA_PAGINA
+    // Segue a escolha feita no painel ou a do sistema; a página pública não tem botão.
+    aplicarTema(temaDoNavegador())
   }, [])
 
   return (
     <main className="sobre">
       <header className="sobre__topo">
         <p className="sobre__marca">
-          <Logo tamanho={32} />
-          Denguard
+          <Logo tamanho={220} versao="completa" />
         </p>
         <h1>{TITULO_DA_PAGINA}</h1>
         <p className="sobre__resumo">

@@ -1,90 +1,136 @@
+import type { CSSProperties } from 'react'
 import type { SetorProps } from '../api/types'
-import { acoesSugeridas, COMPONENTES } from './diagnostico'
+import { BotaoFechar } from './BotaoFechar'
+import { type FaixaPrioridade, indiceFaixa, textoSobreFaixa } from './cores'
+import { acoesSugeridas, COMPONENTES, contribuicao } from './diagnostico'
 import { formatarIndice, formatarPercentual, separarRotulo } from './setor'
+// lateral.css primeiro: o detalhe é um bloco da coluna e ajusta o que ela define.
+import './lateral.css'
+import './detalhe.css'
+import './resumo.css'
 
-type DetalheSetorProps = { setor: SetorProps; aoFechar: () => void }
+type DetalheSetorProps = {
+  setor: SetorProps
+  totalSetores: number
+  faixas: FaixaPrioridade[]
+  aoFechar: () => void
+}
 
 /**
  * Detalhe do setor clicado: por que ele tem essa prioridade e o que a equipe deve fazer.
  *
- * Exemplo: `<DetalheSetor setor={setor} aoFechar={() => setSelecionado(null)} />`
+ * Exemplo: `<DetalheSetor setor={setor} totalSetores={269} faixas={faixas} aoFechar={limpar} />`
  */
-export function DetalheSetor({ setor, aoFechar }: DetalheSetorProps) {
+export function DetalheSetor({ setor, totalSetores, faixas, aoFechar }: DetalheSetorProps) {
   const { titulo, complemento } = separarRotulo(setor.rotulo)
   return (
     <section className="lateral__bloco detalhe" aria-label={`Detalhe do setor ${titulo}`}>
       <header className="detalhe__cabecalho">
         <div>
+          <p className="detalhe__codigo">SETOR {setor.cd_setor}</p>
           <h2>{titulo}</h2>
-          <p className="lateral__subtitulo">{complemento ?? `Setor ${setor.cd_setor}`}</p>
+          {complemento && <p className="lateral__subtitulo">{complemento}</p>}
         </div>
-        <button
-          type="button"
-          className="botao-fechar"
-          onClick={aoFechar}
-          aria-label="Fechar detalhe"
-        >
-          ×
-        </button>
+        <BotaoFechar rotulo="Fechar detalhe" aoFechar={aoFechar} />
       </header>
-      <ResumoSetor setor={setor} />
-      <BarrasComponentes setor={setor} />
-      <Lista
-        titulo="Por que este setor"
-        itens={setor.motivos}
-        vazio="Nenhum componente acima de 0,6."
-      />
-      <Lista titulo="Ação sugerida" itens={acoesSugeridas(setor)} destaque />
+      <NotaDoSetor setor={setor} totalSetores={totalSetores} faixas={faixas} />
+      <Componentes setor={setor} />
+      <FatosDoSetor setor={setor} />
+      <Motivos motivos={setor.motivos} />
+      <div className="detalhe__acao">
+        <h3>Ação sugerida</h3>
+        <ul>
+          {acoesSugeridas(setor).map((acao) => (
+            <li key={acao}>{acao}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
 
-function ResumoSetor({ setor }: { setor: SetorProps }) {
+function NotaDoSetor({ setor, totalSetores, faixas }: Omit<DetalheSetorProps, 'aoFechar'>) {
+  const faixa = indiceFaixa(setor.prioridade, faixas)
   return (
-    <dl className="detalhe__resumo">
-      <dt>Ranking</dt>
-      <dd>{setor.ranking}º</dd>
-      <dt>Prioridade</dt>
-      <dd>{formatarIndice(setor.prioridade)}</dd>
-      <dt>Vistoriados (30 dias)</dt>
-      <dd>{formatarPercentual(setor.cobertura_30d)}</dd>
-      <dt>Domicílios</dt>
-      <dd>{setor.domicilios.toLocaleString('pt-BR')}</dd>
-    </dl>
-  )
-}
-
-function BarrasComponentes({ setor }: { setor: SetorProps }) {
-  return (
-    <div className="componentes">
-      {COMPONENTES.map(({ chave, nome, peso }) => (
-        <div key={chave} className="componente">
-          <span>
-            {nome} <small>peso {formatarPercentual(peso)}</small>
-            {chave === 'c_foco' && setor.foco_estimado && (
-              <span className="selo">foco estimado</span>
-            )}
-          </span>
-          <strong>{formatarIndice(setor[chave])}</strong>
-          <i className="componente__trilho">
-            <i style={{ width: `${setor[chave] * 100}%` }} />
-          </i>
-        </div>
-      ))}
+    <div className="detalhe__nota">
+      <strong style={{ background: faixas[faixa].cor, color: textoSobreFaixa(faixa) }}>
+        {formatarIndice(setor.prioridade)}
+      </strong>
+      <div>
+        <p>
+          {setor.ranking}º de {totalSetores} na prioridade
+        </p>
+        {setor.ponto_cego && (
+          <p className="lateral__subtitulo">Ponto cego: risco alto e quase sem vistoria</p>
+        )}
+      </div>
     </div>
   )
 }
 
-type ListaProps = { titulo: string; itens: string[]; vazio?: string; destaque?: boolean }
-
-function Lista({ titulo, itens, vazio, destaque = false }: ListaProps) {
+function Componentes({ setor }: { setor: SetorProps }) {
   return (
-    <div className={destaque ? 'detalhe__lista detalhe__lista--acao' : 'detalhe__lista'}>
-      <h3>{titulo}</h3>
-      {itens.length === 0 && vazio && <p className="lateral__subtitulo">{vazio}</p>}
+    <div>
+      <h3>Do que é feita a nota</h3>
+      <div className="componentes__barra" aria-hidden="true">
+        {COMPONENTES.map((componente) => (
+          <span
+            key={componente.chave}
+            style={{
+              width: `${contribuicao(setor, componente) * 100}%`,
+              background: componente.cor,
+            }}
+          />
+        ))}
+      </div>
+      <ul className="componentes">
+        {COMPONENTES.map(({ chave, nome, peso, cor }) => (
+          <li key={chave} style={{ '--componente': cor } as CSSProperties}>
+            <span>
+              {nome} <small>· peso {formatarPercentual(peso)}</small>
+              {chave === 'c_foco' && setor.foco_estimado && (
+                <span className="selo">foco estimado</span>
+              )}
+            </span>
+            <strong>{formatarIndice(setor[chave])}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function FatosDoSetor({ setor }: { setor: SetorProps }) {
+  const fatos: [string, string][] = [
+    ['domicílios', setor.domicilios.toLocaleString('pt-BR')],
+    ['vistoriado em 30 dias', formatarPercentual(setor.cobertura_30d)],
+    ['imóveis com foco', String(setor.imoveis_com_foco_30d)],
+    ['pontos estratégicos', String(setor.pe_total)],
+    ['PEs vencidos', String(setor.pe_vencidos)],
+    ['denúncias pendentes', String(setor.denuncias_pendentes)],
+  ]
+  return (
+    <dl className="detalhe__fatos">
+      {fatos.map(([rotulo, valor]) => (
+        <div key={rotulo}>
+          <dt>{rotulo}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Motivos({ motivos }: { motivos: string[] }) {
+  return (
+    <div className="detalhe__motivos">
+      <h3>Por que este setor</h3>
+      {motivos.length === 0 && (
+        <p className="lateral__subtitulo">Nenhum componente acima de 0,6.</p>
+      )}
       <ul>
-        {itens.map((item) => (
-          <li key={item}>{item}</li>
+        {motivos.map((motivo) => (
+          <li key={motivo}>{motivo}</li>
         ))}
       </ul>
     </div>

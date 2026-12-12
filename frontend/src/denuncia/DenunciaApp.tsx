@@ -4,6 +4,7 @@ import type { HttpClient } from '../api/httpClient'
 import { CampoFoto } from '../agente/CampoFoto'
 import type { Localizador, Posicao } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
+import { SeloOk } from '../agente/SeloOk'
 import { useLocalizacao } from '../agente/useLocalizacao'
 import { Logo } from '../marca/Logo'
 import { CampoArmadilha } from './CampoArmadilha'
@@ -18,10 +19,19 @@ import {
   textoAgradecimento,
   validarDenuncia,
 } from './denuncia'
+import { MiniMapa } from './MiniMapa'
 
 type DenunciaAppProps = { http: HttpClient; localizador: Localizador }
-type Envio = { enviada: boolean; duplicada: boolean; erro: string | null; enviando: boolean }
-const ENVIO_INICIAL: Envio = { enviada: false, duplicada: false, erro: null, enviando: false }
+// protocolo: o id que a API devolve; preenchido quer dizer que a denúncia foi enviada.
+// duplicada: a API já tinha uma denúncia pendente perto do ponto e devolveu o protocolo dela.
+type Envio = {
+  protocolo: number | null
+  duplicada: boolean
+  erro: string | null
+  enviando: boolean
+}
+
+const SEM_ENVIO: Envio = { protocolo: null, duplicada: false, erro: null, enviando: false }
 
 /**
  * Tela do morador (/denuncia): avisa a vigilância de um possível criadouro com a localização do
@@ -31,52 +41,58 @@ const ENVIO_INICIAL: Envio = { enviada: false, duplicada: false, erro: null, env
  */
 export function DenunciaApp({ http, localizador }: DenunciaAppProps) {
   const local = useLocalizacao(localizador)
-  const [envio, setEnvio] = useState<Envio>(ENVIO_INICIAL)
+  const [envio, setEnvio] = useState<Envio>(SEM_ENVIO)
 
   const registrar = (denuncia: Denuncia) => {
     if (!local.posicao) return
-    setEnvio({ ...ENVIO_INICIAL, enviando: true })
+    setEnvio({ ...SEM_ENVIO, enviando: true })
     enviarDenuncia(http, montarFormDenuncia(denuncia, local.posicao))
-      .then((resposta) =>
-        setEnvio({ ...ENVIO_INICIAL, enviada: true, duplicada: resposta.duplicada }),
-      )
-      .catch((motivo: unknown) => setEnvio({ ...ENVIO_INICIAL, erro: mensagemParaUsuario(motivo) }))
+      .then(({ id, duplicada }) => setEnvio({ ...SEM_ENVIO, protocolo: id, duplicada }))
+      .catch((motivo: unknown) => setEnvio({ ...SEM_ENVIO, erro: mensagemParaUsuario(motivo) }))
   }
 
   return (
-    <main className="agente">
-      <header className="agente__topo">
-        <strong>
-          <Logo tamanho={24} />
-          Denguard
-        </strong>{' '}
-        <span>Denúncia de foco · Birigui</span>
+    <main className="campo">
+      <header className="campo__topo">
+        <div className="campo__marca">
+          <Logo tamanho={32} />
+          <strong>Denguard</strong>
+          <span>· Birigui (SP)</span>
+        </div>
       </header>
-      <Apresentacao />
-      <CartaoLocal {...local} />
-      {envio.erro && (
-        <p className="aviso aviso--erro" role="alert">
-          {envio.erro}
-        </p>
-      )}
-      {envio.enviada ? (
-        <Agradecimento duplicada={envio.duplicada} aoNova={() => setEnvio(ENVIO_INICIAL)} />
-      ) : (
-        local.posicao && <FormDenuncia enviando={envio.enviando} aoEnviar={registrar} />
-      )}
+      <div className="campo__corpo">
+        {envio.protocolo !== null ? (
+          <Agradecimento
+            protocolo={envio.protocolo}
+            duplicada={envio.duplicada}
+            aoNova={() => setEnvio(SEM_ENVIO)}
+          />
+        ) : (
+          <>
+            <Apresentacao />
+            <CartaoLocal {...local} />
+            {envio.erro && (
+              <p className="aviso aviso--erro" role="alert">
+                {envio.erro}
+              </p>
+            )}
+            {local.posicao && <FormDenuncia enviando={envio.enviando} aoEnviar={registrar} />}
+          </>
+        )}
+      </div>
     </main>
   )
 }
 
 function Apresentacao() {
   return (
-    <section className="cartao">
-      <p className="cartao__destaque">Viu água parada?</p>
+    <section className="apresentacao">
+      <h1>Viu água parada?</h1>
       <p>
         Pneu, vaso, piscina sem cuidado, terreno com lixo: conte para a vigilância de Birigui. A
         equipe inclui o local nas próximas visitas.
       </p>
-      <p className="cartao__rotulo">
+      <p className="campo-descricao__contador">
         A denúncia é anônima: não pedimos nome, telefone nem documento.
       </p>
     </section>
@@ -96,10 +112,13 @@ function CartaoLocal({ posicao, erro, buscando, atualizar }: CartaoLocalProps) {
       {buscando && <p>Buscando sua localização…</p>}
       {erro && <p className="aviso aviso--erro">{erro}</p>}
       {posicao && !buscando && (
-        <p>
-          📍 Local encontrado{' '}
-          <span className="cartao__rotulo">(precisão de {Math.round(posicao.precisao_m)} m)</span>
-        </p>
+        <>
+          <MiniMapa posicao={posicao} />
+          <p className="local-encontrado">
+            <strong>Local encontrado</strong>
+            <span>precisão de {Math.round(posicao.precisao_m)} m</span>
+          </p>
+        </>
       )}
       <button type="button" className="botao-secundario" onClick={atualizar} disabled={buscando}>
         Atualizar localização
@@ -167,14 +186,26 @@ function CampoDescricao({ valor, aoMudar }: { valor: string; aoMudar: (valor: st
   )
 }
 
-function Agradecimento({ duplicada, aoNova }: { duplicada: boolean; aoNova: () => void }) {
+function Agradecimento({
+  protocolo,
+  duplicada,
+  aoNova,
+}: {
+  protocolo: number
+  duplicada: boolean
+  aoNova: () => void
+}) {
   return (
-    <section className="cartao cartao--sucesso" role="status">
-      <p className="cartao__rotulo">Denúncia enviada ✓</p>
-      <p className="cartao__destaque">{textoAgradecimento(duplicada)}</p>
-      <button type="button" className="botao-principal" onClick={aoNova}>
+    <>
+      <section className="cartao cartao--sucesso" role="status">
+        <SeloOk />
+        <h2>Denúncia enviada ✓</h2>
+        <p>{textoAgradecimento(duplicada)}</p>
+        <p className="protocolo">Protocolo {protocolo}</p>
+      </section>
+      <button type="button" className="botao-contorno" onClick={aoNova}>
         Enviar outra denúncia
       </button>
-    </section>
+    </>
   )
 }
