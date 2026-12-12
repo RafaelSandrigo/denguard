@@ -13,6 +13,12 @@ describe('Logo', () => {
     expect(html).toContain('height="32"')
   })
 
+  it('carrega as duas versões sob demanda, para baixar só a do tema em uso', () => {
+    const html = renderToStaticMarkup(<Logo tamanho={32} />)
+
+    expect(html.match(/loading="lazy"/g)).toHaveLength(2)
+  })
+
   it('o escudo é decorativo, porque o nome ao lado já diz o que é', () => {
     expect(renderToStaticMarkup(<Logo tamanho={32} />)).toContain('alt=""')
   })

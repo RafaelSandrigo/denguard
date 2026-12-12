@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Logo } from '../marca/Logo'
 import { linkDaTela } from '../painel/linkDaTela'
 import { aplicarTema, temaDoNavegador } from '../tema/tema'
@@ -27,9 +27,10 @@ type SobreAppProps = { busca: string }
 export function SobreApp({ busca }: SobreAppProps) {
   useEffect(() => {
     document.title = TITULO_DA_ABA
-    // Segue a escolha feita no painel ou a do sistema; a página pública não tem botão.
-    aplicarTema(temaDoNavegador())
   }, [])
+  // Segue a escolha feita no painel ou a do sistema; a página pública não tem botão. Antes da
+  // primeira pintura, para não piscar no claro nem baixar a logo do outro tema.
+  useLayoutEffect(() => aplicarTema(temaDoNavegador()), [])
 
   return (
     <main className="sobre">

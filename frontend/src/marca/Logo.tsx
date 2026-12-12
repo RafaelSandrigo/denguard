@@ -1,7 +1,7 @@
-import escudoClaro from './denguard-escudo-claro.png'
-import escudoEscuro from './denguard-escudo-escuro.png'
-import logoClara from './denguard-logo-claro.png'
-import logoEscura from './denguard-logo-escuro.png'
+import escudoClaro from './denguard-escudo-claro.webp'
+import escudoEscuro from './denguard-escudo-escuro.webp'
+import logoClara from './denguard-logo-claro.webp'
+import logoEscura from './denguard-logo-escuro.webp'
 import './logo.css'
 
 type LogoProps = { tamanho: number; versao?: 'escudo' | 'completa'; fundo?: 'tema' | 'escuro' }
@@ -33,10 +33,11 @@ export function Logo({ tamanho, versao = 'escudo', fundo = 'tema' }: LogoProps) 
     width: Math.round((tamanho * largura) / altura),
   }
   if (fundo === 'escuro') return <img className="logo" src={escuro} {...medidas} />
+  // Com lazy, o navegador não baixa a versão que o CSS deixou escondida, só a do tema em uso.
   return (
     <>
-      <img className="logo logo--claro" src={claro} {...medidas} />
-      <img className="logo logo--escuro" src={escuro} {...medidas} />
+      <img className="logo logo--claro" src={claro} loading="lazy" {...medidas} />
+      <img className="logo logo--escuro" src={escuro} loading="lazy" {...medidas} />
     </>
   )
 }
