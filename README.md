@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/marca/denguard-logo-escuro.png">
-    <img src="frontend/src/marca/denguard-logo-claro.png" alt="Denguard · Vigilância &amp; Planejamento · Sistema de Controle de Endemias" width="239">
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/marca/denguard-logo-escuro.webp">
+    <img src="frontend/src/marca/denguard-logo-claro.webp" alt="Denguard · Vigilância &amp; Planejamento · Sistema de Controle de Endemias" width="239">
   </picture>
 </p>
 

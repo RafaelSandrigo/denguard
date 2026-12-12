@@ -89,9 +89,9 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/denuncia/` | Tela do morador (`/denuncia`), mobile-first e anônima: localização pelo GPS, descrição curta e foto opcional, com um campo-armadilha (honeypot) escondido e aviso quando o local já tinha denúncia; reaproveita a localização e a foto de `src/agente/`. |
 | `src/local/` | Localização das telas de campo: GPS com prazo (20 s, contados depois da resposta à permissão) e, quando ele falha, cai fora de Birigui ou erra, ou a pessoa não quer esperar, a escolha no mapa (toque ou setas movem o marcador; mostra o setor do ponto, sem consulta externa; só confirma dentro da cidade). |
 | `src/sobre/` | Página pública do projeto, na raiz do site (`/`; o `/sobre` continua valendo): o que o Denguard faz, para quem, como calcula a prioridade, fontes e privacidade. Não chama a API. |
-| `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e PNGs em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
+| `src/marca/` | Logo oficial, comum às quatro telas: componente `Logo` e imagens WebP sem perda, em versão clara e escura, completa e só o escudo. Favicon, `apple-touch-icon`, ícones do `manifest.webmanifest` e `og-image.png` ficam em `public/`, gerados a partir do escudo e da logo. |
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
-| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/painel`, `/agente`, `/denuncia` ou, na raiz e no resto, a página pública; regra em `src/rotas.ts`). |
+| `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho, baixando só o código dela (`/painel`, `/agente`, `/denuncia` ou, na raiz e no resto, a página pública; regra em `src/rotas.ts`). |
 | `src/App.tsx` | Componente raiz do painel. |
 | `public/robots.txt`, `sitemap.xml`, `llms.txt` | Arquivos para buscadores e robôs de IA. O `llms.txt` resume a página pública: mudou o texto de `src/sobre/`, confira se ele continua certo. |
 

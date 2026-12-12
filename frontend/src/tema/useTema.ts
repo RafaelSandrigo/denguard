@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { aplicarTema, salvarTema, type Tema, temaDoNavegador } from './tema'
 
 /**
@@ -8,7 +8,8 @@ import { aplicarTema, salvarTema, type Tema, temaDoNavegador } from './tema'
  */
 export function useTema(): { tema: Tema; alternarTema: () => void } {
   const [tema, setTema] = useState<Tema>(temaDoNavegador)
-  useEffect(() => aplicarTema(tema), [tema])
+  // Antes da pintura, para o painel não piscar no claro nem baixar a logo do outro tema.
+  useLayoutEffect(() => aplicarTema(tema), [tema])
   // Só o clique salva: quem nunca escolheu continua seguindo o sistema.
   const alternarTema = () => {
     const novo = tema === 'escuro' ? 'claro' : 'escuro'
