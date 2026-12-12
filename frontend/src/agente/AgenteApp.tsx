@@ -4,6 +4,7 @@ import type { HttpClient } from '../api/httpClient'
 import { fetchPontosEstrategicos, fetchSetores } from '../api/painelApi'
 import type { SetoresCollection, SetorProps } from '../api/types'
 import { AvisoLocalManual } from '../local/AvisoLocalManual'
+import { BotaoMarcarAgora } from '../local/BotaoMarcarAgora'
 import { EscolhaLocal } from '../local/EscolhaLocal'
 import { useLocalDoUsuario } from '../local/useLocalDoUsuario'
 import { type EstadoRecurso, useRecurso } from '../painel/useRecurso'
@@ -60,6 +61,7 @@ export function AgenteApp({ http, localizador }: AgenteAppProps) {
           aoAtualizar={manual ? undefined : onde.atualizar}
           aoCorrigir={local && !manual ? onde.corrigir : undefined}
         />
+        {onde.buscando && !local && <BotaoMarcarAgora aoMarcar={onde.corrigir} />}
         {envio.erro && (
           <p className="aviso aviso--erro" role="alert">
             {envio.erro}

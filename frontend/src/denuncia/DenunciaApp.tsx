@@ -7,6 +7,7 @@ import type { Localizador } from '../agente/localizador'
 import { mensagemParaUsuario } from '../agente/mensagemErro'
 import { SeloOk } from '../agente/SeloOk'
 import { AvisoLocalManual } from '../local/AvisoLocalManual'
+import { BotaoMarcarAgora } from '../local/BotaoMarcarAgora'
 import { EscolhaLocal } from '../local/EscolhaLocal'
 import type { Local } from '../local/resolverLocal'
 import { useLocalDoUsuario } from '../local/useLocalDoUsuario'
@@ -153,6 +154,7 @@ function CartaoLocal({ local, erro, buscando, aoAtualizar, aoAlterar }: CartaoLo
   return (
     <section className="cartao" aria-live="polite">
       {buscando && <p>Buscando sua localização…</p>}
+      {buscando && <BotaoMarcarAgora aoMarcar={aoAlterar} />}
       {erro && <p className="aviso aviso--erro">{erro}</p>}
       {local?.precisao_m != null && !buscando && (
         <>

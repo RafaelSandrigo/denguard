@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { Coordenada } from '../agente/geo'
 import type { Localizador } from '../agente/localizador'
 import { useLocalizacao } from '../agente/useLocalizacao'
@@ -15,8 +15,11 @@ export function useLocalDoUsuario(localizador: Localizador, setores: SetoresColl
   const gps = useLocalizacao(localizador)
   const [manual, setManual] = useState<Coordenada | null>(null)
   const [aberta, setAberta] = useState(false)
-  // Descarta a resposta de uma tentativa do GPS que a pessoa já abandonou.
-  const tentativa = useRef(0)
+  // A resposta do GPS chega depois do toque: a conferência usa os setores desse momento.
+  const setoresAtuais = useRef(setores)
+  useLayoutEffect(() => {
+    setoresAtuais.current = setores
+  }, [setores])
   const { local, motivo } = resolverLocal({
     gps: gps.posicao,
     buscando: gps.buscando,
@@ -26,7 +29,7 @@ export function useLocalDoUsuario(localizador: Localizador, setores: SetoresColl
   })
 
   const fechar = () => {
-    tentativa.current += 1
+    gps.cancelar()
     setAberta(false)
   }
   const confirmar = (ponto: Coordenada) => {
@@ -35,10 +38,9 @@ export function useLocalDoUsuario(localizador: Localizador, setores: SetoresColl
   }
   // A escolha fica aberta enquanto o GPS tenta, para quem já preencheu o formulário não perdê-lo.
   const tentarGps = () => {
-    const esta = ++tentativa.current
     setAberta(true)
     void gps.atualizar().then((nova) => {
-      if (esta !== tentativa.current || !nova || !dentroDeBirigui(setores, nova)) return
+      if (!nova || !dentroDeBirigui(setoresAtuais.current, nova)) return
       setManual(null)
       setAberta(false)
     })

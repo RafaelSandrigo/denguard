@@ -16,6 +16,9 @@ const MENSAGENS_ERRO: Record<number, string> = {
   3: 'A localização demorou demais. Tente o GPS de novo ou marque o local no mapa.',
 }
 
+// Quanto o navegador espera pela leitura, contado depois da permissão concedida.
+export const TIMEOUT_GPS_MS = 15000
+
 /**
  * Localização do celular pelo GPS do navegador (exige HTTPS ou localhost).
  *
@@ -32,7 +35,7 @@ export class LocalizadorNavegador implements Localizador {
         ({ coords }) =>
           resolver({ lat: coords.latitude, lon: coords.longitude, precisao_m: coords.accuracy }),
         (erro) => rejeitar(new Error(MENSAGENS_ERRO[erro.code] ?? SEM_SINAL)),
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
+        { enableHighAccuracy: true, timeout: TIMEOUT_GPS_MS, maximumAge: 10000 },
       )
     })
   }
