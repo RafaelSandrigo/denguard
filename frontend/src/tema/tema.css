@@ -1,0 +1,70 @@
+/* Cores e fontes de todas as telas. As cores de prioridade dos setores não ficam aqui: são
+   semântica de dado (painel/cores.ts) e não mudam com o tema. */
+:root {
+  color-scheme: light;
+  --bg: #f2f0ea;
+  --surf: #ffffff;
+  --surf2: #f6f5f0;
+  --ink: #16211e;
+  --mute: #56625d;
+  --rule: #dcd8cc;
+  --brand: #0c4256;
+  --brandSoft: #e3ecf1;
+  --onBrand: #ffffff;
+  --hot: #c2410c;
+  --bar: #a9bbc6;
+  --chip: #eff2ef;
+
+  --chuva: #2f5fa7;
+  --chuvaTexto: #2f5fa7;
+  --denuncia: #2f5fa7;
+  --peEmDia: #1e7a46;
+  --peVencido: #c62828;
+  --reclameTexto: #b42318;
+  --reclameFundo: #fde8e4;
+  --reclameBorda: #f6c7bf;
+  --avisoTexto: #7a5200;
+  --avisoFundo: #fff1c9;
+  --avisoBorda: #f0d58a;
+  --tracejado: #c9821f;
+  --veu: rgba(12, 32, 44, 0.38);
+  --credito: rgba(255, 255, 255, 0.72);
+  --contornoSetor: #ffffff;
+  --filtroTiles: saturate(0.35) contrast(0.95);
+
+  --sans: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --saida: cubic-bezier(0.2, 0.8, 0.15, 1);
+}
+
+[data-tema='escuro'] {
+  color-scheme: dark;
+  --bg: #0c1311;
+  --surf: #131c19;
+  --surf2: #1a2521;
+  --ink: #e6ece8;
+  --mute: #9aaaa3;
+  --rule: #26332e;
+  --brand: #78b4c9;
+  --brandSoft: rgba(120, 180, 201, 0.14);
+  --onBrand: #0c1311;
+  --hot: #ff8a5b;
+  --bar: #3e5663;
+  --chip: #1e2a26;
+
+  /* O azul da chuva e as cores dos pontos não têm contraste como texto no fundo escuro. */
+  --chuvaTexto: #8fb4ea;
+  --peEmDia: #5cc98b;
+  --peVencido: #ff8a80;
+  --reclameTexto: #ffb4a8;
+  --reclameFundo: rgba(255, 120, 100, 0.16);
+  --reclameBorda: rgba(255, 140, 120, 0.35);
+  --avisoTexto: #f0c66e;
+  --avisoFundo: rgba(230, 168, 23, 0.14);
+  --avisoBorda: rgba(230, 168, 23, 0.4);
+  --tracejado: #f0b45e;
+  --veu: rgba(4, 14, 20, 0.55);
+  --credito: rgba(19, 28, 25, 0.72);
+  --contornoSetor: #0c1311;
+  --filtroTiles: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}

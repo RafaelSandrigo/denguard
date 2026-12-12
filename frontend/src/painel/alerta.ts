@@ -1,18 +1,17 @@
 import type { Alerta, DiaPrevisao, NivelAlerta, SemanaHistorico, Tendencia } from '../api/types'
 
-export type InfoNivel = { cor: string; texto: string; nome: string; descricao: string }
+export type InfoNivel = { cor: string; nome: string; descricao: string }
 
 // Cores e significados do InfoDengue: o painel fala a mesma língua da vigilância epidemiológica.
 const NIVEIS: Record<NivelAlerta, InfoNivel> = {
-  1: { cor: '#2e9d4f', texto: '#fff', nome: 'Verde', descricao: 'Baixa transmissão' },
+  1: { cor: '#2e9d4f', nome: 'Verde', descricao: 'Baixa transmissão' },
   2: {
     cor: '#f2c40f',
-    texto: '#1f2328',
     nome: 'Amarelo',
     descricao: 'Atenção: clima favorável ao mosquito',
   },
-  3: { cor: '#f07b16', texto: '#fff', nome: 'Laranja', descricao: 'Transmissão sustentada' },
-  4: { cor: '#d62828', texto: '#fff', nome: 'Vermelho', descricao: 'Epidemia' },
+  3: { cor: '#f07b16', nome: 'Laranja', descricao: 'Transmissão sustentada' },
+  4: { cor: '#d62828', nome: 'Vermelho', descricao: 'Epidemia' },
 }
 
 /**
@@ -120,3 +119,51 @@ export function formatarDiaMes(data: string): string {
   if (!mes || !dia) throw new RangeError(`data "${data}" fora do esperado (AAAA-MM-DD)`)
   return `${dia}/${mes}`
 }
+
+/**
+ * Média dos valores informados, ignorando os sem dado; null quando não há nenhum.
+ *
+ * Exemplo: `calcularMedia([10, null, 20])` devolve `15`
+ */
+export function calcularMedia(valores: (number | null)[]): number | null {
+  const informados = valores.filter((valor): valor is number => valor !== null)
+  if (informados.length === 0) return null
+  return informados.reduce((soma, valor) => soma + valor, 0) / informados.length
+}
+
+/**
+ * Maior valor informado; null quando não há nenhum.
+ *
+ * Exemplo: `maiorValor([10, null, 20])` devolve `20`
+ */
+export function maiorValor(valores: (number | null)[]): number | null {
+  const informados = valores.filter((valor): valor is number => valor !== null)
+  return informados.length ? Math.max(...informados) : null
+}
+
+const DIA_SEMANA = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' })
+
+/**
+ * Dia da semana abreviado de uma data ISO, sem passar pelo fuso do navegador.
+ *
+ * Exemplo: `diaDaSemana('2026-12-06')` devolve `'dom'`
+ */
+export function diaDaSemana(data: string): string {
+  return DIA_SEMANA.format(new Date(`${data}T00:00:00Z`)).replace('.', '')
+}
+
+/**
+ * Data e hora ISO no fuso de Birigui, para a data de referência dos dados.
+ *
+ * Exemplo: `formatarDataHora('2026-11-29T18:00:00Z')` devolve `'29/11/2026, 15:00'`
+ */
+export function formatarDataHora(iso: string): string {
+  return new Date(iso).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Sao_Paulo',
+  })
+}
+
+// O trabalho de campo é planejado por semana: o card e o gráfico de chuva mostram estes dias.
+export const DIAS_DE_CHUVA = 7

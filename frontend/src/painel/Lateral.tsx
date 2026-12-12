@@ -1,82 +1,92 @@
-import { useState } from 'react'
-import type { HttpClient } from '../api/httpClient'
-import { fetchPontosCegos, fetchRanking } from '../api/painelApi'
-import type { SetorProps } from '../api/types'
-import { Carregando } from './Carregando'
-import { DetalheSetor } from './DetalheSetor'
+import type { ReactNode } from 'react'
+import type { PlanoSemana } from '../api/types'
+import { BlocoResumo } from './BlocoResumo'
+import type { ConteudoLista } from './conteudoLista'
+import { ControlesPlano } from './ControlesPlano'
+import type { Popup } from './estadoPainel'
+import { Icone } from './Icone'
 import './lateral.css'
-import { PlanoSemana } from './PlanoSemana'
-import { PontosCegos } from './PontosCegos'
-import { Ranking } from './Ranking'
-import { useRecurso } from './useRecurso'
-
-type Aba = 'prioridades' | 'plano'
+import './lista.css'
+import './plano.css'
+import './resumo.css'
+import { ListaAjustada } from './ListaAjustada'
+import { classeUrgencia, resumoPlano } from './plano'
+import { pluralizar } from './setor'
+import type { EstadoPlano } from './usePlanoSemana'
 
 type LateralProps = {
-  http: HttpClient
-  setor: SetorProps | null
-  aoSelecionar: (cdSetor: string | null) => void
+  conteudo: ConteudoLista
+  // Preenchido só na tela do plano.
+  plano: EstadoPlano | null
+  aoAbrir: (popup: Popup, origem: HTMLElement) => void
+  aoSelecionar: (cdSetor: string) => void
+  aoPassar: (cdSetor: string | null) => void
 }
 
 /**
- * Coluna da direita: o detalhe do setor escolhido ou, sem seleção, as abas de prioridades e plano.
+ * Coluna da direita sem setor escolhido: a lista da tela atual e o resumo dela. Na tela do plano,
+ * traz antes os controles de equipes e a urgência da semana.
  *
- * Exemplo: `<Lateral http={http} setor={setorSelecionado} aoSelecionar={setSelecionado} />`
+ * Exemplo: `<Lateral conteudo={montarConteudo('geral', false, dados)} plano={null} ... />`
  */
-export function Lateral({ http, setor, aoSelecionar }: LateralProps) {
-  const [aba, setAba] = useState<Aba>('prioridades')
-  if (setor) return <DetalheSetor setor={setor} aoFechar={() => aoSelecionar(null)} />
+export function Lateral({ conteudo, plano, aoAbrir, aoSelecionar, aoPassar }: LateralProps) {
+  const { titulo, subtitulo, itens, verTodas, resumo } = conteudo
+  // Enquanto o novo plano não chega, os números na tela ainda são do pedido anterior.
+  const desatualizado = plano?.carregando ?? false
   return (
-    <>
-      <nav className="abas" aria-label="Seções da lateral">
-        <BotaoAba ativa={aba === 'prioridades'} aoClicar={() => setAba('prioridades')}>
-          Prioridades
-        </BotaoAba>
-        <BotaoAba ativa={aba === 'plano'} aoClicar={() => setAba('plano')}>
-          Plano da semana
-        </BotaoAba>
-      </nav>
-      {aba === 'prioridades' ? (
-        <Prioridades http={http} aoSelecionar={aoSelecionar} />
+    <section className="lateral__bloco" aria-label={titulo}>
+      <header className="lateral__cabecalho">
+        <h2>{titulo}</h2>
+        <p className="lateral__subtitulo">{desatualizado ? 'Montando o plano…' : subtitulo}</p>
+      </header>
+      {plano && <ControlesPlano parametros={plano.parametros} aoMudar={plano.aoMudar} />}
+      {plano?.erro ? (
+        <p className="painel__aviso">Falha ao gerar o plano: {plano.erro}</p>
       ) : (
-        <PlanoSemana http={http} aoSelecionar={aoSelecionar} />
+        <>
+          {plano?.plano && !desatualizado && (
+            <SituacaoDoPlano
+              plano={plano.plano}
+              aoVerPes={(origem) => aoAbrir('pes-vencidos', origem)}
+            />
+          )}
+          <ListaAjustada
+            itens={plano?.carregando ? null : itens}
+            verTodas={verTodas}
+            aoVerTodas={(origem) => aoAbrir('lista', origem)}
+            aoSelecionar={aoSelecionar}
+            aoPassar={aoPassar}
+          />
+        </>
       )}
-    </>
+      {resumo && (
+        <div className={desatualizado ? 'lateral__desatualizado' : 'lateral__rodape'}>
+          <BlocoResumo resumo={resumo} emDuasColunas={plano !== null} />
+        </div>
+      )}
+    </section>
   )
 }
 
-type BotaoAbaProps = { ativa: boolean; aoClicar: () => void; children: string }
+type SituacaoDoPlanoProps = { plano: PlanoSemana; aoVerPes: (origem: HTMLElement) => void }
 
-function BotaoAba({ ativa, aoClicar, children }: BotaoAbaProps) {
+function SituacaoDoPlano({ plano, aoVerPes }: SituacaoDoPlanoProps): ReactNode {
+  const vencidos = plano.pontos_estrategicos_vencidos.length
   return (
-    <button
-      type="button"
-      className={ativa ? 'aba aba--ativa' : 'aba'}
-      aria-pressed={ativa}
-      onClick={aoClicar}
-    >
-      {children}
-    </button>
-  )
-}
-
-function Prioridades({
-  http,
-  aoSelecionar,
-}: {
-  http: HttpClient
-  aoSelecionar: (cdSetor: string) => void
-}) {
-  const ranking = useRecurso(fetchRanking, http)
-  const pontosCegos = useRecurso(fetchPontosCegos, http)
-  return (
-    <>
-      <Carregando estado={ranking} nome="o ranking">
-        {(dados) => <Ranking setores={dados} aoSelecionar={aoSelecionar} />}
-      </Carregando>
-      <Carregando estado={pontosCegos} nome="os pontos cegos">
-        {(dados) => <PontosCegos setores={dados} aoSelecionar={aoSelecionar} />}
-      </Carregando>
-    </>
+    <div className="situacao">
+      <p className={classeUrgencia(plano)}>{resumoPlano(plano)}</p>
+      {vencidos > 0 && (
+        <button
+          type="button"
+          className="situacao__pes"
+          aria-haspopup="dialog"
+          onClick={(evento) => aoVerPes(evento.currentTarget)}
+        >
+          <b className="pe pe--vencido" />
+          {pluralizar(vencidos, 'ponto estratégico vencido', 'pontos estratégicos vencidos')}
+          <Icone nome="seta" tamanho={14} />
+        </button>
+      )}
+    </div>
   )
 }
