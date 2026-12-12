@@ -4,7 +4,14 @@ import llms from '../../public/llms.txt?raw'
 import robots from '../../public/robots.txt?raw'
 import sitemap from '../../public/sitemap.xml?raw'
 import { telaDoCaminho } from '../rotas'
-import { DESCRICAO_PARA_BUSCA, EVIDENCIAS, FATORES, RESUMO, TITULO_DA_ABA } from './conteudo'
+import {
+  DESCRICAO_PARA_BUSCA,
+  EVIDENCIAS,
+  FATORES,
+  PERGUNTAS,
+  RESUMO,
+  TITULO_DA_ABA,
+} from './conteudo'
 
 // O Prettier quebra linha entre os atributos de uma tag longa; para comparar, tudo vira um espaço.
 const indexHtml = indexOriginal.replace(/\s+/g, ' ')
@@ -47,5 +54,22 @@ describe('metadados do index.html', () => {
       '@type': 'WebApplication',
       description: DESCRICAO_PARA_BUSCA,
     })
+  })
+
+  it('aponta o endereço oficial da página pública', () => {
+    expect(indexHtml).toContain(`<link rel="canonical" href="${SITE}/" />`)
+  })
+
+  it('descreve em FAQPage as mesmas perguntas e respostas da página', () => {
+    const blocos = [...indexHtml.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)]
+    const faq = blocos.map(([, json]) => JSON.parse(json)).find((b) => b['@type'] === 'FAQPage')
+
+    expect(faq.mainEntity).toEqual(
+      PERGUNTAS.map(({ pergunta, resposta }) => ({
+        '@type': 'Question',
+        name: pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: resposta },
+      })),
+    )
   })
 })
