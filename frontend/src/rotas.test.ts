@@ -3,12 +3,14 @@ import { telaDoCaminho } from './rotas'
 
 describe('telaDoCaminho', () => {
   it.each([
-    ['/', 'painel'],
+    ['/', 'sobre'],
+    ['/painel', 'painel'],
+    ['/painel/', 'painel'],
     ['/agente', 'agente'],
     ['/denuncia', 'denuncia'],
     ['/sobre', 'sobre'],
     ['/sobre/', 'sobre'],
-    ['/qualquer-outra', 'painel'],
+    ['/qualquer-outra', 'sobre'],
   ])('abre %s na tela %s', (caminho, tela) => {
     expect(telaDoCaminho(caminho)).toBe(tela)
   })

@@ -1,15 +1,18 @@
 import { useEffect } from 'react'
 import { Logo } from '../marca/Logo'
+import { linkDaTela } from '../painel/linkDaTela'
 import { FATORES, FONTES, PRIVACIDADE, PUBLICOS, TITULO_DA_PAGINA } from './conteudo'
 import './sobre.css'
 
+type SobreAppProps = { busca: string }
+
 /**
- * Página pública do projeto (/sobre): o que o Denguard faz, para quem, como calcula a prioridade
+ * Página pública do projeto (raiz do site): o que o Denguard faz, para quem, como calcula a prioridade
  * e de onde vêm os dados. Não depende da API, então abre mesmo se o banco estiver fora.
  *
- * Exemplo: `<SobreApp />`
+ * Exemplo: `<SobreApp busca={window.location.search} />`
  */
-export function SobreApp() {
+export function SobreApp({ busca }: SobreAppProps) {
   useEffect(() => {
     document.title = TITULO_DA_PAGINA
   }, [])
@@ -26,12 +29,12 @@ export function SobreApp() {
           O alerta de dengue por cidade já existe. O Denguard responde à pergunta seguinte: em qual
           bairro agir nesta semana, com as poucas equipes de agentes que o município tem.
         </p>
-        <a className="sobre__botao" href="/">
+        <a className="sobre__botao" href={linkDaTela('/painel', busca)}>
           Abrir o painel
         </a>
       </header>
       <Problema />
-      <ParaQuem />
+      <ParaQuem busca={busca} />
       <ComoFunciona />
       <Dados />
       <Privacidade />
@@ -58,7 +61,7 @@ function Problema() {
   )
 }
 
-function ParaQuem() {
+function ParaQuem({ busca }: SobreAppProps) {
   return (
     <section className="sobre__secao">
       <h2>Para quem é</h2>
@@ -71,8 +74,8 @@ function ParaQuem() {
         ))}
       </ul>
       <p className="sobre__links">
-        Telas de campo: <a href="/agente">visita do agente</a> e{' '}
-        <a href="/denuncia">denúncia do morador</a>.
+        Telas de campo: <a href={linkDaTela('/agente', busca)}>visita do agente</a> e{' '}
+        <a href={linkDaTela('/denuncia', busca)}>denúncia do morador</a>.
       </p>
     </section>
   )

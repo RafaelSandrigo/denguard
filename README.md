@@ -30,7 +30,7 @@ make up      # sobe tudo
 
 | O quê                 | Onde                                   |
 |-----------------------|----------------------------------------|
-| SPA + API             | http://localhost:8080 (API em `/api/v1`) |
+| SPA + API             | http://localhost:8080 (painel em `/painel`, API em `/api/v1`) |
 | Mailpit (e-mails)     | http://localhost:8025                  |
 | PostgreSQL + PostGIS  | `localhost:5433`, banco/usuário/senha `denguard` |
 

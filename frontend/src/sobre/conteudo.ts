@@ -1,4 +1,4 @@
-// Texto da página pública (/sobre). Fica separado do componente para o teste conferir que os
+// Texto da página pública (raiz do site). Fica separado do componente para o teste conferir que os
 // pesos são os mesmos da view prioridade_setor (docs/db/02_view_prioridade_setor.sql).
 
 export const TITULO_DA_PAGINA = 'Denguard: do alerta da cidade à ação no bairro'
