@@ -105,7 +105,10 @@ describe('montarPlanoSemana', () => {
     expect(plano.urgencia).toBe('alta')
     expect(plano.semana).toBe(202646)
     expect(plano.denuncias_pendentes).toBe(2)
-    expect(plano.pontos_estrategicos_vencidos.map(({ id }) => id)).toEqual([1, 3])
+    expect(plano.pontos_estrategicos_vencidos.map(({ id, cd_setor }) => [id, cd_setor])).toEqual([
+      [1, '350650805000001'],
+      [3, '350650805000004'],
+    ])
   })
 
   it('repassa os motivos da view sem recalcular', () => {

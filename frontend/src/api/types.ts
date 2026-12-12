@@ -113,6 +113,13 @@ export type SetorDoPlano = {
   motivos: string[]
 }
 
+export type PontoVencidoDoPlano = {
+  id: number
+  nome: string
+  cd_setor: string
+  dias_sem_vistoria: number | null
+}
+
 export type PlanoSemana = {
   data_referencia: string
   // SE do alerta atual; alerta, urgência e semana vêm null quando não há alerta carregado.
@@ -121,6 +128,6 @@ export type PlanoSemana = {
   alerta: { nivel: NivelAlerta; tendencia: Tendencia } | null
   urgencia: Urgencia | null
   equipes: { equipe: number; setores: SetorDoPlano[] }[]
-  pontos_estrategicos_vencidos: { id: number; nome: string; dias_sem_vistoria: number | null }[]
+  pontos_estrategicos_vencidos: PontoVencidoDoPlano[]
   denuncias_pendentes: number
 }

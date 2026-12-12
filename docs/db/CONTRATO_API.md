@@ -301,7 +301,7 @@ Gerado por template a partir da view. Sem IA.
       "motivos": ["risco estrutural alto (0,90)", "sem vistoria nos últimos 30 dias", "ponto cego"]
     }]
   }],
-  "pontos_estrategicos_vencidos": [{ "id": 1, "nome": "Borracharia X", "dias_sem_vistoria": null }],
+  "pontos_estrategicos_vencidos": [{ "id": 1, "nome": "Borracharia X", "cd_setor": "350650805000002", "dias_sem_vistoria": null }],
   "denuncias_pendentes": 3
 }
 ```
@@ -331,7 +331,8 @@ Gerado por template a partir da view. Sem IA.
   os motivos.
 - `pontos_estrategicos_vencidos`: só os pontos dos setores escolhidos na semana, ativos e sem MEI, vencidos pela
   mesma regra de `GET /pontos-estrategicos`. Do mais atrasado ao menos atrasado: nunca visitados primeiro
-  (`dias_sem_vistoria: null`), depois `dias_sem_vistoria` decrescente, empate por `id`.
+  (`dias_sem_vistoria: null`), depois `dias_sem_vistoria` decrescente, empate por `id`. Cada item traz o `cd_setor`
+  do ponto (nunca `null`, porque só entram pontos dos setores escolhidos), para o cliente saber de que equipe ele é.
 - `denuncias_pendentes`: total de denúncias `pendente` dos setores escolhidos na semana.
 
 ## Erros

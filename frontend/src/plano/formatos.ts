@@ -64,13 +64,3 @@ export function textoDiasSemVistoria(dias: number | null): string {
   if (dias === null) return 'nunca vistoriado'
   return `${pluralizar(dias, 'dia', 'dias')} sem vistoria`
 }
-
-/**
- * Linha dos pontos vencidos que não foram localizados: só a contagem, sem nome nem endereço.
- *
- * Exemplo: `textoAConfirmar(2)` devolve `'2 pontos estratégicos a confirmar em campo nos setores desta semana'`
- */
-export function textoAConfirmar(quantidade: number): string {
-  const pontos = pluralizar(quantidade, 'ponto estratégico', 'pontos estratégicos')
-  return `${pontos} a confirmar em campo nos setores desta semana`
-}

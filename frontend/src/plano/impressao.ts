@@ -2,13 +2,13 @@ import type { HttpClient } from '../api/httpClient'
 import { fetchPlanoSemana, fetchPontosEstrategicos } from '../api/painelApi'
 import type { PlanoSemana } from '../api/types'
 import type { ParametrosPlano } from '../painel/usePlanoSemana'
-import { cruzarPontosVencidos, type PontosDoPlano } from './pontosDoPlano'
+import { cruzarPontosVencidos, type PontoVencido } from './pontosDoPlano'
 
 const PADRAO: ParametrosPlano = { equipes: 4, setoresPorEquipe: 4 }
 const MINIMO = 1
 const MAXIMO = 10
 
-export type DadosImpressao = { plano: PlanoSemana; pontos: PontosDoPlano }
+export type DadosImpressao = { plano: PlanoSemana; pontos: PontoVencido[] }
 
 /**
  * Equipes e setores por equipe da query string da rota /plano/imprimir. Valor ausente ou fora de
@@ -50,7 +50,7 @@ export function parametrosDoPlano(plano: PlanoSemana): ParametrosPlano {
 
 /**
  * Plano e pontos estratégicos para a impressão. Se os pontos falharem, o plano sai assim mesmo e
- * os vencidos ficam só contados.
+ * os vencidos saem sem endereço.
  *
  * Exemplo: `const { plano, pontos } = await carregarImpressao(http, { equipes: 4, setoresPorEquipe: 4 })`
  */

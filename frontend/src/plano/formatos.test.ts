@@ -3,7 +3,6 @@ import { PLANO_EXEMPLO } from '../test/planoSemana'
 import {
   formatarData,
   formatarPrioridade,
-  textoAConfirmar,
   textoAlerta,
   textoDiasSemVistoria,
   textoUrgencia,
@@ -36,11 +35,5 @@ describe('formatos do plano', () => {
     expect(textoDiasSemVistoria(1)).toBe('1 dia sem vistoria')
     expect(textoDiasSemVistoria(22)).toBe('22 dias sem vistoria')
     expect(textoDiasSemVistoria(null)).toBe('nunca vistoriado')
-  })
-
-  it('conta os pontos a confirmar sem nome nem endereço', () => {
-    expect(textoAConfirmar(3)).toBe(
-      '3 pontos estratégicos a confirmar em campo nos setores desta semana',
-    )
   })
 })

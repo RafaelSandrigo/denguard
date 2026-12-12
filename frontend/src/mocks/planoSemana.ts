@@ -4,6 +4,7 @@ import type {
   Alerta,
   PlanoSemana,
   PontosEstrategicosCollection,
+  PontoVencidoDoPlano,
   SetoresCollection,
   SetorDoPlano,
   SetorProps,
@@ -103,7 +104,10 @@ function pontoDoSetor(geometria: Geometry): Coordenada {
   return { lon: soma[0] / (anel.length || 1), lat: soma[1] / (anel.length || 1) }
 }
 
-function pesVencidos(pontos: PontosEstrategicosCollection, codigos: Set<string>) {
+function pesVencidos(
+  pontos: PontosEstrategicosCollection,
+  codigos: Set<string>,
+): PontoVencidoDoPlano[] {
   return (
     pontos.features
       .map(({ properties }) => properties)
@@ -113,7 +117,9 @@ function pesVencidos(pontos: PontosEstrategicosCollection, codigos: Set<string>)
         (a, b) =>
           (b.dias_sem_vistoria ?? Infinity) - (a.dias_sem_vistoria ?? Infinity) || a.id - b.id,
       )
-      .map(({ id, nome, dias_sem_vistoria }) => ({ id, nome, dias_sem_vistoria }))
+      .flatMap(({ id, nome, cd_setor, dias_sem_vistoria }) =>
+        cd_setor === null ? [] : [{ id, nome, cd_setor, dias_sem_vistoria }],
+      )
   )
 }
 

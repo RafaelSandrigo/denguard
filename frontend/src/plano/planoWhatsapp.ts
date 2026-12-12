@@ -3,17 +3,11 @@ import { pluralizar } from '../painel/setor'
 import {
   formatarData,
   formatarPrioridade,
-  textoAConfirmar,
   textoAlerta,
   textoDiasSemVistoria,
   textoUrgencia,
 } from './formatos'
-import {
-  pontosDaEquipe,
-  setoresDaEquipe,
-  type PontosDoPlano,
-  type PontoVencido,
-} from './pontosDoPlano'
+import { pontosDaEquipe, setoresDaEquipe, type PontoVencido } from './pontosDoPlano'
 
 const TITULO = '*Denguard | Plano da semana*'
 const MUNICIPIO = 'Birigui'
@@ -27,7 +21,7 @@ const MUNICIPIO = 'Birigui'
 export function formatarPlanoWhatsapp(
   plano: PlanoSemana,
   equipe: number,
-  pontos: PontosDoPlano,
+  pontos: PontoVencido[],
   urlAgente: string,
 ): string {
   return [
@@ -38,20 +32,19 @@ export function formatarPlanoWhatsapp(
     '*Setores (em ordem de prioridade)*',
     ...linhasSetores(setoresDaEquipe(plano, equipe)),
     '',
-    ...blocoPontos(pontosDaEquipe(plano, equipe, pontos.localizados), 0),
+    ...blocoPontos(pontosDaEquipe(plano, equipe, pontos)),
     `Registrar cada visita em: ${urlAgente}`,
   ].join('\n')
 }
 
 /**
- * Texto do plano inteiro para o WhatsApp: todas as equipes e todos os pontos vencidos, inclusive
- * os que só puderam ser contados.
+ * Texto do plano inteiro para o WhatsApp: todas as equipes e todos os pontos vencidos.
  *
  * Exemplo: `formatarPlanoCompletoWhatsapp(plano, cruzarPontosVencidos(plano, null), 'https://x/agente')`
  */
 export function formatarPlanoCompletoWhatsapp(
   plano: PlanoSemana,
-  pontos: PontosDoPlano,
+  pontos: PontoVencido[],
   urlAgente: string,
 ): string {
   return [
@@ -61,7 +54,7 @@ export function formatarPlanoCompletoWhatsapp(
     `Urgência ${textoUrgencia(plano)} | ${resumoEquipes(plano)}`,
     '',
     ...plano.equipes.flatMap(({ equipe }) => blocoEquipe(plano, equipe)),
-    ...blocoPontos(pontos.localizados, pontos.aConfirmar),
+    ...blocoPontos(pontos),
     `Registrar cada visita em: ${urlAgente}`,
   ].join('\n')
 }
@@ -91,11 +84,9 @@ function linhasSetores(setores: SetorDoPlano[]): string[] {
   })
 }
 
-function blocoPontos(localizados: PontoVencido[], aConfirmar: number): string[] {
-  if (localizados.length === 0 && aConfirmar === 0) return []
-  const linhas = localizados.map(linhaPonto)
-  if (aConfirmar > 0) linhas.push(`- ${textoAConfirmar(aConfirmar)}`)
-  return ['*Pontos estratégicos com vistoria vencida*', ...linhas, '']
+function blocoPontos(pontos: PontoVencido[]): string[] {
+  if (pontos.length === 0) return []
+  return ['*Pontos estratégicos com vistoria vencida*', ...pontos.map(linhaPonto), '']
 }
 
 function linhaPonto({ nome, endereco, diasSemVistoria }: PontoVencido): string {

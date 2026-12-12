@@ -30,18 +30,21 @@ describe('rota /plano/imprimir', () => {
     expect(html).toContain('aria-label="Equipe 1"')
     expect(html).toContain('aria-label="Equipe 2"')
     expect(html).toContain('Borracharia X, Rua A, 1 (nunca vistoriado)')
-    expect(html).toContain('1 ponto estratégico a confirmar em campo nos setores desta semana')
+    expect(html).toContain('Lava-rápido Y (22 dias sem vistoria)')
     expect(html).toContain('Visitado ( )')
     expect(html).toContain('Foco encontrado ( )')
     expect(html).toContain('Responsável:')
     expect(html).toContain('Denguard | dados de campo simulados para demonstração')
   })
 
-  it('sem os pontos estratégicos, imprime o plano e só conta os vencidos', async () => {
+  it('sem os pontos estratégicos, imprime o plano com os vencidos sem endereço', async () => {
     const http = new FakeHttpClient({ [CAMINHO_PLANO]: PLANO_EXEMPLO })
     const dados = await carregarImpressao(http, { equipes: 2, setoresPorEquipe: 2 })
 
-    expect(dados.pontos).toEqual({ localizados: [], aConfirmar: 2 })
+    expect(dados.pontos.map(({ id, endereco }) => [id, endereco])).toEqual([
+      [1, null],
+      [2, null],
+    ])
   })
 })
 

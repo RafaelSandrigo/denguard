@@ -3,7 +3,6 @@ import { pluralizar } from '../painel/setor'
 import {
   formatarData,
   formatarPrioridade,
-  textoAConfirmar,
   textoAlerta,
   textoDiasSemVistoria,
   textoUrgencia,
@@ -20,13 +19,13 @@ import type { DadosImpressao } from './impressao'
 export function PlanoImpresso({ plano, pontos }: DadosImpressao) {
   return (
     <div className="impressao">
-      <Capa plano={plano} aConfirmar={pontos.aConfirmar} />
+      <Capa plano={plano} />
       {plano.equipes.map(({ equipe }) => (
         <PaginaEquipe
           key={equipe}
           equipe={equipe}
           setores={setoresDaEquipe(plano, equipe)}
-          pontos={pontosDaEquipe(plano, equipe, pontos.localizados)}
+          pontos={pontosDaEquipe(plano, equipe, pontos)}
         />
       ))}
       <footer className="impressao__rodape">
@@ -36,7 +35,7 @@ export function PlanoImpresso({ plano, pontos }: DadosImpressao) {
   )
 }
 
-function Capa({ plano, aConfirmar }: { plano: PlanoSemana; aConfirmar: number }) {
+function Capa({ plano }: { plano: PlanoSemana }) {
   const linhas: [string, string][] = [
     ['Data', formatarData(plano.data_referencia)],
     ['Alerta da cidade', textoAlerta(plano)],
@@ -56,7 +55,6 @@ function Capa({ plano, aConfirmar }: { plano: PlanoSemana; aConfirmar: number })
           </div>
         ))}
       </dl>
-      {aConfirmar > 0 && <p>{textoAConfirmar(aConfirmar)}.</p>}
     </section>
   )
 }

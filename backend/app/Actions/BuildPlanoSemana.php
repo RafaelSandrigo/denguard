@@ -84,7 +84,8 @@ class BuildPlanoSemana
             ->whereIn('pontos_estrategicos.cd_setor', $cdSetores)
             ->mostOverdueFirst()
             ->get()
-            ->map->only(['id', 'nome', 'dias_sem_vistoria'])
+            // O cd_setor permite ao cliente pôr cada ponto na equipe certa sem depender de GET /pontos-estrategicos.
+            ->map->only(['id', 'nome', 'cd_setor', 'dias_sem_vistoria'])
             ->all();
     }
 }

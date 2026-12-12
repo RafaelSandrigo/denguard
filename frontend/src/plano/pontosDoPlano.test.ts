@@ -3,31 +3,34 @@ import { PLANO_EXEMPLO, pontosExemplo } from '../test/planoSemana'
 import { cruzarPontosVencidos, pontosDaEquipe, setoresDaEquipe } from './pontosDoPlano'
 
 describe('cruzarPontosVencidos', () => {
-  it('traz setor e endereço do GET /pontos-estrategicos pelo id', () => {
+  it('usa o setor do próprio plano e completa o endereço pelo id', () => {
     const pontos = pontosExemplo([{ id: 1, cd_setor: '350650805000002', endereco: 'Rua A, 1' }])
 
-    expect(cruzarPontosVencidos(PLANO_EXEMPLO, pontos)).toEqual({
-      localizados: [
-        {
-          id: 1,
-          nome: 'Borracharia X',
-          endereco: 'Rua A, 1',
-          cdSetor: '350650805000002',
-          diasSemVistoria: null,
-        },
-      ],
-      aConfirmar: 1,
-    })
+    expect(cruzarPontosVencidos(PLANO_EXEMPLO, pontos)).toEqual([
+      {
+        id: 1,
+        nome: 'Borracharia X',
+        endereco: 'Rua A, 1',
+        cdSetor: '350650805000002',
+        diasSemVistoria: null,
+      },
+      {
+        id: 2,
+        nome: 'Lava-rápido Y',
+        endereco: null,
+        cdSetor: '350650805000001',
+        diasSemVistoria: 22,
+      },
+    ])
   })
 
-  it('sem os pontos (a API falhou), todos os vencidos ficam a confirmar', () => {
-    expect(cruzarPontosVencidos(PLANO_EXEMPLO, null)).toEqual({ localizados: [], aConfirmar: 2 })
-  })
-
-  it('ponto sem setor não é localizado', () => {
-    const pontos = pontosExemplo([{ id: 1, cd_setor: null, endereco: 'Rua A, 1' }])
-
-    expect(cruzarPontosVencidos(PLANO_EXEMPLO, pontos).aConfirmar).toBe(2)
+  it('sem os pontos (a API falhou ou não respondeu), mantém o setor e deixa o endereço null', () => {
+    expect(
+      cruzarPontosVencidos(PLANO_EXEMPLO, null).map(({ cdSetor, endereco }) => [cdSetor, endereco]),
+    ).toEqual([
+      ['350650805000002', null],
+      ['350650805000001', null],
+    ])
   })
 })
 
@@ -53,14 +56,8 @@ describe('setoresDaEquipe', () => {
 
 describe('pontosDaEquipe', () => {
   it('fica só com os pontos dos setores da equipe', () => {
-    const { localizados } = cruzarPontosVencidos(
-      PLANO_EXEMPLO,
-      pontosExemplo([
-        { id: 1, cd_setor: '350650805000002', endereco: null },
-        { id: 2, cd_setor: '350650805000001', endereco: null },
-      ]),
-    )
+    const pontos = cruzarPontosVencidos(PLANO_EXEMPLO, null)
 
-    expect(pontosDaEquipe(PLANO_EXEMPLO, 2, localizados).map(({ id }) => id)).toEqual([2])
+    expect(pontosDaEquipe(PLANO_EXEMPLO, 2, pontos).map(({ id }) => id)).toEqual([2])
   })
 })

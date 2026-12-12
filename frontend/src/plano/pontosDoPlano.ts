@@ -8,35 +8,27 @@ export type PontoVencido = {
   diasSemVistoria: number | null
 }
 
-export type PontosDoPlano = { localizados: PontoVencido[]; aConfirmar: number }
-
 /**
- * Cruza os pontos vencidos do plano com o GET /pontos-estrategicos pelo id, para saber o setor e o
- * endereço de cada um. O que não tiver correspondência (ou setor) entra só na contagem `aConfirmar`,
- * sem nome nem endereço.
+ * Pontos vencidos do plano com o endereço do GET /pontos-estrategicos, cruzado pelo id. O setor vem
+ * do próprio plano, então cada ponto cai na equipe certa mesmo sem o /pontos-estrategicos; sem ele,
+ * o endereço fica null.
  *
- * Exemplo: `cruzarPontosVencidos(plano, pontos).aConfirmar` devolve `0`
+ * Exemplo: `cruzarPontosVencidos(plano, null)[0].endereco` devolve `null`
  */
 export function cruzarPontosVencidos(
   plano: PlanoSemana,
   pontos: PontosEstrategicosCollection | null,
-): PontosDoPlano {
-  const porId = new Map(
-    (pontos?.features ?? []).map(({ properties }) => [properties.id, properties]),
+): PontoVencido[] {
+  const enderecoPorId = new Map(
+    (pontos?.features ?? []).map(({ properties }) => [properties.id, properties.endereco]),
   )
-  const localizados: PontoVencido[] = []
-  for (const vencido of plano.pontos_estrategicos_vencidos) {
-    const ponto = porId.get(vencido.id)
-    if (!ponto?.cd_setor) continue
-    localizados.push({
-      id: vencido.id,
-      nome: vencido.nome,
-      endereco: ponto.endereco,
-      cdSetor: ponto.cd_setor,
-      diasSemVistoria: vencido.dias_sem_vistoria,
-    })
-  }
-  return { localizados, aConfirmar: plano.pontos_estrategicos_vencidos.length - localizados.length }
+  return plano.pontos_estrategicos_vencidos.map(({ id, nome, cd_setor, dias_sem_vistoria }) => ({
+    id,
+    nome,
+    endereco: enderecoPorId.get(id) ?? null,
+    cdSetor: cd_setor,
+    diasSemVistoria: dias_sem_vistoria,
+  }))
 }
 
 /**
@@ -54,15 +46,15 @@ export function setoresDaEquipe(plano: PlanoSemana, equipe: number): SetorDoPlan
 }
 
 /**
- * Pontos vencidos localizados que ficam nos setores de uma equipe.
+ * Pontos vencidos que ficam nos setores de uma equipe.
  *
- * Exemplo: `pontosDaEquipe(plano, 1, cruzados.localizados).length` devolve `2`
+ * Exemplo: `pontosDaEquipe(plano, 1, cruzarPontosVencidos(plano, pontos)).length` devolve `2`
  */
 export function pontosDaEquipe(
   plano: PlanoSemana,
   equipe: number,
-  localizados: PontoVencido[],
+  pontos: PontoVencido[],
 ): PontoVencido[] {
   const setores = new Set(setoresDaEquipe(plano, equipe).map(({ cd_setor }) => cd_setor))
-  return localizados.filter(({ cdSetor }) => setores.has(cdSetor))
+  return pontos.filter(({ cdSetor }) => setores.has(cdSetor))
 }

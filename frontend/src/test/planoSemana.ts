@@ -41,8 +41,8 @@ export const PLANO_EXEMPLO: PlanoSemana = {
     },
   ],
   pontos_estrategicos_vencidos: [
-    { id: 1, nome: 'Borracharia X', dias_sem_vistoria: null },
-    { id: 2, nome: 'Lava-rápido Y', dias_sem_vistoria: 22 },
+    { id: 1, nome: 'Borracharia X', cd_setor: '350650805000002', dias_sem_vistoria: null },
+    { id: 2, nome: 'Lava-rápido Y', cd_setor: '350650805000001', dias_sem_vistoria: 22 },
   ],
   denuncias_pendentes: 3,
 }

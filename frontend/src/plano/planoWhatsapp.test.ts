@@ -58,18 +58,34 @@ describe('formatarPlanoWhatsapp', () => {
     expect(texto).not.toContain('Pontos estratégicos')
   })
 
-  it('ponto sem correspondência no cruzamento não aparece na equipe nem mostra nome ou endereço no plano completo', () => {
-    const soUmLocalizado = pontosExemplo([{ id: 2, cd_setor: '350650805000001', endereco: null }])
-    const cruzados = cruzarPontosVencidos(PLANO_EXEMPLO, soUmLocalizado)
-    const equipe = formatarPlanoWhatsapp(PLANO_EXEMPLO, 1, cruzados, URL_AGENTE)
+  it('ponto sem endereço no /pontos-estrategicos sai só com o nome, no setor certo', () => {
+    const soUmEndereco = pontosExemplo([
+      { id: 2, cd_setor: '350650805000001', endereco: 'Av. B, 5' },
+    ])
+    const cruzados = cruzarPontosVencidos(PLANO_EXEMPLO, soUmEndereco)
     const completo = formatarPlanoCompletoWhatsapp(PLANO_EXEMPLO, cruzados, URL_AGENTE)
 
-    expect(equipe).not.toContain('Borracharia X')
-    expect(completo).not.toContain('Borracharia X')
-    expect(completo).toContain('- Lava-rápido Y (22 dias sem vistoria)')
-    expect(completo).toContain(
-      '- 1 ponto estratégico a confirmar em campo nos setores desta semana',
+    expect(formatarPlanoWhatsapp(PLANO_EXEMPLO, 1, cruzados, URL_AGENTE)).toContain(
+      '- Borracharia X (nunca vistoriado)',
     )
+    expect(completo).toContain('- Borracharia X (nunca vistoriado)')
+    expect(completo).toContain('- Lava-rápido Y, Av. B, 5 (22 dias sem vistoria)')
+  })
+})
+
+describe('formatarPlanoWhatsapp sem o GET /pontos-estrategicos', () => {
+  it('ainda lista os vencidos dos setores da equipe, só sem endereço', () => {
+    const texto = formatarPlanoWhatsapp(
+      PLANO_EXEMPLO,
+      1,
+      cruzarPontosVencidos(PLANO_EXEMPLO, null),
+      URL_AGENTE,
+    )
+
+    expect(texto).toContain(
+      '*Pontos estratégicos com vistoria vencida*\n- Borracharia X (nunca vistoriado)',
+    )
+    expect(texto).not.toContain('Lava-rápido Y')
   })
 })
 

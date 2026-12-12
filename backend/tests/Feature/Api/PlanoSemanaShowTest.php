@@ -146,7 +146,8 @@ class PlanoSemanaShowTest extends TestCase
         $pontos = $this->getJson('/api/v1/plano-semana?equipes=2&setores_por_equipe=2')->json('pontos_estrategicos_vencidos');
 
         $this->assertSame([$nuncaVisitadoB, $nuncaVisitadoA, $atrasado30, $atrasado20], array_column($pontos, 'id'));
-        $this->assertSame(['id' => $nuncaVisitadoB, 'nome' => 'Nunca B', 'dias_sem_vistoria' => null], $pontos[0]);
+        $this->assertSame(['id' => $nuncaVisitadoB, 'nome' => 'Nunca B', 'cd_setor' => self::LESTE_1, 'dias_sem_vistoria' => null], $pontos[0]);
+        $this->assertSame([self::LESTE_1, self::OESTE_1, self::LESTE_1, self::OESTE_1], array_column($pontos, 'cd_setor'));
         $this->assertSame(30, $pontos[2]['dias_sem_vistoria']);
     }
 
