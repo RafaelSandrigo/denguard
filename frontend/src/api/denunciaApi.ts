@@ -1,10 +1,10 @@
 import type { HttpClient } from './httpClient'
-
-export type RespostaDenuncia = { id: number; cd_setor: string }
+import type { RespostaDenuncia } from './types'
 
 /**
  * Registra a denúncia do morador. A API calcula o setor pela localização e responde 422 fora
- * dos setores e 429 acima de 5 envios por minuto.
+ * dos setores e 429 acima de 5 envios por minuto ou do teto de denúncias do setor.
+ * Com `duplicada: true` nada foi gravado: já havia uma denúncia pendente perto do ponto.
  *
  * Exemplo: `const { cd_setor } = await enviarDenuncia(http, montarFormDenuncia(denuncia, posicao))`
  */

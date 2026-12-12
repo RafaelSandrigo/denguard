@@ -88,3 +88,12 @@
     transform: scale(2.8);
   }
 }
+
+/* Honeypot: fora da tela, não display:none (alguns bots só preenchem o que parece visível). */
+.campo-armadilha {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

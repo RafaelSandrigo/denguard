@@ -100,6 +100,10 @@ export type DenunciaProps = {
 
 export type DenunciasCollection = FeatureCollection<Point, DenunciaProps>
 
+// Resposta do POST /denuncias: 201 quando gravou; 200 com `duplicada: true` quando já havia denúncia
+// pendente a até 30 m nas últimas 24 h (o `id` é o da existente e nada foi gravado).
+export type RespostaDenuncia = { id: number; cd_setor: string; duplicada: boolean }
+
 export type Urgencia = 'baixa' | 'moderada' | 'alta' | 'critica'
 
 export type SetorDoPlano = {

@@ -15,6 +15,9 @@ class DenunciaStoreRequest extends FormRequest
     use LocatesInSetor;
     use ValidatesPhoto;
 
+    // Nome plausível para bot preencher; fica escondido do morador na SPA. Não é campo de negócio.
+    private const HONEYPOT_FIELD = 'site';
+
     /**
      * Regras do POST /denuncias: ponto dentro de um setor, descrição obrigatória e foto opcional.
      * Só esses campos são lidos; status, origem e criado_em ficam com o servidor.
@@ -73,6 +76,16 @@ class DenunciaStoreRequest extends FormRequest
     public function descricao(): string
     {
         return $this->string('descricao')->value();
+    }
+
+    /**
+     * Se o campo-armadilha veio preenchido (só um bot preenche): a denúncia deve ser descartada em silêncio.
+     *
+     * Exemplo: $request->honeypotFilled() // true quando site=http://spam.example
+     */
+    public function honeypotFilled(): bool
+    {
+        return $this->filled(self::HONEYPOT_FIELD);
     }
 
     /**
