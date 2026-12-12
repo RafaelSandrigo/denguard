@@ -92,6 +92,7 @@ contrato? Atualize `docs/db/` no mesmo commit; regras em [backend/README.md](../
 | `src/mocks/` | Respostas falsas no formato do `CONTRATO_API.md`, servidas pelo `MockHttpClient` com `?mock` na URL (plano B da gravação). |
 | `src/main.tsx` | Ponto de composição: cria as dependências concretas e escolhe a tela pelo caminho (`/painel`, `/agente`, `/denuncia` ou, na raiz e no resto, a página pública; regra em `src/rotas.ts`). |
 | `src/App.tsx` | Componente raiz do painel. |
+| `public/robots.txt`, `sitemap.xml`, `llms.txt` | Arquivos para buscadores e robôs de IA. O `llms.txt` resume a página pública: mudou o texto de `src/sobre/`, confira se ele continua certo. |
 
 `main.tsx` injeta o `FetchHttpClient`, que fala com a API em `/api/v1`. Com `?mock` na URL, injeta o
 `MockHttpClient`, que responde com os dados de `src/mocks/` no mesmo formato: é o plano B para a gravação se a API
